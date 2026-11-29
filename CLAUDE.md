@@ -56,6 +56,6 @@ Use `@/` to import from the project root (e.g. `@/lib/site`, `@/components/ui/bu
 
 ## Routing and static rendering (Nov 2026)
 
-- English pages live in `app/(site)/`, Arabic in `app/[lang]/`. Both are root layouts that render `components/site/SiteShell.tsx`. Keystatic is in `app/(bare)/`. Unmatched URLs render `app/global-not-found.tsx` (`experimental.globalNotFound`).
+- English pages live in `app/(site)/`, Arabic in `app/[lang]/`. Both are root layouts that render `components/site/SiteShell.tsx`. Editable data (page copy, redirects, key images, articles) lives in the CRM Supabase (`site_content`, `site_articles`; see `lib/content/live.ts`, `middleware.ts`, `lib/articles.ts`) and is edited at admin.omanai.tech; there is no Keystatic. Unmatched URLs render `app/global-not-found.tsx` (`experimental.globalNotFound`).
 - A new page needs a route file in both `(site)` and `[lang]`.
 - Never call `headers()` or `cookies()` in a layout or in SiteShell: it makes every page dynamic again (no CDN cache, ~1 s TTFB).

@@ -1,10 +1,8 @@
 import "server-only";
 
 import Markdoc, { type Node } from "@markdoc/markdoc";
-import { createReader } from "@keystatic/core/reader";
 import { cache } from "react";
 
-import config from "@/keystatic.config";
 import type { Lang } from "@/lib/locales";
 
 /**
@@ -13,8 +11,6 @@ import type { Lang } from "@/lib/locales";
  * `draft` articles are reachable by URL for review but are noindex and left out of the list and the
  * sitemap. Pages revalidate every minute and right away after a webhook delivery (tag "articles").
  */
-const reader = createReader(process.cwd(), config);
-
 export type ArticleCopy = {
   title: string;
   description: string;
@@ -106,6 +102,3 @@ export const findArticle = async (slug: string) =>
 export function renderBody(body: Node) {
   return Markdoc.transform(body);
 }
-
-/** Per-page overrides from the "Page SEO" singleton; empty fields mean "keep the default". */
-export const getSeoOverrides = cache(async () => (await reader.singletons.seo.read())?.pages);

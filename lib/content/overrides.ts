@@ -1,9 +1,11 @@
-import data from "@/content/pages.json";
 import type { Lang } from "@/lib/locales";
 
 /**
- * Page edits made in the admin panel (admin.omanai.tech → سایت → صفحه‌ها, Hossein 16 Nov 2026 for Sajjad).
- * The panel commits content/pages.json; the site is static, so an edit goes live with the next deploy.
+ * Page copy edited in the admin panel (admin.omanai.tech → سایت → صفحه‌ها). The text lives in the CRM Supabase,
+ * table site_content, one row per page id with every string of the page (seeded from this code). The code
+ * keeps each page's structure (lists, images, icons) and its first text; what visitors see is the database's.
+ * lib/content/live.ts reads the rows (cached, revalidated on save) and hands this module only the strings that
+ * differ from the code: `setSnapshot` on the server before rendering, and SiteContentProvider in the browser.
  *
  * Shape: { "<page id>": { en: { "<dot.path>": "text" }, ar: {...}, noindex, canonical, ogImage } }.
  * A path names one string of that page's copy ("hero.title", "faq.2.a"); "seo.title" and "seo.description"
@@ -19,13 +21,25 @@ export type PageOverride = {
   rows?: Record<string, number>;
 };
 
-const ALL = data as unknown as Record<string, PageOverride>;
+export type Snapshot = Record<string, PageOverride>;
+
+/** What differs from the code, per page id; the same for every visitor, so one per server instance. */
+let ALL: Snapshot = {};
+let version = 0;
+
+/** Installs a newer snapshot (no-op for the same object, so memoized copies stay valid). */
+export function setSnapshot(next: Snapshot) {
+  if (next === ALL) return;
+  ALL = next;
+  version++;
+}
 
 /** Replacements for the key visuals in lib/images.ts, by image key (reserved entry "_images"). */
-export const IMAGE_OVERRIDES = ((data as Record<string, unknown>)._images ?? {}) as Record<
-  string,
-  { src: string; width: number; height: number }
->;
+export const imageOverrides = () =>
+  ((ALL as Record<string, unknown>)._images ?? {}) as Record<
+    string,
+    { src: string; width: number; height: number }
+  >;
 
 /** Every page's copy as written in the code, before overrides: what the panel shows as «پیش‌فرض». */
 export const DEFAULT_COPY: Record<string, Record<Lang, unknown>> = {};
@@ -79,9 +93,7 @@ function resize(root: unknown, path: string, n: number) {
   at.length = n;
 }
 
-export function withOverrides<T extends Record<Lang, unknown>>(id: string, copy: T): T {
-  DEFAULT_COPY[id] = copy;
-  const o = ALL[id];
+function apply<T extends Record<Lang, unknown>>(copy: T, o: PageOverride | undefined): T {
   if (!o?.en && !o?.ar && !o?.rows) return copy;
   const out = clone(copy);
   for (const lang of ["en", "ar"] as const)
@@ -91,6 +103,23 @@ export function withOverrides<T extends Record<Lang, unknown>>(id: string, copy:
       if (!path.startsWith("seo.") || isBag((out[lang] as Record<string, unknown>)?.seo))
         set(out[lang], path, value);
   return out;
+}
+
+/**
+ * A page's `{ en, ar }` copy as visitors see it: each read gives the code's copy with the current snapshot
+ * applied (memoized per snapshot). Getters, not values, so the copy follows the database without a redeploy.
+ */
+export function withOverrides<T extends Record<Lang, unknown>>(id: string, copy: T): T {
+  DEFAULT_COPY[id] = copy;
+  let memo: { v: number; out: T } | null = null;
+  const current = () => {
+    if (!memo || memo.v !== version) memo = { v: version, out: apply(copy, ALL[id]) };
+    return memo.out;
+  };
+  const live = {} as T;
+  for (const lang of ["en", "ar"] as const)
+    Object.defineProperty(live, lang, { enumerable: true, get: () => current()[lang] });
+  return live;
 }
 
 /** noindex, canonical, share image and (hub pages) SEO title and description of one page. */

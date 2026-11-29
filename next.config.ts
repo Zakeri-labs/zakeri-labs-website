@@ -20,10 +20,13 @@ const nextConfig: NextConfig = {
         hostname: "*.supabase.co",
         pathname: "/storage/v1/object/public/site-articles/**",
       },
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/site-images/**",
+      },
     ],
   },
-  // The content panel's JSON is read at request time.
-  outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   // Sajjad (SEO): keep zakeri.dev out of the index. robots.txt stays open so Google can see this header.
   async headers() {
     return [
