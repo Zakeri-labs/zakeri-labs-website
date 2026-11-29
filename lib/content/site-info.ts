@@ -39,7 +39,14 @@ export const SITE_COPY = withOverrides("site", {
       catalog: "IDRAK services and products",
       foundingLocation: "Muscat, Oman",
       crLabel: "Commercial Registration (Oman)",
+      city: "Muscat",
+      country: "Oman",
+      region: "GCC",
+      languages: ["English", "Arabic"],
     },
+    /** llms.txt summary; {name} {legalName} {crNumber} {founder} {url} are filled in */
+    llmsIntro:
+      "{name} ({legalName}, CR {crNumber}) is an Oman company based in Al Khoudh, Al Seeb, Muscat, that builds custom software, AI business automation, WhatsApp AI agents, AI video, content, websites and SEO/GEO for businesses in Oman and the GCC. Founder: {founder}. Every page is available in English and in Arabic under {url}/ar.",
   },
   ar: {
     registeredAddress: "مرتفعات المطار، السيب، مسقط، ص.ب 85، الرمز البريدي 121",

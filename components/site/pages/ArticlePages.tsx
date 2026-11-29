@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { COMMON } from "@/lib/content/common";
 import { ARTICLES_COPY } from "@/lib/content/articles";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -103,7 +104,7 @@ export function ArticleView({ article, lang }: { article: Article; lang: Lang })
       })}
       {jsonLdScript(getBreadcrumbJsonLd(crumbs, lang))}
       <Container className="pt-10 lg:pt-14">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+        <nav aria-label={COMMON[lang].breadcrumb} className="text-sm text-muted-foreground">
           {crumbs.slice(0, -1).map((b) => (
             <Fragment key={b.path}>
               <Link href={localizePathname(b.path, lang)} className="hover:text-primary">

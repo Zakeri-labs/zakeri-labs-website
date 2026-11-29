@@ -791,8 +791,8 @@ function AiDemo() {
                   <Bot className="h-5 w-5" />
                 </span>
                 <div className="text-start">
-                  <p className="text-sm font-semibold">IDRAK AI</p>
-                  <p className="text-[11px] text-emerald-400">online</p>
+                  <p className="text-sm font-semibold">{d.botName}</p>
+                  <p className="text-[11px] text-emerald-400">{d.botStatus}</p>
                 </div>
               </div>
               <div className="flex min-h-[320px] flex-col justify-end gap-2.5 pt-4">

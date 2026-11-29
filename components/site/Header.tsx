@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE } from "@/lib/site";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
@@ -112,7 +113,7 @@ export function Header({
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-6">
-          <Link href="/" aria-label="IDRAK AI Solutions" className="shrink-0 py-1">
+          <Link href="/" aria-label={SITE.name} className="shrink-0 py-1">
             <Logo className="h-9 w-auto sm:h-10" />
           </Link>
 

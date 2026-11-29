@@ -433,7 +433,7 @@ export function LeadWizard({
                         rel="noreferrer"
                         className="font-semibold text-cyan hover:underline"
                       >
-                        WhatsApp
+                        {COMMON[lang].whatsapp}
                       </a>{" "}
                       ·{" "}
                     </>

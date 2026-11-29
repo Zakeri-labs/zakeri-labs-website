@@ -96,7 +96,10 @@ const en = {
     construction: "Construction Supervision Reporting",
     clinic: "Clinic CRM & WhatsApp Assistant",
   },
+  whatsapp: "WhatsApp",
+  breadcrumb: "Breadcrumb",
   footer: {
+    cr: "CR",
     description:
       "AI solutions designed to create real business value through automation, customer experience, content, video and digital products.",
     privacy: "Privacy Policy",
@@ -264,7 +267,10 @@ const ar: CommonCopy = {
     construction: "نظام تقارير الإشراف على البناء",
     clinic: "نظام CRM ومساعد واتساب للعيادات",
   },
+  whatsapp: "WhatsApp",
+  breadcrumb: "Breadcrumb",
   footer: {
+    cr: "CR",
     description:
       "حلول ذكاء اصطناعي مصمّمة لتحقيق قيمة حقيقية للأعمال من خلال الأتمتة وتجربة العملاء والمحتوى والفيديو والمنتجات الرقمية.",
     privacy: "سياسة الخصوصية",

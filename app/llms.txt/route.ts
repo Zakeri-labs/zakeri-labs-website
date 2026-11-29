@@ -2,7 +2,14 @@ import { getPublishedArticles } from "@/lib/articles";
 import { DETAIL_PAGES, type DetailKind } from "@/lib/content/detail";
 import { loadSiteContent } from "@/lib/content/live";
 import { PORTFOLIO } from "@/lib/content/portfolio";
+import { SITE_COPY } from "@/lib/content/site-info";
 import { SITE } from "@/lib/site";
+
+const fill = (t: string) =>
+  t.replace(
+    /\{(name|legalName|crNumber|founder|url)\}/g,
+    (_, k: "name" | "legalName" | "crNumber" | "founder" | "url") => SITE[k],
+  );
 
 export const dynamic = "force-static";
 
@@ -20,7 +27,7 @@ export async function GET() {
   const articles = await getPublishedArticles();
   const body = [
     `# ${SITE.name}`,
-    `> ${SITE.name} (${SITE.legalName}, CR ${SITE.crNumber}) is an Oman company based in Al Khoudh, Al Seeb, Muscat, that builds custom software, AI business automation, WhatsApp AI agents, AI video, content, websites and SEO/GEO for businesses in Oman and the GCC. Founder: ${SITE.founder}. Every page is available in English and in Arabic under ${SITE.url}/ar.`,
+    `> ${fill(SITE_COPY.en.llmsIntro)}`,
     `Office: ${SITE.office.address.en} (map: ${SITE.office.mapUrl}). Hours: ${SITE.office.hours.en}.`,
     `Contact: ${SITE.phone} (WhatsApp), ${SITE.email}, ${SITE.url}/contact. Monthly content packages (social media videos): ${PORTFOLIO.en.packages.items.map((x) => `${x.name} ${x.price} OMR`).join(", ")} a month, details at ${SITE.url}/portfolio#packages. Other work is priced by scope.`,
     section("services", "Services"),

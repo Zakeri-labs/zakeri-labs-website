@@ -133,6 +133,7 @@ export const loadSiteContent = cache(async (): Promise<Snapshot> => {
       if (Object.keys(r.value).length) (snap as Record<string, unknown>)._images = r.value;
       continue;
     }
+    if (!(r.id in DEFAULT_COPY) && !(r.id in PUBLIC_PAGE_PATHS)) continue; // only page copy reaches pages and browsers
     const d = difference(r.id, r.value as PageOverride);
     if (d) snap[r.id] = d;
   }

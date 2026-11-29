@@ -61,7 +61,7 @@ FAQ: ${s.faq.items.map((f) => `Q: ${f.q} A: ${f.a}`).join(" ")}
 }
 
 const system = (template: string) =>
-  template.replaceAll("{{phone}}", SITE.phone).replace("{{knowledge}}", knowledge());
+  template.replaceAll("{{phone}}", () => SITE.phone).replace("{{knowledge}}", () => knowledge());
 
 // Best-effort abuse guard (per instance): 20 requests / 10 min per IP.
 const hits = new Map<string, number[]>();

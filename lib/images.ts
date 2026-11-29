@@ -16,8 +16,16 @@ import web from "@/assets/images/web.webp";
 import whatsapp from "@/assets/images/whatsapp.webp";
 import { PROJECT_IMAGES } from "@/lib/project-images";
 
-/** A file in /public: share images and client logos (no build-time blur). */
-const file = (src: string, width: number, height: number) => ({ src, width, height });
+// some places ask for a blur placeholder: one navy pixel stands in for it
+const NAVY = "data:image/gif;base64,R0lGODlhAQABAIAAAAoNHQAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
+
+/** A file in /public: share images and client logos (no build-time blur, so the navy pixel). */
+const file = (src: string, width: number, height: number) => ({
+  src,
+  width,
+  height,
+  blurDataURL: NAVY,
+});
 
 /** Client logos (real clients only, Hossein 26 Nov 2026); names and order in HOME.clients, components/site/Clients.tsx. */
 export const CLIENT_LOGOS = {
@@ -60,8 +68,6 @@ export const DEFAULT_IMG = BUILT_IN;
 
 // A replacement uploaded in the admin panel (admin.omanai.tech → صفحه‌های سایت → عکس‌های سایت) takes the place of
 // the built-in file everywhere it is used; it has no blur placeholder, so it is passed as a plain src with its size.
-// some places ask for a blur placeholder: one navy pixel stands in for it
-const NAVY = "data:image/gif;base64,R0lGODlhAQABAIAAAAoNHQAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
 
 // Getters, so a replacement saved in the panel shows without a redeploy (see lib/content/overrides.ts).
 export const IMG = Object.defineProperties(

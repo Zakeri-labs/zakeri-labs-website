@@ -22,10 +22,11 @@ import {
   getFaqJsonLd,
   jsonLdScript,
 } from "@/lib/seo";
+import { SITE_COPY } from "@/lib/content/site-info";
 import { SITE } from "@/lib/site";
 
 const ORG = { "@id": `${SITE.url}/#organization` };
-const OMAN = { "@type": "Country", name: "Oman" };
+const oman = () => ({ "@type": "Country", name: SITE_COPY.en.jsonLd.country });
 /** First publish of the case studies (Sajjad architecture, Nov 2026). */
 const CASES_PUBLISHED = "2026-11-14";
 
@@ -47,7 +48,7 @@ function mainJsonLd(e: DetailEntry, lang: Lang) {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       publisher: ORG,
-      areaServed: OMAN,
+      areaServed: oman(),
     };
   if (e.kind === "work")
     return {
@@ -65,7 +66,7 @@ function mainJsonLd(e: DetailEntry, lang: Lang) {
     "@type": "Service",
     serviceType: d.name,
     provider: ORG,
-    areaServed: OMAN,
+    areaServed: oman(),
     ...(e.kind === "industries" ? { audience: { "@type": "BusinessAudience", name: d.name } } : {}),
   };
 }
@@ -75,6 +76,7 @@ function hubName(kind: DetailKind, lang: Lang) {
 }
 
 async function metadata(kind: DetailKind, slug: string, lang: Lang) {
+  if (!getDetail(kind, slug)) notFound(); // slugs live in code: no database read for a wrong URL
   await loadSiteContent();
   const e = getDetail(kind, slug);
   if (!e) notFound();
@@ -98,6 +100,7 @@ async function metadata(kind: DetailKind, slug: string, lang: Lang) {
 }
 
 async function render(kind: DetailKind, slug: string, lang: Lang) {
+  if (!getDetail(kind, slug)) notFound();
   await loadSiteContent();
   const e = getDetail(kind, slug);
   if (!e) notFound();

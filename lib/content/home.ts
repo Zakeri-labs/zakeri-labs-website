@@ -181,6 +181,8 @@ const en = {
     cta: "View All Work",
   },
   demo: {
+    botName: "IDRAK AI",
+    botStatus: "online",
     eyebrow: "Proof, not promises",
     title: "We don’t just talk about AI. Talk to ours.",
     text: "The assistant on this site is built by IDRAK. Ask it anything about your business — the same technology can answer your customers on WhatsApp, day and night.",
@@ -430,6 +432,8 @@ const ar: HomeCopy = {
     cta: "عرض جميع الأعمال",
   },
   demo: {
+    botName: "IDRAK AI",
+    botStatus: "online",
     eyebrow: "دليل لا وعود",
     title: "لا نتحدث عن الذكاء الاصطناعي فقط. تحدّث مع ذكائنا.",
     text: "المساعد على هذا الموقع من بناء إدراك. اسأله أي شيء عن عملك — التقنية نفسها يمكنها الرد على عملائك عبر واتساب ليلاً ونهاراً.",

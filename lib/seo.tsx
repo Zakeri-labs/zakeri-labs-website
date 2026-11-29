@@ -388,9 +388,13 @@ export function getOrganizationJsonLd(lang: Lang) {
     },
     // Local SEO: based in Muscat, serving Oman and the GCC.
     areaServed: [
-      { "@type": "City", name: "Muscat", containedInPlace: { "@type": "Country", name: "Oman" } },
-      { "@type": "Country", name: "Oman" },
-      { "@type": "Place", name: "GCC" },
+      {
+        "@type": "City",
+        name: SITE_COPY.en.jsonLd.city,
+        containedInPlace: { "@type": "Country", name: SITE_COPY.en.jsonLd.country },
+      },
+      { "@type": "Country", name: SITE_COPY.en.jsonLd.country },
+      { "@type": "Place", name: SITE_COPY.en.jsonLd.region },
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -398,7 +402,7 @@ export function getOrganizationJsonLd(lang: Lang) {
       telephone: `+${SITE.phoneRaw}`,
       email: SITE.email,
       areaServed: "OM",
-      availableLanguage: ["English", "Arabic"],
+      availableLanguage: SITE_COPY.en.jsonLd.languages,
     },
     knowsLanguage: ["en", "ar"],
     knowsAbout: DETAIL_PAGES.services.map((e) => e.en.name),
@@ -445,7 +449,7 @@ function serviceList(
         description: e[lang].summary,
         url: absoluteUrl(localizePathname(`/${kind}/${e.slug}`, lang)),
         provider,
-        areaServed: { "@type": "Country", name: "Oman" },
+        areaServed: { "@type": "Country", name: SITE_COPY.en.jsonLd.country },
       },
     })),
   };

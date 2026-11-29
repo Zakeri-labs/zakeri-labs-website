@@ -50,7 +50,7 @@ export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) 
   return (
     <>
       <nav
-        aria-label="Breadcrumb"
+        aria-label={COMMON[lang].breadcrumb}
         className="relative z-10 mx-auto -mb-6 max-w-7xl px-4 pt-6 sm:px-6 lg:px-8"
       >
         <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
