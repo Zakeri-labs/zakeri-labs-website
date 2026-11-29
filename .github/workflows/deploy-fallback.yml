@@ -1,0 +1,54 @@
+# Fallback deploy for omanai.tech: Vercel's Git integration is the main path; this deploys with the CLI
+# only when that did not produce a READY production deploy for the pushed commit.
+name: Deploy fallback
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-fallback
+  cancel-in-progress: false
+
+jobs:
+  # Two deploy paths, so one failing (e.g. GitHub billing, a Vercel Git outage) does not stop production:
+  #   1. Vercel's Git integration deploys every push to main by itself.
+  #   2. This job waits for that deploy; only when it did not get READY does it deploy with the CLI.
+  # Repo variable DEPLOY_VIA switches it: "auto" (default), "actions" (always deploy here), "vercel" (never).
+  deploy:
+    if: vars.DEPLOY_VIA != 'vercel'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_mxu4wn2pideU2VepCXotPCbn
+      VERCEL_PROJECT_ID: prj_Vx3piE4pvKrjsNrtueafFvykOqJM
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      MODE: ${{ vars.DEPLOY_VIA || 'auto' }}
+    steps:
+      - name: Did Vercel's Git integration deploy this commit?
+        id: git
+        run: |
+          [ "$MODE" = actions ] && { echo "done=no" >> "$GITHUB_OUTPUT"; exit 0; }
+          state=none
+          for i in $(seq 1 40); do # up to 10 minutes
+            state=$(curl -sf "https://api.vercel.com/v6/deployments?projectId=$VERCEL_PROJECT_ID&teamId=$VERCEL_ORG_ID&target=production&limit=20" \
+              -H "Authorization: Bearer $VERCEL_TOKEN" | jq -r --arg sha "$GITHUB_SHA" \
+              '[.deployments[] | select(.meta.githubCommitSha == $sha) | .state] | if index("READY") then "READY" elif length == 0 then "none" else .[0] end') || state=none
+            echo "attempt $i: $state"
+            case "$state" in READY) break ;; ERROR|CANCELED) break ;; esac
+            sleep 15
+          done
+          [ "$state" = READY ] && echo "done=yes" >> "$GITHUB_OUTPUT" || echo "done=no" >> "$GITHUB_OUTPUT"
+      - name: Still the newest commit on main?
+        id: head
+        if: steps.git.outputs.done == 'no'
+        run: |
+          head=$(git ls-remote "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+          # a newer push has its own run; deploying this older commit after it would roll production back
+          [ "$head" = "$GITHUB_SHA" ] && echo "deploy=yes" >> "$GITHUB_OUTPUT" || echo "deploy=no" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.head.outputs.deploy == 'yes'
+      - if: steps.head.outputs.deploy == 'yes'
+        run: rm -rf .git .github
+      - if: steps.head.outputs.deploy == 'yes'
+        run: npx --yes vercel@58.9.0 deploy --prod --yes --token "$VERCEL_TOKEN"
