@@ -59,3 +59,21 @@ Abuse guards: honeypot field, server-side validation, 5 submissions per IP per 1
 Set `NEXT_PUBLIC_GTM_ID` (`GTM-XXXXXXX`) on Vercel and redeploy; without it nothing is loaded.
 dataLayer events: `generate_lead` (contact form sent), `portfolio_video_play` (`video_id`, `video_title`, `video_kind`),
 plus the older `contact_form_started`, `contact_form_submitted`, `whatsapp|email|phone_contact_clicked`.
+
+## content-hub (automatic articles)
+
+The central content panel (ch.ghcompany.ir) delivers articles through three signed routes in
+`app/api/content-hub` (article list, profile, webhook). A delivery is a GitHub commit: the article JSON in
+`content/articles/<slug>.json` (the same file Keystatic writes) and its images in
+`public/images/articles/<slug>/`, so it redeploys the site and shows in Keystatic and admin.omanai.tech.
+`content/content-hub.json` records which articles the panel wrote; once someone edits one in Keystatic the
+panel never writes it again. See `lib/content-hub/handlers.ts`.
+
+Env on Vercel (until all are set the routes answer 404):
+
+- `CONTENT_HUB_READ_KEYS`, `CONTENT_HUB_WEBHOOK_KEYS`: `keyId:secret` pairs issued by the panel
+- `CONTENT_HUB_MEDIA_ORIGIN`: the panel's storage origin; the only source images are taken from
+- `CONTENT_HUB_GITHUB_TOKEN`: fine-grained token, this repository only, Contents: read and write
+  (optional `CONTENT_HUB_GITHUB_REPO`, `CONTENT_HUB_GITHUB_BRANCH`, default `main`)
+
+Test: `node --experimental-strip-types --test lib/content-hub/content-hub.test.ts`.
