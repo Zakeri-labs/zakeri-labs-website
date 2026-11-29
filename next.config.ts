@@ -1,26 +1,4 @@
-import { readFileSync } from "node:fs";
-
 import type { NextConfig } from "next";
-
-// Redirects added in the Keystatic panel (content/redirects.json); applied on the next deploy.
-const panelRedirects = (
-  JSON.parse(readFileSync("content/redirects.json", "utf8")) as {
-    items: { from: string; to: string; permanent: boolean }[];
-  }
-).items.filter((r) => /^\/[\w\-/.]*$/.test(r.from) && /^(\/|https?:\/\/)\S*$/.test(r.to));
-
-// 301s for the old URLs. Farsi was retired; its pages fold into English.
-const moved: [string, string][] = [
-  ["/pricing", "/how-we-work"],
-  ["/case-study", "/work"],
-  ["/insights", "/articles"],
-  // Sajjad's architecture (Nov 2026): Selected Work became Work.
-  ["/selected-work", "/work"],
-  ["/policy", "/privacy"],
-  // The videos page became the video portfolio (Zakeri, 16 Nov 2026).
-  ["/videos", "/portfolio"],
-  ["/privacy-policy", "/privacy"],
-];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -73,23 +51,8 @@ const nextConfig: NextConfig = {
         destination: "https://omanai.tech/:path*",
         permanent: true,
       },
-      ...panelRedirects.map((r) => ({ source: r.from, destination: r.to, permanent: r.permanent })),
-      ...moved.flatMap(([from, to]) => [
-        { source: from, destination: to, statusCode: 301 as const },
-        { source: `/ar${from}`, destination: `/ar${to}`, statusCode: 301 as const },
-        { source: `/fa${from}`, destination: to, statusCode: 301 as const },
-      ]),
-      // Careers live on the hiring site.
-      {
-        source: "/:p(careers|jobs)",
-        destination: "https://job.omanai.tech",
-        statusCode: 301 as const,
-      },
-      {
-        source: "/ar/:p(careers|jobs)",
-        destination: "https://job.omanai.tech",
-        statusCode: 301 as const,
-      },
+      // Old-URL and careers redirects are editable now: site_content 'redirects', applied in middleware.ts.
+      // /fa (Farsi was retired) folds into English; a /fa/<old url> then takes the editable redirect too.
       { source: "/fa", destination: "/", statusCode: 301 as const },
       { source: "/fa/:path*", destination: "/:path*", statusCode: 301 as const },
     ];
