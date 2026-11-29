@@ -92,6 +92,6 @@ export const IMG = Object.defineProperties(
  */
 export function listImage(value: string, width = 1200, height = 675) {
   const key = value as keyof typeof BUILT_IN;
-  if (key in BUILT_IN) return IMG[key];
+  if (Object.hasOwn(BUILT_IN, key)) return IMG[key];
   return { src: value, width, height, blurDataURL: NAVY };
 }

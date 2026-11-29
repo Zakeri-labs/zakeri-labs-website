@@ -28,8 +28,7 @@ export const SITE_COPY = withOverrides("site", {
       openDays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
       opens: "08:00",
       closes: "17:00",
-      mapUrl: "https://maps.google.com/?q=23.614832,58.204288",
-      directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=23.614832,58.204288",
+      /** map pin; the map and directions links are built from it */
       lat: "23.614832",
       lng: "58.204288",
     },

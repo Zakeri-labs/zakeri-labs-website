@@ -9,6 +9,14 @@ import type { Lang } from "@/lib/locales";
 const en = () => SITE_COPY.en;
 const ar = () => SITE_COPY.ar;
 
+/** The office pin as written (strings keep their digits); a broken value falls back to the office. */
+const pin = () => {
+  const { lat, lng } = en().office;
+  const ok = (v: string, max: number) =>
+    /^-?\d{1,3}(\.\d{1,8})?$/.test(v) && Math.abs(Number(v)) <= max;
+  return ok(lat, 90) && ok(lng, 180) ? { lat, lng } : { lat: "23.614832", lng: "58.204288" };
+};
+
 export const SITE = {
   /** Brand used in titles, header, footer and structured data. */
   get name() {
@@ -56,13 +64,15 @@ export const SITE = {
     country: "OM",
     /** map pin, editable in «site» (office.lat / office.lng) */
     get lat() {
-      return Number(en().office.lat);
+      return Number(pin().lat);
     },
     get lng() {
-      return Number(en().office.lng);
+      return Number(pin().lng);
     },
+    /** both map links follow the pin */
     get mapUrl() {
-      return en().office.mapUrl;
+      const p = pin();
+      return `https://maps.google.com/?q=${p.lat},${p.lng}`;
     },
     get hours() {
       return { en: en().office.hours, ar: ar().office.hours };
@@ -77,7 +87,8 @@ export const SITE = {
       return en().office.closes;
     },
     get directionsUrl() {
-      return en().office.directionsUrl;
+      const p = pin();
+      return `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
     },
   },
   get founder() {
@@ -121,4 +132,4 @@ const TOKENS: Record<string, (lang: Lang) => string> = {
   officeArea: (l) => SITE.office.area[l],
   hours: (l) => SITE.office.hours[l],
 };
-setTokenResolver((name, lang) => TOKENS[name]?.(lang));
+setTokenResolver((name, lang) => (Object.hasOwn(TOKENS, name) ? TOKENS[name](lang) : undefined));

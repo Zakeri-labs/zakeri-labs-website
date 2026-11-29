@@ -155,8 +155,9 @@ export function withOverrides<T extends Record<Lang, unknown>>(id: string, copy:
   const current = () => {
     if (!memo || memo.v !== version) {
       const applied = apply(copy, ALL[id]);
-      const en = fill(applied.en, "en");
-      const ar = fill(applied.ar, "ar");
+      // the «site» row is where token values come from: filling it would read itself
+      const en = id === "site" ? applied.en : fill(applied.en, "en");
+      const ar = id === "site" ? applied.ar : fill(applied.ar, "ar");
       memo = {
         v: version,
         out: en === applied.en && ar === applied.ar ? applied : ({ ...applied, en, ar } as T),

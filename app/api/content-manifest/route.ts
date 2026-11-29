@@ -55,7 +55,7 @@ const NAMES: Record<string, string> = {
   common: "Shared: menu, footer, forms",
   site: "Company facts: name, phone, email, addresses, hours",
   articles: "Articles page labels",
-  projects: "Website portfolio: project names, links, sectors",
+  projects: "Website portfolio: sector names and card labels",
   errors: "404 and error pages",
 };
 
