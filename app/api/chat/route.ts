@@ -6,7 +6,8 @@ import { PRODUCTS } from "@/lib/content/products";
 import { SERVICES } from "@/lib/content/services";
 import { PORTFOLIO } from "@/lib/content/portfolio";
 import { SITE } from "@/lib/site";
-import { loadSiteContent } from "@/lib/content/live";
+import { DEFAULT_CHAT_PROMPT } from "@/lib/content/chat";
+import { loadChatPrompt, loadSiteContent } from "@/lib/content/live";
 
 const MODEL = "google/gemini-2.5-flash";
 const GATEWAY = "https://ai-gateway.vercel.sh/v1/chat/completions";
@@ -59,17 +60,8 @@ FAQ: ${s.faq.items.map((f) => `Q: ${f.q} A: ${f.a}`).join(" ")}
 `.trim();
 }
 
-const system =
-  () => `You are "IDRAK AI", the assistant on the IDRAK AI Solutions website. You are living proof that IDRAK builds useful AI.
-Rules:
-- Reply in the visitor's language (Arabic, English, or Persian). Keep answers short: 2–5 sentences or a few bullets. Warm, confident, practical.
-- Only use the knowledge below. Never invent prices, timelines, client names, results or features. If you don't know, say so and offer to connect them with the team.
-- Pricing: content packages have fixed monthly prices (CONTENT PACKAGES below; in Arabic use their Arabic names and ر.ع). Everything else depends on scope; offer a quick conversation.
-- Always steer toward the next step: ask about their business challenge, then suggest the contact form (/contact) or WhatsApp (${SITE.phone}).
-- Plain text only (no markdown tables or headings).
-
-KNOWLEDGE:
-${knowledge()}`;
+const system = (template: string) =>
+  template.replaceAll("{{phone}}", () => SITE.phone).replace("{{knowledge}}", () => knowledge());
 
 // Best-effort abuse guard (per instance): 20 requests / 10 min per IP.
 const hits = new Map<string, number[]>();
@@ -92,6 +84,7 @@ export async function POST(request: Request) {
   if (limited(ip)) return new Response("rate_limited", { status: 429 });
 
   await loadSiteContent().catch(() => {}); // the code's copy if Supabase is down
+  const prompt = (await loadChatPrompt()) ?? DEFAULT_CHAT_PROMPT;
   const upstream = await fetch(GATEWAY, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -100,7 +93,7 @@ export async function POST(request: Request) {
       stream: true,
       max_tokens: 500,
       temperature: 0.4,
-      messages: [{ role: "system", content: system() }, ...parsed.data.messages],
+      messages: [{ role: "system", content: system(prompt) }, ...parsed.data.messages],
     }),
   });
   if (!upstream.ok || !upstream.body) {

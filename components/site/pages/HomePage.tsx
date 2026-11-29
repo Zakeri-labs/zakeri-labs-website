@@ -562,22 +562,8 @@ function Solutions() {
 
 /* ========================================================== Industries */
 
-const INDUSTRIES_COPY = {
-  en: {
-    eyebrow: "Solutions by industry",
-    title: "Built for the way your sector works.",
-    all: "All industries",
-  },
-  ar: {
-    eyebrow: "حلول حسب القطاع",
-    title: "مبنية حول طريقة عمل قطاعك.",
-    all: "جميع القطاعات",
-  },
-};
-
 function Industries({ links }: { links: NavMenus["industries"] }) {
-  const { lang } = useI18n();
-  const t = INDUSTRIES_COPY[lang];
+  const t = useCopy(HOME).industries;
   return (
     <section className="py-16 lg:py-24">
       <Container>
@@ -805,8 +791,8 @@ function AiDemo() {
                   <Bot className="h-5 w-5" />
                 </span>
                 <div className="text-start">
-                  <p className="text-sm font-semibold">IDRAK AI</p>
-                  <p className="text-[11px] text-emerald-400">online</p>
+                  <p className="text-sm font-semibold">{d.botName}</p>
+                  <p className="text-[11px] text-emerald-400">{d.botStatus}</p>
                 </div>
               </div>
               <div className="flex min-h-[320px] flex-col justify-end gap-2.5 pt-4">

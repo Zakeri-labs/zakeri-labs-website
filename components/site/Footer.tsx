@@ -138,8 +138,9 @@ export function Footer({
         <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name}. {c.footer.rights}
+            {/* prettier-ignore */}
             <span className="mt-1 block rtl:text-right" dir="ltr">
-              {SITE.legalName} · <span className="whitespace-nowrap">CR {SITE.crNumber}</span> ·{" "}
+              {SITE.legalName} · <span className="whitespace-nowrap">{`${c.footer.cr} `}{SITE.crNumber}</span> ·{" "}
               {SITE.legalCity}
             </span>
           </p>
@@ -150,14 +151,14 @@ export function Footer({
                 prefetch={false}
                 className="whitespace-nowrap transition hover:text-primary"
               >
-                {lang === "ar" ? "سياسة الخصوصية" : "Privacy Policy"}
+                {c.footer.privacy}
               </Link>
               <Link
                 href="/terms"
                 prefetch={false}
                 className="whitespace-nowrap transition hover:text-primary"
               >
-                {lang === "ar" ? "شروط الخدمة" : "Terms"}
+                {c.footer.terms}
               </Link>
             </p>
             <p>{c.footer.tagline}</p>

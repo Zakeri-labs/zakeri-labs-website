@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { SITE_COPY } from "@/lib/content/site-info";
+import { IMG } from "@/lib/images";
 import { ABOUT } from "@/lib/content/about";
 import { COMMON } from "@/lib/content/common";
 import { CONTACT } from "@/lib/content/contact";
@@ -202,13 +204,14 @@ export function absoluteUrl(pathname: string): string {
 }
 
 /** app/opengraph-image.jpg, set explicitly: per-page `openGraph` objects replace the inherited one. */
-const SHARE_IMAGE = {
-  url: "/opengraph-image.jpg",
-  width: 1200,
-  height: 630,
-  alt: "IDRAK AI Solutions — Beyond the AI hype. Real results for real business.",
-  type: "image/jpeg",
-};
+/** The default share image (replaceable in the admin panel as key visual «ogDefault»). */
+const shareDefault = () => ({
+  url: IMG.ogDefault.src,
+  width: IMG.ogDefault.width,
+  height: IMG.ogDefault.height,
+  alt: SITE_COPY.en.shareImageAlt,
+  ...(IMG.ogDefault.src === "/opengraph-image.jpg" ? { type: "image/jpeg" } : {}),
+});
 
 export type SeoOverride = {
   title?: string;
@@ -217,10 +220,14 @@ export type SeoOverride = {
   canonical?: string;
   /** Site path or absolute URL of a 1200×630 share image. */
   ogImage?: string;
+  ogTitle?: string;
+  ogDescription?: string;
 };
 
 /** Pages with their own default share image (1200×630, in /public/og). */
-const PAGE_IMAGE: Partial<Record<PublicPage, string>> = { portfolio: "/og/portfolio.jpg" };
+const PAGE_IMAGE: Partial<Record<PublicPage, () => string>> = {
+  portfolio: () => IMG.ogPortfolio.src,
+};
 
 /** A share image picked in the admin panel, in the shape buildMetadata wants. */
 export const shareImage = (url: string | undefined, alt: string) =>
@@ -241,11 +248,11 @@ export function createPageMetadata(
     lang,
     title,
     description,
-    ogTitle: override.title || e.ogTitle,
-    ogDescription: override.description || e.ogDescription,
+    ogTitle: override.ogTitle || override.title || e.ogTitle,
+    ogDescription: override.ogDescription || override.description || e.ogDescription,
     noindex: override.noindex,
     canonical: override.canonical,
-    image: shareImage(override.ogImage ?? PAGE_IMAGE[page], title),
+    image: shareImage(override.ogImage ?? PAGE_IMAGE[page]?.(), title),
   });
 }
 
@@ -277,7 +284,7 @@ export function buildMetadata({
   ogUrl?: string;
 }): Metadata {
   const canonical = canonicalOverride || absoluteUrl(localizePathname(path, lang));
-  const images = [image ?? SHARE_IMAGE];
+  const images = [image ?? shareDefault()];
 
   return {
     title: { absolute: title },
@@ -355,15 +362,15 @@ export function getOrganizationJsonLd(lang: Lang) {
     "@type": ["Organization", "ProfessionalService"],
     "@id": ORG_ID,
     name: SITE.name,
-    alternateName: ["IDRAK", "إدراك للحلول الذكية"],
+    alternateName: SITE_COPY.en.jsonLd.alternateNames,
     legalName: SITE.legalName,
     url: SITE.url,
     logo: absoluteUrl("/icon.png"),
-    image: absoluteUrl("/opengraph-image.jpg"),
+    image: absoluteUrl(IMG.ogDefault.src),
     email: SITE.email,
     telephone: `+${SITE.phoneRaw}`,
     description: COMMON[lang].footer.description,
-    foundingLocation: { "@type": "Place", name: "Muscat, Oman" },
+    foundingLocation: { "@type": "Place", name: SITE_COPY.en.jsonLd.foundingLocation },
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.office.street,
@@ -381,9 +388,13 @@ export function getOrganizationJsonLd(lang: Lang) {
     },
     // Local SEO: based in Muscat, serving Oman and the GCC.
     areaServed: [
-      { "@type": "City", name: "Muscat", containedInPlace: { "@type": "Country", name: "Oman" } },
-      { "@type": "Country", name: "Oman" },
-      { "@type": "Place", name: "GCC" },
+      {
+        "@type": "City",
+        name: SITE_COPY.en.jsonLd.city,
+        containedInPlace: { "@type": "Country", name: SITE_COPY.en.jsonLd.country },
+      },
+      { "@type": "Country", name: SITE_COPY.en.jsonLd.country },
+      { "@type": "Place", name: SITE_COPY.en.jsonLd.region },
     ],
     contactPoint: {
       "@type": "ContactPoint",
@@ -391,13 +402,13 @@ export function getOrganizationJsonLd(lang: Lang) {
       telephone: `+${SITE.phoneRaw}`,
       email: SITE.email,
       areaServed: "OM",
-      availableLanguage: ["English", "Arabic"],
+      availableLanguage: SITE_COPY.en.jsonLd.languages,
     },
     knowsLanguage: ["en", "ar"],
     knowsAbout: DETAIL_PAGES.services.map((e) => e.en.name),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: lang === "ar" ? "خدمات ومنتجات إدراك" : "IDRAK services and products",
+      name: SITE_COPY[lang].jsonLd.catalog,
       itemListElement: [...DETAIL_PAGES.services, ...DETAIL_PAGES.products].map((e) => ({
         "@type": "Offer",
         itemOffered: {
@@ -408,10 +419,10 @@ export function getOrganizationJsonLd(lang: Lang) {
       })),
     },
     ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
-    founder: { "@type": "Person", name: SITE.founder, jobTitle: "Founder & CEO" },
+    founder: { "@type": "Person", name: SITE.founder, jobTitle: SITE_COPY.en.founderTitle },
     identifier: {
       "@type": "PropertyValue",
-      propertyID: "Commercial Registration (Oman)",
+      propertyID: SITE_COPY.en.jsonLd.crLabel,
       value: SITE.crNumber,
     },
   };
@@ -438,7 +449,7 @@ function serviceList(
         description: e[lang].summary,
         url: absoluteUrl(localizePathname(`/${kind}/${e.slug}`, lang)),
         provider,
-        areaServed: { "@type": "Country", name: "Oman" },
+        areaServed: { "@type": "Country", name: SITE_COPY.en.jsonLd.country },
       },
     })),
   };
@@ -513,7 +524,7 @@ export function getAboutJsonLd(lang: Lang) {
     mainEntity: {
       "@type": "Person",
       name: SITE.founder,
-      jobTitle: "Founder & CEO",
+      jobTitle: SITE_COPY.en.founderTitle,
       worksFor: provider,
       description: ABOUT[lang].founder.paragraphs[0],
     },

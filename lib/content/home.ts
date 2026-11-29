@@ -181,6 +181,8 @@ const en = {
     cta: "View All Work",
   },
   demo: {
+    botName: "IDRAK AI",
+    botStatus: "online",
     eyebrow: "Proof, not promises",
     title: "We don’t just talk about AI. Talk to ours.",
     text: "The assistant on this site is built by IDRAK. Ask it anything about your business — the same technology can answer your customers on WhatsApp, day and night.",
@@ -203,6 +205,25 @@ const en = {
   clients: {
     eyebrow: "Our clients",
     title: "Clients we’ve delivered for",
+    /** one per logo, in the order of components/site/Clients.tsx */
+    names: [
+      "Rovellux Properties",
+      "Darna",
+      "Orvello",
+      "Sunrise Global",
+      "Ofogh",
+      "Safir Al-Salam",
+      "Iranian Carpet Trading",
+      "Aria Carpet",
+      "Secromed",
+      "Hills Eli Mart",
+      "Rahil Mostafaee",
+    ],
+  },
+  industries: {
+    eyebrow: "Solutions by industry",
+    title: "Built for the way your sector works.",
+    all: "All industries",
   },
   founder: {
     eyebrow: "Founder & CEO",
@@ -411,6 +432,8 @@ const ar: HomeCopy = {
     cta: "عرض جميع الأعمال",
   },
   demo: {
+    botName: "IDRAK AI",
+    botStatus: "online",
     eyebrow: "دليل لا وعود",
     title: "لا نتحدث عن الذكاء الاصطناعي فقط. تحدّث مع ذكائنا.",
     text: "المساعد على هذا الموقع من بناء إدراك. اسأله أي شيء عن عملك — التقنية نفسها يمكنها الرد على عملائك عبر واتساب ليلاً ونهاراً.",
@@ -427,6 +450,24 @@ const ar: HomeCopy = {
   clients: {
     eyebrow: "عملاؤنا",
     title: "عملاء أنجزنا لهم مشاريعهم",
+    names: [
+      "Rovellux Properties",
+      "Darna",
+      "Orvello",
+      "Sunrise Global",
+      "Ofogh",
+      "Safir Al-Salam",
+      "Iranian Carpet Trading",
+      "Aria Carpet",
+      "Secromed",
+      "Hills Eli Mart",
+      "Rahil Mostafaee",
+    ],
+  },
+  industries: {
+    eyebrow: "حلول حسب القطاع",
+    title: "مبنية حول طريقة عمل قطاعك.",
+    all: "جميع القطاعات",
   },
   founder: {
     eyebrow: "المؤسس والرئيس التنفيذي",

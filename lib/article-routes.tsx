@@ -44,7 +44,7 @@ export const articleRoute = {
     return buildMetadata({
       path: `/articles/${a.slug}`,
       lang,
-      title: a[lang].seoTitle || `${a[lang].title} | IDRAK`,
+      title: a[lang].seoTitle || `${a[lang].title}${ARTICLES_COPY[lang].titleSuffix}`,
       description: a[lang].description,
       type: "article",
       image: { url: a.image, width: 1024, height: 1024, alt: a[lang].imageAlt },

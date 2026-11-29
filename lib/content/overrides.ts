@@ -132,6 +132,8 @@ export const pageMeta = (id: string) => {
     ogImage: o.ogImage?.trim() || undefined,
     title: (lang: Lang) => text(lang, "seo.title"),
     description: (lang: Lang) => text(lang, "seo.description"),
+    ogTitle: (lang: Lang) => text(lang, "seo.ogTitle"),
+    ogDescription: (lang: Lang) => text(lang, "seo.ogDescription"),
   };
 };
 

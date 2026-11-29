@@ -49,6 +49,8 @@ async function pageMetadata(page: PublicPage, lang: Lang) {
   return createPageMetadata(page, lang, {
     title: m.title(lang),
     description: m.description(lang),
+    ogTitle: m.ogTitle(lang),
+    ogDescription: m.ogDescription(lang),
     noindex: m.noindex,
     canonical: m.canonical,
     ogImage: m.ogImage,

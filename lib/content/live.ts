@@ -3,6 +3,11 @@ import "server-only";
 import { cache } from "react";
 
 import { ABOUT } from "@/lib/content/about";
+import { ARTICLES_COPY } from "@/lib/content/articles";
+import { ERRORS } from "@/lib/content/errors";
+import { INDUSTRIES_HUB } from "@/lib/content/industries";
+import { PROJECTS_COPY } from "@/lib/content/projects";
+import { SITE_COPY } from "@/lib/content/site-info";
 import { COMMON } from "@/lib/content/common";
 import { CONTACT } from "@/lib/content/contact";
 import { DELETION } from "@/lib/content/deletion";
@@ -55,7 +60,7 @@ void [
   TERMS,
   WORK,
 ];
-void DETAIL_PAGES;
+void [DETAIL_PAGES, ARTICLES_COPY, ERRORS, INDUSTRIES_HUB, PROJECTS_COPY, SITE_COPY];
 
 const LANGS = ["en", "ar"] as const;
 
@@ -71,6 +76,8 @@ function buildDefault(id: string): Record<Lang, Record<string, string>> {
       copy[l] = {
         "seo.title": (m.title as { absolute: string }).absolute,
         "seo.description": m.description ?? "",
+        "seo.ogTitle": String(m.openGraph?.title ?? ""),
+        "seo.ogDescription": m.openGraph?.description ?? "",
         ...copy[l],
       };
     }
@@ -108,12 +115,15 @@ export const loadSiteContent = cache(async (): Promise<Snapshot> => {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return {}; // local dev without the CRM: the code's copy
-  const res = await fetch(`${url}/rest/v1/site_content?select=id,value&id=neq.redirects`, {
-    headers: { apikey: key, Authorization: `Bearer ${key}` },
-    // saves revalidate the tag at once; the hour is only a safety net
-    next: { revalidate: 3600, tags: [SITE_CONTENT_TAG] },
-    signal: AbortSignal.timeout(8000),
-  });
+  const res = await fetch(
+    `${url}/rest/v1/site_content?select=id,value&id=not.in.(redirects,chat)`,
+    {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      // saves revalidate the tag at once; the hour is only a safety net
+      next: { revalidate: 3600, tags: [SITE_CONTENT_TAG] },
+      signal: AbortSignal.timeout(8000),
+    },
+  );
   // Throwing keeps the last good ISR page instead of caching the code's copy during a Supabase blip.
   if (!res.ok) throw new Error(`site_content: HTTP ${res.status}`);
   const rows = (await res.json()) as { id: string; value: Record<string, unknown> }[];
@@ -123,6 +133,7 @@ export const loadSiteContent = cache(async (): Promise<Snapshot> => {
       if (Object.keys(r.value).length) (snap as Record<string, unknown>)._images = r.value;
       continue;
     }
+    if (!(r.id in DEFAULT_COPY) && !(r.id in PUBLIC_PAGE_PATHS)) continue; // only page copy reaches pages and browsers
     const d = difference(r.id, r.value as PageOverride);
     if (d) snap[r.id] = d;
   }
@@ -132,3 +143,25 @@ export const loadSiteContent = cache(async (): Promise<Snapshot> => {
   setSnapshot(last.snap);
   return last.snap;
 });
+
+/**
+ * The chatbot's instructions (row 'chat', edited by the owners only). `{{phone}}` and `{{knowledge}}` are
+ * filled in by app/api/chat. Server only: never part of the browser snapshot.
+ */
+export async function loadChatPrompt(): Promise<string | null> {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return null;
+  try {
+    const res = await fetch(`${url}/rest/v1/site_content?select=value&id=eq.chat`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      next: { revalidate: 3600, tags: [SITE_CONTENT_TAG] },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const prompt = ((await res.json()) as { value?: { prompt?: unknown } }[])[0]?.value?.prompt;
+    return typeof prompt === "string" && prompt.includes("{{knowledge}}") ? prompt : null;
+  } catch {
+    return null;
+  }
+}

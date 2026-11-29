@@ -268,7 +268,7 @@ export function AiAgent() {
                   rel="noreferrer"
                   className="font-semibold text-cyan underline"
                 >
-                  WhatsApp
+                  {COMMON[lang].whatsapp}
                 </a>
               </Bubble>
             )}
