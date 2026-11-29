@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_COPY } from "@/lib/content/site-info";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -157,7 +158,7 @@ export function LeadWizard({
     .filter(Boolean)
     .join(" · ");
   const waHref = `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(
-    `${lang === "ar" ? "مرحباً إدراك" : "Hi IDRAK"} — ${summary}`,
+    `${SITE_COPY[lang].whatsappHello} — ${summary}`,
   )}`;
 
   if (status === "sent") {

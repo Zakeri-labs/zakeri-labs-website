@@ -99,6 +99,8 @@ const en = {
   footer: {
     description:
       "AI solutions designed to create real business value through automation, customer experience, content, video and digital products.",
+    privacy: "Privacy Policy",
+    terms: "Terms",
     services: "Services",
     products: "Products",
     navigate: "Navigate",
@@ -192,6 +194,18 @@ const en = {
     text: "The page you’re looking for doesn’t exist or has been moved.",
     home: "Go home",
   },
+  /** headings and labels of every service, product, industry and case-study page */
+  detail: {
+    home: "Home",
+    related: {
+      services: "Related services",
+      industries: "Industries we serve with this",
+      products: "Ready-made products",
+      work: "Case studies",
+    },
+    faqEyebrow: "FAQ",
+    faq: "Frequently asked questions",
+  },
 };
 
 export type CommonCopy = typeof en;
@@ -253,6 +267,8 @@ const ar: CommonCopy = {
   footer: {
     description:
       "حلول ذكاء اصطناعي مصمّمة لتحقيق قيمة حقيقية للأعمال من خلال الأتمتة وتجربة العملاء والمحتوى والفيديو والمنتجات الرقمية.",
+    privacy: "سياسة الخصوصية",
+    terms: "شروط الخدمة",
     services: "الخدمات",
     products: "المنتجات",
     navigate: "روابط",
@@ -344,6 +360,17 @@ const ar: CommonCopy = {
     title: "الصفحة غير موجودة",
     text: "الصفحة التي تبحث عنها غير موجودة أو تم نقلها.",
     home: "العودة إلى الرئيسية",
+  },
+  detail: {
+    home: "الرئيسية",
+    related: {
+      services: "خدمات ذات صلة",
+      industries: "قطاعات نخدمها بهذا الحل",
+      products: "منتجات جاهزة",
+      work: "دراسات حالة",
+    },
+    faqEyebrow: "أسئلة شائعة",
+    faq: "الأسئلة الشائعة",
   },
 };
 

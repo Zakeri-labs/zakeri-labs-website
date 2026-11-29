@@ -34,6 +34,9 @@ void [
   WORK,
 ];
 
+/** Copy that belongs to no single page. */
+const SHARED = ["common", "site", "articles", "projects", "errors"];
+
 const NAMES: Record<string, string> = {
   home: "Home",
   services: "Services (hub)",
@@ -48,6 +51,10 @@ const NAMES: Record<string, string> = {
   terms: "Terms",
   deletion: "Data deletion",
   common: "Shared: menu, footer, forms",
+  site: "Company facts: name, phone, email, addresses, hours",
+  articles: "Articles page labels",
+  projects: "Website portfolio: project names, links, sectors",
+  errors: "404 and error pages",
 };
 
 /**
@@ -55,7 +62,7 @@ const NAMES: Record<string, string> = {
  * (the defaults, before any panel edit). Public copy only; nothing here is secret.
  */
 export function GET() {
-  const hubs = [...(Object.keys(PUBLIC_PAGE_PATHS) as PublicPage[]), "common"].map((id) => {
+  const hubs = [...(Object.keys(PUBLIC_PAGE_PATHS) as PublicPage[]), ...SHARED].map((id) => {
     const page = id in PUBLIC_PAGE_PATHS ? (id as PublicPage) : null;
     return {
       id,

@@ -93,4 +93,7 @@ and `site_articles`; images in the public buckets `site-images` and `site-articl
 `supabase/migrations`. The code keeps each page's structure and the text it was seeded from;
 `lib/content/live.ts` loads the rows (5-minute cache) and the pages show the database's text. A save in the
 admin calls `POST /api/revalidate` (`SITE_REVALIDATE_SECRET`), so it shows at once; redirects apply within a minute
-(`middleware.ts`).
+(`middleware.ts`). Shared rows: `site` (company facts, `lib/content/site-info.ts`), `projects`, `articles`, `errors`;
+`chat` is the chatbot's instructions (owners only, never sent to browsers). Key visuals, share images, client logos and
+project screenshots are all replaceable images (`lib/images.ts`). What stays in code: page structure, list order,
+the project/client order and sectors, map coordinates and the site URL.

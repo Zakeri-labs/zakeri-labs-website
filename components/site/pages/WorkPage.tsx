@@ -21,6 +21,7 @@ import { ProjectCard } from "@/components/site/ProjectCard";
 import { COMMON } from "@/lib/content/common";
 import { WORK } from "@/lib/content/work";
 import { useCopy, useI18n } from "@/lib/i18n";
+import { PROJECTS_COPY } from "@/lib/content/projects";
 import { FEATURED, GROUP_OF, MORE, type IndustryGroup } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -68,7 +69,7 @@ export function WorkPage({ menus }: { menus: NavMenus }) {
               >
                 <Image
                   src={p.image}
-                  alt={lang === "ar" ? `موقع ${p.name}` : `${p.name} website`}
+                  alt={PROJECTS_COPY[lang].siteAlt.replace("{name}", p.name)}
                   placeholder="blur"
                   sizes="25vw"
                   priority={i < 2}

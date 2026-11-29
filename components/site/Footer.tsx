@@ -150,14 +150,14 @@ export function Footer({
                 prefetch={false}
                 className="whitespace-nowrap transition hover:text-primary"
               >
-                {lang === "ar" ? "سياسة الخصوصية" : "Privacy Policy"}
+                {c.footer.privacy}
               </Link>
               <Link
                 href="/terms"
                 prefetch={false}
                 className="whitespace-nowrap transition hover:text-primary"
               >
-                {lang === "ar" ? "شروط الخدمة" : "Terms"}
+                {c.footer.terms}
               </Link>
             </p>
             <p>{c.footer.tagline}</p>

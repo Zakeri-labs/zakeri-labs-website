@@ -5,10 +5,9 @@ import { ArrowUpRight } from "lucide-react";
 
 import { COMMON } from "@/lib/content/common";
 import { useCopy, useI18n } from "@/lib/i18n";
-import { INDUSTRY_LABELS, type Project } from "@/lib/projects";
+import { PROJECTS_COPY } from "@/lib/content/projects";
+import { industryLabel, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
-
-const SERVICE = { en: "Web Design", ar: "تصميم مواقع" };
 
 export function ProjectCard({ project, large }: { project: Project; large?: boolean }) {
   const c = useCopy(COMMON);
@@ -25,11 +24,7 @@ export function ProjectCard({ project, large }: { project: Project; large?: bool
       >
         <Image
           src={project.image}
-          alt={
-            lang === "ar"
-              ? `موقع ${project.name} من تصميم إدراك`
-              : `${project.name} website designed by IDRAK`
-          }
+          alt={PROJECTS_COPY[lang].imageAlt.replace("{name}", project.name)}
           placeholder="blur"
           sizes={
             large
@@ -42,9 +37,9 @@ export function ProjectCard({ project, large }: { project: Project; large?: bool
       <div className={cn("flex flex-1 flex-col", large ? "p-6" : "p-5")}>
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
           <span className="rounded-full bg-secondary px-2.5 py-1 text-primary">
-            {INDUSTRY_LABELS[project.industry][lang]}
+            {industryLabel(project.industry, lang)}
           </span>
-          <span className="text-muted-foreground">{SERVICE[lang]}</span>
+          <span className="text-muted-foreground">{PROJECTS_COPY[lang].service}</span>
         </div>
         <h3 className={cn("mt-3 font-bold", large ? "text-xl" : "text-base")} dir="ltr">
           <span className={lang === "ar" ? "block text-end" : ""}>{project.name}</span>

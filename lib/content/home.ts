@@ -203,6 +203,25 @@ const en = {
   clients: {
     eyebrow: "Our clients",
     title: "Clients we’ve delivered for",
+    /** one per logo, in the order of components/site/Clients.tsx */
+    names: [
+      "Rovellux Properties",
+      "Darna",
+      "Orvello",
+      "Sunrise Global",
+      "Ofogh",
+      "Safir Al-Salam",
+      "Iranian Carpet Trading",
+      "Aria Carpet",
+      "Secromed",
+      "Hills Eli Mart",
+      "Rahil Mostafaee",
+    ],
+  },
+  industries: {
+    eyebrow: "Solutions by industry",
+    title: "Built for the way your sector works.",
+    all: "All industries",
   },
   founder: {
     eyebrow: "Founder & CEO",
@@ -427,6 +446,24 @@ const ar: HomeCopy = {
   clients: {
     eyebrow: "عملاؤنا",
     title: "عملاء أنجزنا لهم مشاريعهم",
+    names: [
+      "Rovellux Properties",
+      "Darna",
+      "Orvello",
+      "Sunrise Global",
+      "Ofogh",
+      "Safir Al-Salam",
+      "Iranian Carpet Trading",
+      "Aria Carpet",
+      "Secromed",
+      "Hills Eli Mart",
+      "Rahil Mostafaee",
+    ],
+  },
+  industries: {
+    eyebrow: "حلول حسب القطاع",
+    title: "مبنية حول طريقة عمل قطاعك.",
+    all: "جميع القطاعات",
   },
   founder: {
     eyebrow: "المؤسس والرئيس التنفيذي",

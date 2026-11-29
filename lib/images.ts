@@ -14,6 +14,25 @@ import oman from "@/assets/images/oman.webp";
 import products from "@/assets/images/products.webp";
 import web from "@/assets/images/web.webp";
 import whatsapp from "@/assets/images/whatsapp.webp";
+import { PROJECT_IMAGES } from "@/lib/project-images";
+
+/** A file in /public: share images and client logos (no build-time blur). */
+const file = (src: string, width: number, height: number) => ({ src, width, height });
+
+/** Client logos (real clients only, Hossein 26 Nov 2026); names and order in HOME.clients, components/site/Clients.tsx. */
+export const CLIENT_LOGOS = {
+  clientRovellux: file("/clients/rovellux.webp", 455, 128),
+  clientDarna: file("/clients/darna.webp", 335, 112),
+  clientOrvello: file("/clients/orvello.webp", 193, 120),
+  clientSunriseGlobal: file("/clients/sunrise-global.svg", 230, 56),
+  clientOfogh: file("/clients/ofogh.webp", 509, 128),
+  clientSafir: file("/clients/safir.webp", 192, 192),
+  clientIranianCarpet: file("/clients/iranian-carpet-trading.webp", 486, 128),
+  clientAriaCarpet: file("/clients/aria-carpet.webp", 162, 192),
+  clientSecromed: file("/clients/secromed.webp", 251, 192),
+  clientElimart: file("/clients/elimart.webp", 199, 192),
+  clientRahil: file("/clients/rahil-mostafaee.webp", 129, 192),
+};
 
 const BUILT_IN = {
   agent,
@@ -29,6 +48,11 @@ const BUILT_IN = {
   products,
   web,
   whatsapp,
+  // share images: the site default (app/opengraph-image.jpg) and the portfolio's own
+  ogDefault: file("/opengraph-image.jpg", 1200, 630),
+  ogPortfolio: file("/og/portfolio.jpg", 1200, 630),
+  ...CLIENT_LOGOS,
+  ...PROJECT_IMAGES,
 };
 
 /** The images as built into the site, before any replacement from the admin panel. */

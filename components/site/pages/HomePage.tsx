@@ -562,22 +562,8 @@ function Solutions() {
 
 /* ========================================================== Industries */
 
-const INDUSTRIES_COPY = {
-  en: {
-    eyebrow: "Solutions by industry",
-    title: "Built for the way your sector works.",
-    all: "All industries",
-  },
-  ar: {
-    eyebrow: "حلول حسب القطاع",
-    title: "مبنية حول طريقة عمل قطاعك.",
-    all: "جميع القطاعات",
-  },
-};
-
 function Industries({ links }: { links: NavMenus["industries"] }) {
-  const { lang } = useI18n();
-  const t = INDUSTRIES_COPY[lang];
+  const t = useCopy(HOME).industries;
   return (
     <section className="py-16 lg:py-24">
       <Container>

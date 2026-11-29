@@ -20,31 +20,6 @@ import { IMG } from "@/lib/images";
 import type { Lang } from "@/lib/locales";
 import { whatsappUrl } from "@/lib/site";
 
-const LABELS = {
-  en: {
-    home: "Home",
-    related: {
-      services: "Related services",
-      industries: "Industries we serve with this",
-      products: "Ready-made products",
-      work: "Case studies",
-    },
-    faqEyebrow: "FAQ",
-    faq: "Frequently asked questions",
-  },
-  ar: {
-    home: "الرئيسية",
-    related: {
-      services: "خدمات ذات صلة",
-      industries: "قطاعات نخدمها بهذا الحل",
-      products: "منتجات جاهزة",
-      work: "دراسات حالة",
-    },
-    faqEyebrow: "أسئلة شائعة",
-    faq: "الأسئلة الشائعة",
-  },
-} as const;
-
 const HUB_PATH: Record<DetailKind, string> = {
   services: "/services",
   products: "/products",
@@ -55,7 +30,7 @@ const HUB_PATH: Record<DetailKind, string> = {
 /** One template for every service, product, industry and case-study page. */
 export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) {
   const d = entry[lang];
-  const t = LABELS[lang];
+  const t = COMMON[lang].detail;
   const c = COMMON[lang];
   const hub = HUB_PATH[entry.kind];
   const contactHref = entry.interest ? `/contact?interest=${entry.interest}` : "/contact";
