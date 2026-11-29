@@ -50,3 +50,32 @@ describe("page copy follows the snapshot", () => {
     });
   });
 });
+
+describe("company-fact tokens", () => {
+  it("fills known tokens per language, leaves others, keeps identity without tokens", async () => {
+    const { setTokenResolver } = await import("./overrides.ts");
+    const facts: Record<string, Record<"en" | "ar", string>> = {
+      phone: { en: "+1", ar: "+1" },
+      officeAddress: { en: "Here", ar: "هنا" },
+    };
+    setTokenResolver((n, l) => (Object.hasOwn(facts, n) ? facts[n][l] : undefined));
+    setSnapshot({});
+    const page = withOverrides("t-tokens", {
+      en: { a: "Call {{phone}} at {{officeAddress}} {{__proto__}} {{nope}}", b: "plain" },
+      ar: { a: "{{officeAddress}}", b: "نص" },
+    });
+    assert.equal(page.en.a, "Call +1 at Here {{__proto__}} {{nope}}");
+    assert.equal(page.ar.a, "هنا");
+    const plain = withOverrides("t-plain", { en: { b: "x" }, ar: { b: "y" } });
+    assert.equal(plain.en.b, "x");
+    facts.phone.en = "+2";
+    setSnapshot({ "t-tokens": {} });
+    assert.equal(page.en.a.startsWith("Call +2"), true, "a new snapshot re-fills");
+  });
+
+  it("never fills the «site» page itself", () => {
+    setSnapshot({});
+    const site = withOverrides("site", { en: { greeting: "Hi {{phone}}" }, ar: { greeting: "" } });
+    assert.equal(site.en.greeting, "Hi {{phone}}");
+  });
+});

@@ -1,5 +1,3 @@
-import { SITE } from "@/lib/site";
-
 import type { PRIVACY } from "./privacy";
 import { withOverrides } from "@/lib/content/overrides";
 
@@ -9,12 +7,12 @@ const en: Legal = {
   eyebrow: "Legal",
   title: "Data Deletion Instructions",
   updated: "Last updated: 27 September 2026",
-  intro: `You can ask ${SITE.legalName} to delete the personal data we hold about you at any time, including data we received through Facebook, Instagram, WhatsApp or the "Idrak AI" app.`,
+  intro: `You can ask {{legalName}} to delete the personal data we hold about you at any time, including data we received through Facebook, Instagram, WhatsApp or the "Idrak AI" app.`,
   sections: [
     {
       h: "How to request deletion",
       p: [
-        `Email ${SITE.email} with the subject "Data deletion request", or send "Delete my data" on WhatsApp to ${SITE.phone}.`,
+        `Email {{email}} with the subject "Data deletion request", or send "Delete my data" on WhatsApp to {{phone}}.`,
         "Include the name, phone number or email address you used with us so we can find your data. If your request relates to Facebook or Instagram, include the name of the Page or account you interacted with.",
       ],
     },
@@ -35,7 +33,7 @@ const en: Legal = {
     {
       h: "Contact",
       p: [
-        `${SITE.legalName}. Office: ${SITE.office.address.en}. Registered address (CR ${SITE.crNumber}): ${SITE.registeredAddress.en}. Email: ${SITE.email}. Phone / WhatsApp: ${SITE.phone}.`,
+        `{{legalName}}. Office: {{officeAddress}}. Registered address (CR {{crNumber}}): {{registeredAddress}}. Email: {{email}}. Phone / WhatsApp: {{phone}}.`,
       ],
     },
   ],
@@ -45,12 +43,12 @@ const ar: Legal = {
   eyebrow: "قانوني",
   title: "تعليمات حذف البيانات",
   updated: "آخر تحديث: 27 سبتمبر 2026",
-  intro: `يمكنك في أي وقت أن تطلب من ${SITE.legalName} حذف بياناتك الشخصية لدينا، بما فيها البيانات الواردة عبر فيسبوك أو إنستغرام أو واتساب أو تطبيق "Idrak AI".`,
+  intro: `يمكنك في أي وقت أن تطلب من {{legalName}} حذف بياناتك الشخصية لدينا، بما فيها البيانات الواردة عبر فيسبوك أو إنستغرام أو واتساب أو تطبيق "Idrak AI".`,
   sections: [
     {
       h: "كيف تطلب الحذف",
       p: [
-        `راسلنا على ${SITE.email} بعنوان "طلب حذف البيانات"، أو أرسل "احذف بياناتي" عبر واتساب إلى ${SITE.phone}.`,
+        `راسلنا على {{email}} بعنوان "طلب حذف البيانات"، أو أرسل "احذف بياناتي" عبر واتساب إلى {{phone}}.`,
         "اذكر الاسم أو رقم الهاتف أو البريد الذي استخدمته معنا لنجد بياناتك. إن كان طلبك متعلقاً بفيسبوك أو إنستغرام، فاذكر اسم الصفحة أو الحساب الذي تواصلت معه.",
       ],
     },
@@ -71,7 +69,7 @@ const ar: Legal = {
     {
       h: "التواصل",
       p: [
-        `${SITE.legalName}. المكتب: ${SITE.office.address.ar}. العنوان المسجّل (السجل التجاري رقم ${SITE.crNumber}): ${SITE.registeredAddress.ar}. البريد الإلكتروني: ${SITE.email}. الهاتف / واتساب: \u2066${SITE.phone.replace(/ /g, "\u00a0")}\u2069.`,
+        `{{legalName}}. المكتب: {{officeAddress}}. العنوان المسجّل (السجل التجاري رقم {{crNumber}}): {{registeredAddress}}. البريد الإلكتروني: {{email}}. الهاتف / واتساب: \u2066{{phoneNbsp}}\u2069.`,
       ],
     },
   ],

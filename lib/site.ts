@@ -1,3 +1,4 @@
+import { setTokenResolver } from "@/lib/content/overrides";
 import { SITE_COPY } from "@/lib/content/site-info";
 import type { Lang } from "@/lib/locales";
 
@@ -7,6 +8,14 @@ import type { Lang } from "@/lib/locales";
  */
 const en = () => SITE_COPY.en;
 const ar = () => SITE_COPY.ar;
+
+/** The office pin as written (strings keep their digits); a broken value falls back to the office. */
+const pin = () => {
+  const { lat, lng } = en().office;
+  const ok = (v: string, max: number) =>
+    /^-?\d{1,3}(\.\d{1,8})?$/.test(v) && Math.abs(Number(v)) <= max;
+  return ok(lat, 90) && ok(lng, 180) ? { lat, lng } : { lat: "23.614832", lng: "58.204288" };
+};
 
 export const SITE = {
   /** Brand used in titles, header, footer and structured data. */
@@ -53,10 +62,17 @@ export const SITE = {
       return en().office.region;
     },
     country: "OM",
-    lat: 23.614832,
-    lng: 58.204288,
+    /** map pin, editable in «site» (office.lat / office.lng) */
+    get lat() {
+      return Number(pin().lat);
+    },
+    get lng() {
+      return Number(pin().lng);
+    },
+    /** both map links follow the pin */
     get mapUrl() {
-      return en().office.mapUrl;
+      const p = pin();
+      return `https://maps.google.com/?q=${p.lat},${p.lng}`;
     },
     get hours() {
       return { en: en().office.hours, ar: ar().office.hours };
@@ -71,7 +87,8 @@ export const SITE = {
       return en().office.closes;
     },
     get directionsUrl() {
-      return en().office.directionsUrl;
+      const p = pin();
+      return `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
     },
   },
   get founder() {
@@ -98,3 +115,21 @@ export const SITE = {
 export function whatsappUrl(lang: Lang): string {
   return `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(SITE_COPY[lang].whatsappGreeting)}`;
 }
+
+/** {{token}} → company fact, for page copy that mentions them (lib/content/overrides.ts). */
+const TOKENS: Record<string, (lang: Lang) => string> = {
+  name: () => SITE.name,
+  legalName: () => SITE.legalName,
+  crNumber: () => SITE.crNumber,
+  legalCity: () => SITE.legalCity,
+  founder: () => SITE.founder,
+  phone: () => SITE.phone,
+  /** the phone with no-break spaces, for Arabic text */
+  phoneNbsp: () => SITE.phone.replace(/ /g, "\u00a0"),
+  email: () => SITE.email,
+  officeAddress: (l) => SITE.office.address[l],
+  registeredAddress: (l) => SITE.registeredAddress[l],
+  officeArea: (l) => SITE.office.area[l],
+  hours: (l) => SITE.office.hours[l],
+};
+setTokenResolver((name, lang) => (Object.hasOwn(TOKENS, name) ? TOKENS[name](lang) : undefined));

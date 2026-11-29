@@ -22,7 +22,7 @@ import { COMMON } from "@/lib/content/common";
 import { WORK } from "@/lib/content/work";
 import { useCopy, useI18n } from "@/lib/i18n";
 import { PROJECTS_COPY } from "@/lib/content/projects";
-import { FEATURED, GROUP_OF, MORE, type IndustryGroup } from "@/lib/projects";
+import { featuredProjects, GROUP_OF, moreProjects, type IndustryGroup } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 const PAGE = 9;
@@ -36,6 +36,8 @@ export function WorkPage({ menus }: { menus: NavMenus }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [shown, setShown] = useState(PAGE);
 
+  const FEATURED = featuredProjects();
+  const MORE = moreProjects();
   const matches =
     filter === "all"
       ? MORE

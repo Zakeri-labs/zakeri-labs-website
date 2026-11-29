@@ -13,7 +13,9 @@ import { PRODUCTS } from "@/lib/content/products";
 import { SERVICES } from "@/lib/content/services";
 import { TERMS } from "@/lib/content/terms";
 import { WORK } from "@/lib/content/work";
+import { DEFAULT_CLIENTS } from "@/lib/clients";
 import { DEFAULT_IMG } from "@/lib/images";
+import { DEFAULT_PROJECTS, INDUSTRIES } from "@/lib/projects";
 import { PUBLIC_PAGE_PATHS, type PublicPage } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -53,7 +55,7 @@ const NAMES: Record<string, string> = {
   common: "Shared: menu, footer, forms",
   site: "Company facts: name, phone, email, addresses, hours",
   articles: "Articles page labels",
-  projects: "Website portfolio: project names, links, sectors",
+  projects: "Website portfolio: sector names and card labels",
   errors: "404 and error pages",
 };
 
@@ -97,5 +99,8 @@ export function GET() {
     generated: new Date().toISOString(),
     pages: [...hubs, ...details],
     images,
+    // the project and client lists as written in the code (the seed); the panel edits the stored ones
+    lists: { _projects: DEFAULT_PROJECTS, _clients: DEFAULT_CLIENTS },
+    industries: INDUSTRIES,
   });
 }

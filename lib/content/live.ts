@@ -1,4 +1,6 @@
 import "server-only";
+// installs the {{phone}}/{{email}}… resolver before any page copy is read
+import "@/lib/site";
 
 import { cache } from "react";
 
@@ -27,6 +29,8 @@ import { PRODUCTS } from "@/lib/content/products";
 import { SERVICES } from "@/lib/content/services";
 import { TERMS } from "@/lib/content/terms";
 import { WORK } from "@/lib/content/work";
+import { DEFAULT_CLIENTS } from "@/lib/clients";
+import { DEFAULT_PROJECTS } from "@/lib/projects";
 import type { Lang } from "@/lib/locales";
 import { createPageMetadata, PUBLIC_PAGE_PATHS, type PublicPage } from "@/lib/seo";
 
@@ -109,6 +113,17 @@ function difference(id: string, v: PageOverride): PageOverride | null {
   return Object.keys(out).length ? out : null;
 }
 
+/** JSON with sorted keys (jsonb does not keep key order). */
+const stable = (v: unknown): string =>
+  Array.isArray(v)
+    ? `[${v.map(stable).join(",")}]`
+    : v && typeof v === "object"
+      ? `{${Object.keys(v)
+          .sort()
+          .map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`)
+          .join(",")}}`
+      : JSON.stringify(v ?? null);
+
 let last: { key: string; snap: Snapshot } | null = null;
 
 export const loadSiteContent = cache(async (): Promise<Snapshot> => {
@@ -131,6 +146,12 @@ export const loadSiteContent = cache(async (): Promise<Snapshot> => {
   for (const r of rows) {
     if (r.id === "_images") {
       if (Object.keys(r.value).length) (snap as Record<string, unknown>)._images = r.value;
+      continue;
+    }
+    // stored lists (projects, client logos) replace the code's whole; equal to the code: nothing to send
+    if (r.id === "_projects" || r.id === "_clients") {
+      const base = r.id === "_projects" ? DEFAULT_PROJECTS : DEFAULT_CLIENTS;
+      if (stable(r.value.items) !== stable(base)) (snap as Record<string, unknown>)[r.id] = r.value;
       continue;
     }
     if (!(r.id in DEFAULT_COPY) && !(r.id in PUBLIC_PAGE_PATHS)) continue; // only page copy reaches pages and browsers

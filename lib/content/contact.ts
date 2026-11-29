@@ -1,5 +1,4 @@
 import { withOverrides } from "@/lib/content/overrides";
-import { SITE } from "@/lib/site";
 
 const en = {
   hero: {
@@ -27,7 +26,7 @@ const en = {
     phone: "Phone",
     email: "Email",
     location: "Address",
-    address: SITE.office.address.en,
+    address: "{{officeAddress}}",
     directions: "Get directions",
     showMap: "Show map",
     mapTitle: "IDRAK office location on Google Maps",
@@ -125,7 +124,7 @@ const en = {
       },
       {
         q: "Where is IDRAK based?",
-        a: `IDRAK AI Solutions is based in Muscat. Our office: ${SITE.office.address.en}.`,
+        a: `IDRAK AI Solutions is based in Muscat. Our office: {{officeAddress}}.`,
       },
     ],
   },
@@ -158,7 +157,7 @@ const ar: ContactCopy = {
     phone: "الهاتف",
     email: "البريد الإلكتروني",
     location: "العنوان",
-    address: SITE.office.address.ar,
+    address: "{{officeAddress}}",
     directions: "الاتجاهات إلى مكتبنا",
     showMap: "عرض الخريطة",
     mapTitle: "موقع مكتب إدراك على خرائط جوجل",
@@ -256,7 +255,7 @@ const ar: ContactCopy = {
       },
       {
         q: "أين يقع مقر إدراك؟",
-        a: `يقع مقرّ إدراك للحلول الذكية في مسقط، وعنوان مكتبنا: ${SITE.office.address.ar}.`,
+        a: `يقع مقرّ إدراك للحلول الذكية في مسقط، وعنوان مكتبنا: {{officeAddress}}.`,
       },
     ],
   },

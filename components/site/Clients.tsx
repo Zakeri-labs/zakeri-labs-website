@@ -2,41 +2,16 @@
 
 import { Container, Eyebrow, Reveal } from "@/components/site/blocks";
 import { HOME } from "@/lib/content/home";
-import { CLIENT_LOGOS, IMG } from "@/lib/images";
+import { clients } from "@/lib/clients";
 import { useCopy } from "@/lib/i18n";
 
-type Logo = {
-  /** key visual in lib/images.ts (replaceable in the admin panel); the name is HOME.clients.names[i] */
-  logo: keyof typeof CLIENT_LOGOS;
-  /** hand-tuned visual weight: the formula below only knows the shape, not how bold the mark is */
-  scale?: number;
-  /** marks with no readable name get it written under them */
-  caption?: boolean;
-  /** extra class for very light marks */
-  tone?: string;
-};
-
-/** Real clients only (signed or delivered), Hossein 26 Nov 2026, in display order. */
-const CLIENTS: Logo[] = [
-  { logo: "clientRovellux", scale: 1.1 },
-  { logo: "clientDarna", scale: 0.8 },
-  { logo: "clientOrvello", scale: 0.8, caption: true },
-  { logo: "clientSunriseGlobal" },
-  { logo: "clientOfogh" },
-  { logo: "clientSafir", scale: 0.8, caption: true },
-  { logo: "clientIranianCarpet", scale: 1.2 },
-  { logo: "clientAriaCarpet" },
-  { logo: "clientSecromed" },
-  { logo: "clientElimart" },
-  {
-    logo: "clientRahil",
-    tone: "[@media(hover:hover)]:brightness-75 [@media(hover:hover)]:contrast-150 [@media(hover:hover)]:group-hover:brightness-100 [@media(hover:hover)]:group-hover:contrast-100",
-  },
-];
+/** For very light marks: drawn darker until hovered. */
+const LIGHT =
+  "[@media(hover:hover)]:brightness-75 [@media(hover:hover)]:contrast-150 [@media(hover:hover)]:group-hover:brightness-100 [@media(hover:hover)]:group-hover:contrast-100";
 
 /** Same visual weight for wide and square marks: a square logo is drawn taller than a wordmark. */
-const drawHeight = (l: Logo, w: number, h: number) =>
-  Math.round(Math.min(64, 52 / Math.pow(w / h, 0.45)) * (l.scale ?? 1));
+const drawHeight = (scale: number | undefined, w: number, h: number) =>
+  Math.round(Math.min(64, 52 / Math.pow(w / h, 0.45)) * (scale ?? 1));
 
 export function Clients({ id }: { id?: string }) {
   const c = useCopy(HOME).clients;
@@ -50,9 +25,9 @@ export function Clients({ id }: { id?: string }) {
           </h2>
         </Reveal>
         <ul aria-label={c.eyebrow} className="mt-10 flex flex-wrap justify-center gap-3">
-          {CLIENTS.map((l, i) => {
-            const img = IMG[l.logo];
-            const name = c.names[i] ?? "";
+          {clients().map((l) => {
+            const img = l.img;
+            const name = l.name;
             return (
               <li
                 key={l.logo}
@@ -68,8 +43,8 @@ export function Clients({ id }: { id?: string }) {
                   height={img.height}
                   loading="lazy"
                   decoding="async"
-                  style={{ height: drawHeight(l, img.width, img.height) }}
-                  className={`w-auto max-w-full object-contain transition duration-300 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:grayscale-0 ${l.tone ?? ""}`}
+                  style={{ height: drawHeight(l.scale, img.width, img.height) }}
+                  className={`w-auto max-w-full object-contain transition duration-300 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:grayscale-0 ${l.light ? LIGHT : ""}`}
                 />
                 {l.caption && (
                   <span

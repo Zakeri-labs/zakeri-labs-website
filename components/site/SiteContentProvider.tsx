@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 
 import { setSnapshot, type Snapshot } from "@/lib/content/overrides";
+// installs the {{phone}}/{{email}}… resolver in the browser too
+import "@/lib/site";
 
 /**
  * Hands the browser the copy the server rendered with (only what differs from the code, see
