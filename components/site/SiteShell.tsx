@@ -46,11 +46,11 @@ const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GTM_ID ?? "")
  * headers are read and every page can be prerendered and served from the CDN cache.
  */
 export async function SiteShell({ lang, children }: { lang: Lang; children: ReactNode }) {
-  // the database's copy first: everything below reads it
+  const hasArticles = (await getPublishedArticles()).length > 0;
+  // the database's copy, read last so nothing awaited after it could install a newer one
   const snapshot = await loadSiteContent();
   // Only names and links reach the client, not the full page copy.
   const menus = { en: navMenus("en"), ar: navMenus("ar") };
-  const hasArticles = (await getPublishedArticles()).length > 0;
 
   return (
     <html

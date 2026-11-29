@@ -28,8 +28,15 @@ import { createPageMetadata, PUBLIC_PAGE_PATHS, type PublicPage } from "@/lib/se
 /**
  * The site's editable copy from the CRM Supabase (table site_content; schema in supabase/migrations).
  * Every server entry point awaits `loadSiteContent()` before it reads any page copy; the shell passes the
- * result to SiteContentProvider for the browser. Cached for 5 minutes and refreshed at once when the admin
+ * result to SiteContentProvider for the browser. Cached for an hour and refreshed at once when the admin
  * panel saves (POST /api/revalidate, tag "site-content").
+ *
+ * The database is the source of the text: once a page is stored, a later change of that text in the code does
+ * not show (the stored string differs from the new default and wins). Change copy in the admin panel, or
+ * update the site_content row together with the code. Lists are stored by index ("faq.2.a"): inserting or
+ * reordering items in the code needs the same move in the row.
+ * ponytail: one snapshot per server instance; a save landing mid-render can mix old and new copy in that one
+ * render, the next revalidate heals it.
  */
 export const SITE_CONTENT_TAG = "site-content";
 
@@ -52,8 +59,7 @@ void DETAIL_PAGES;
 
 const LANGS = ["en", "ar"] as const;
 
-/** Every string of a page as written in the code: what the panel calls the default, and the seed. */
-export function defaultCopy(id: string): Record<Lang, Record<string, string>> {
+function buildDefault(id: string): Record<Lang, Record<string, string>> {
   const copy = Object.fromEntries(LANGS.map((l) => [l, flatten(DEFAULT_COPY[id]?.[l])])) as Record<
     Lang,
     Record<string, string>
@@ -70,6 +76,12 @@ export function defaultCopy(id: string): Record<Lang, Record<string, string>> {
     }
   return copy;
 }
+
+const DEFAULTS = new Map<string, Record<Lang, Record<string, string>>>();
+
+/** Every string of a page as written in the code: what the panel calls the default, and the seed. Constant. */
+export const defaultCopy = (id: string) =>
+  DEFAULTS.get(id) ?? DEFAULTS.set(id, buildDefault(id)).get(id)!;
 
 /** A stored page minus what equals the code: only real differences reach the pages and the browser. */
 function difference(id: string, v: PageOverride): PageOverride | null {
@@ -98,7 +110,8 @@ export const loadSiteContent = cache(async (): Promise<Snapshot> => {
   if (!url || !key) return {}; // local dev without the CRM: the code's copy
   const res = await fetch(`${url}/rest/v1/site_content?select=id,value&id=neq.redirects`, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },
-    next: { revalidate: 300, tags: [SITE_CONTENT_TAG] },
+    // saves revalidate the tag at once; the hour is only a safety net
+    next: { revalidate: 3600, tags: [SITE_CONTENT_TAG] },
     signal: AbortSignal.timeout(8000),
   });
   // Throwing keeps the last good ISR page instead of caching the code's copy during a Supabase blip.

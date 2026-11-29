@@ -79,7 +79,8 @@ export async function POST(request: Request) {
   // Bots fill the hidden field; pretend success so they move on.
   if (e.website) return NextResponse.json({ ok: true });
 
-  await loadSiteContent();
+  // labels only: a Supabase problem must not lose the enquiry, the code's copy is used then
+  await loadSiteContent().catch(() => {});
   const f = COMMON.en.form;
   const size = f.size.options[e.size].join(" · ");
   const challenges = e.challenges.map((c) => f.challenge.options[c]).join(", ");

@@ -10,7 +10,7 @@
     "start": "next start",
     "preview": "next start",
     "lint": "eslint .",
-    "test": "node --experimental-strip-types --test lib/content-hub/*.test.ts",
+    "test": "node --experimental-strip-types --test lib/content-hub/*.test.ts lib/content/*.test.ts",
     "format": "prettier --write ."
   },
   "dependencies": {

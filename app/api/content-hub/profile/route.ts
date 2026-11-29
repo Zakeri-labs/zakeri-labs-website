@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   try {
     const denied = await checkSignature(req, "", env.readKeys);
     if (denied) return denied;
-    return json({ status: 200, body: buildProfile() });
+    return json({ status: 200, body: await buildProfile() });
   } catch (err) {
     return serverError("profile", err);
   }

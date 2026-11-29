@@ -1,5 +1,14 @@
 import type { NextConfig } from "next";
 
+// Our CRM Supabase project only: a wildcard would let any project's bucket use the image optimizer.
+const SUPABASE_HOST = (() => {
+  try {
+    return new URL(process.env.SUPABASE_URL ?? "").hostname;
+  } catch {
+    return "*.supabase.co";
+  }
+})();
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Two root layouts (English and /ar) keep every page static; unmatched URLs use app/global-not-found.tsx.
@@ -17,12 +26,12 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "*.supabase.co",
+        hostname: SUPABASE_HOST,
         pathname: "/storage/v1/object/public/site-articles/**",
       },
       {
         protocol: "https",
-        hostname: "*.supabase.co",
+        hostname: SUPABASE_HOST,
         pathname: "/storage/v1/object/public/site-images/**",
       },
     ],

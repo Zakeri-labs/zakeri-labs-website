@@ -91,7 +91,7 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "anon";
   if (limited(ip)) return new Response("rate_limited", { status: 429 });
 
-  await loadSiteContent();
+  await loadSiteContent().catch(() => {}); // the code's copy if Supabase is down
   const upstream = await fetch(GATEWAY, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
