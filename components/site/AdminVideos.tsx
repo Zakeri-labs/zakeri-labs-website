@@ -10,8 +10,6 @@ import { INDUSTRIES, normalizeCode, type Industry } from "@/lib/industries";
 import { SITE } from "@/lib/site";
 import type { VideoRow } from "@/lib/videos";
 
-const INDUSTRY_LABELS = PORTFOLIO.en.industries;
-
 const CATEGORY_LABELS = {
   promo: "Promo",
   solution: "Solution",
@@ -359,7 +357,7 @@ export function AdminVideos({ authed, initial }: { authed: boolean; initial: Vid
                   aria-pressed={form.industry === k}
                   onClick={() => setForm({ ...form, industry: form.industry === k ? "" : k })}
                 >
-                  {INDUSTRY_LABELS[k]}
+                  {PORTFOLIO.en.industries[k]}
                 </Button>
               ))}
             </div>
@@ -467,7 +465,7 @@ export function AdminVideos({ authed, initial }: { authed: boolean; initial: Vid
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {v.industry
-                      ? `${INDUSTRY_LABELS[v.industry as Industry] ?? v.industry} / `
+                      ? `${PORTFOLIO.en.industries[v.industry as Industry] ?? v.industry} / `
                       : "no industry / "}
                     {CATEGORY_LABELS[v.category]}
                     {v.solution_slug && ` / ${v.solution_slug}`} /{" "}

@@ -1,3 +1,4 @@
+import { loadSiteContent } from "@/lib/content/live";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { preload } from "react-dom";
@@ -17,6 +18,7 @@ import { getPublishedVideo } from "@/lib/videos";
 type Params = { params: Promise<{ code: string; lang?: string }> };
 
 async function resolve({ params }: Params) {
+  await loadSiteContent();
   const { code, lang = "en" } = await params;
   if (lang !== "en" && !isLocalizedLang(lang)) notFound();
   return { code: normalizeCode(code), lang: lang as Lang };

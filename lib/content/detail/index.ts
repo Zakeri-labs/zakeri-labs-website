@@ -10,7 +10,17 @@ export type { DetailEntry, DetailKind } from "./types";
 
 /** Each money page with the edits saved in the admin panel (id "<kind>/<slug>"). */
 const edited = (list: DetailEntry[]) =>
-  list.map((e) => ({ ...e, ...withOverrides(`${e.kind}/${e.slug}`, { en: e.en, ar: e.ar }) }));
+  list.map((e) => {
+    const live = withOverrides(`${e.kind}/${e.slug}`, { en: e.en, ar: e.ar });
+    // getters, so the entry follows the database (a spread would freeze today's copy)
+    return Object.defineProperties(
+      { ...e },
+      {
+        en: { enumerable: true, get: () => live.en },
+        ar: { enumerable: true, get: () => live.ar },
+      },
+    ) as DetailEntry;
+  });
 
 export const DETAIL_PAGES: Record<DetailKind, DetailEntry[]> = {
   services: edited(SERVICE_PAGES),

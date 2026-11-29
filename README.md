@@ -84,3 +84,13 @@ and `.github/workflows/deploy-fallback.yml` waits for that deploy and runs `verc
 when it did not get READY (and the commit is still the newest on `main`). One-line switch:
 
     gh variable set DEPLOY_VIA -R Zakeri-labs/zakeri-labs-website -b auto   # default; or: actions (always CLI) | vercel (never CLI)
+
+## Editable site data (CRM Supabase)
+
+Everything an editor changes lives in the CRM Supabase, edited at admin.omanai.tech (nothing is committed to
+GitHub any more): `site_content` (one row per page id with every string of the page, `redirects`, `_images`)
+and `site_articles`; images in the public buckets `site-images` and `site-articles`. Schema and seeds:
+`supabase/migrations`. The code keeps each page's structure and the text it was seeded from;
+`lib/content/live.ts` loads the rows (5-minute cache) and the pages show the database's text. A save in the
+admin calls `POST /api/revalidate` (`SITE_REVALIDATE_SECRET`), so it shows at once; redirects apply within a minute
+(`middleware.ts`).

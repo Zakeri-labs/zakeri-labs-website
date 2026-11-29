@@ -2,11 +2,13 @@ import type { MetadataRoute } from "next";
 
 import { getPublishedArticles } from "@/lib/articles";
 import { DETAIL_PATHS } from "@/lib/content/detail";
+import { loadSiteContent } from "@/lib/content/live";
 import { pageMeta } from "@/lib/content/overrides";
 import { LANGUAGES, localizePathname } from "@/lib/locales";
 import { absoluteUrl, PUBLIC_PAGE_PATHS } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await loadSiteContent();
   const articles = (await getPublishedArticles()).filter((a) => !a.noindex && !a.canonical);
   // Money pages (services, products, industries, case studies) right after the hubs.
   // a page set to noindex or pointed at another canonical in the admin panel leaves the sitemap

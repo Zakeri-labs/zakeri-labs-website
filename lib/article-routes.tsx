@@ -1,3 +1,4 @@
+import { loadSiteContent } from "@/lib/content/live";
 import { notFound } from "next/navigation";
 
 import { ArticlesList, ArticleView, ARTICLES_COPY } from "@/components/site/pages/ArticlePages";
@@ -8,6 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 type LangParams = { params: Promise<{ lang?: string; slug?: string }> };
 
 async function resolve({ params }: LangParams): Promise<{ lang: Lang; slug?: string }> {
+  await loadSiteContent();
   const { lang = "en", slug } = await params;
   if (lang !== "en" && !isLocalizedLang(lang)) notFound();
   return { lang: lang as Lang, slug };

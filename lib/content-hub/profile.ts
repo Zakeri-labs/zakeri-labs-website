@@ -1,6 +1,7 @@
 import "server-only";
 
 import { DETAIL_PAGES, detailPath, type DetailKind } from "@/lib/content/detail";
+import { loadSiteContent } from "@/lib/content/live";
 import { SITE } from "@/lib/site";
 
 /**
@@ -8,7 +9,8 @@ import { SITE } from "@/lib/site";
  * English with an Arabic translation. Links point to the English pages (the Arabic page of a path is
  * /ar + path). The site has no article categories.
  */
-export function buildProfile() {
+export async function buildProfile() {
+  await loadSiteContent();
   const origin = SITE.url.replace(/\/+$/, "");
   const pages = (kind: DetailKind) =>
     DETAIL_PAGES[kind].map((e) => ({

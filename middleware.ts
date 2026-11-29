@@ -24,7 +24,7 @@ async function load(): Promise<void> {
   try {
     const res = await fetch(`${url}/rest/v1/site_content?select=value&id=eq.redirects`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(1500),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const rows = (await res.json()) as { value?: { items?: Redirect[] } }[];

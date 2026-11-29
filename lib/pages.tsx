@@ -1,8 +1,8 @@
 import { Fragment, type ComponentType } from "react";
 import { notFound } from "next/navigation";
 
-import { getSeoOverrides } from "@/lib/articles";
 import { COMMON } from "@/lib/content/common";
+import { loadSiteContent } from "@/lib/content/live";
 import { pageMeta } from "@/lib/content/overrides";
 import { navMenus, type NavMenus } from "@/lib/content/detail";
 import { isLocalizedLang, type Lang } from "@/lib/locales";
@@ -42,17 +42,14 @@ const JSON_LD: Partial<Record<PublicPage, (lang: Lang) => object[]>> = {
 const SEO_TITLE = (page: PublicPage, lang: Lang) =>
   (createPageMetadata(page, lang).title as { absolute: string }).absolute.split(" | ")[0];
 
-/** Default copy from lib/seo.tsx, with any override saved in the Keystatic "Page SEO" panel. */
+/** Default copy from lib/seo.tsx, with the title, description and settings saved in the admin panel. */
 async function pageMetadata(page: PublicPage, lang: Lang) {
-  const o = (await getSeoOverrides())?.[
-    page as keyof NonNullable<Awaited<ReturnType<typeof getSeoOverrides>>>
-  ];
-  // the admin panel's edit wins over the older Keystatic "Page SEO" entry
+  await loadSiteContent();
   const m = pageMeta(page);
   return createPageMetadata(page, lang, {
-    title: m.title(lang) || o?.[lang].title,
-    description: m.description(lang) || o?.[lang].description,
-    noindex: m.noindex ?? o?.noindex,
+    title: m.title(lang),
+    description: m.description(lang),
+    noindex: m.noindex,
     canonical: m.canonical,
     ogImage: m.ogImage,
   });
@@ -84,7 +81,10 @@ function render(page: PublicPage, Component: PageComponent, lang: Lang) {
 export function enPage(page: PublicPage, Component: PageComponent) {
   return {
     generateMetadata: () => pageMetadata(page, "en"),
-    Page: () => render(page, Component, "en"),
+    Page: async () => {
+      await loadSiteContent();
+      return render(page, Component, "en");
+    },
   };
 }
 
@@ -101,6 +101,7 @@ export function localizedPage(page: PublicPage, Component: PageComponent) {
     Page: async ({ params }: Params) => {
       const { lang } = await params;
       if (!isLocalizedLang(lang)) notFound();
+      await loadSiteContent();
       return render(page, Component, lang);
     },
   };

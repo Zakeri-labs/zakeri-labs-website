@@ -1,3 +1,4 @@
+import { loadSiteContent } from "@/lib/content/live";
 import { pageMeta } from "@/lib/content/overrides";
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
@@ -73,7 +74,8 @@ function hubName(kind: DetailKind, lang: Lang) {
   return COMMON[lang].nav[`/${kind}` as keyof (typeof COMMON)["en"]["nav"]];
 }
 
-function metadata(kind: DetailKind, slug: string, lang: Lang) {
+async function metadata(kind: DetailKind, slug: string, lang: Lang) {
+  await loadSiteContent();
   const e = getDetail(kind, slug);
   if (!e) notFound();
   const m = pageMeta(`${kind}/${slug}`);
@@ -95,7 +97,8 @@ function metadata(kind: DetailKind, slug: string, lang: Lang) {
   });
 }
 
-function render(kind: DetailKind, slug: string, lang: Lang) {
+async function render(kind: DetailKind, slug: string, lang: Lang) {
+  await loadSiteContent();
   const e = getDetail(kind, slug);
   if (!e) notFound();
   const ld = [

@@ -1,5 +1,5 @@
 /** Key visuals generated for IDRAK (gpt-image-2 / Gemini), all on the site navy. */
-import { IMAGE_OVERRIDES } from "@/lib/content/overrides";
+import { imageOverrides } from "@/lib/content/overrides";
 
 import agent from "@/assets/images/agent.webp";
 import aiVideo from "@/assets/images/ai-video.webp";
@@ -39,9 +39,19 @@ export const DEFAULT_IMG = BUILT_IN;
 // some places ask for a blur placeholder: one navy pixel stands in for it
 const NAVY = "data:image/gif;base64,R0lGODlhAQABAIAAAAoNHQAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==";
 
-export const IMG = Object.fromEntries(
-  Object.entries(BUILT_IN).map(([k, v]) => [
-    k,
-    IMAGE_OVERRIDES[k] ? { ...IMAGE_OVERRIDES[k], blurDataURL: NAVY } : v,
-  ]),
+// Getters, so a replacement saved in the panel shows without a redeploy (see lib/content/overrides.ts).
+export const IMG = Object.defineProperties(
+  {},
+  Object.fromEntries(
+    Object.entries(BUILT_IN).map(([k, v]) => [
+      k,
+      {
+        enumerable: true,
+        get: () => {
+          const o = imageOverrides()[k];
+          return o ? { ...o, blurDataURL: NAVY } : v;
+        },
+      },
+    ]),
+  ),
 ) as unknown as typeof BUILT_IN;

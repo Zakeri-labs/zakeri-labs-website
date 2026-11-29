@@ -1,5 +1,6 @@
 import { getPublishedArticles } from "@/lib/articles";
 import { DETAIL_PAGES, type DetailKind } from "@/lib/content/detail";
+import { loadSiteContent } from "@/lib/content/live";
 import { PORTFOLIO } from "@/lib/content/portfolio";
 import { SITE } from "@/lib/site";
 
@@ -7,6 +8,7 @@ export const dynamic = "force-static";
 
 /** llms.txt (https://llmstxt.org): a plain map of the site for AI assistants and AI search (GEO). */
 export async function GET() {
+  await loadSiteContent();
   const section = (kind: DetailKind, title: string) =>
     [
       `## ${title}`,

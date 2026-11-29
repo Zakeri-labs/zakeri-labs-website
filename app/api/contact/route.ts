@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { CAMPAIGN_KEYS } from "@/lib/attribution";
 import { CHALLENGES, COMMON, INTERESTS, SIZES } from "@/lib/content/common";
+import { loadSiteContent } from "@/lib/content/live";
 import { saveWebsiteLead } from "@/lib/crm-lead";
 import { SITE } from "@/lib/site";
 
@@ -78,6 +79,8 @@ export async function POST(request: Request) {
   // Bots fill the hidden field; pretend success so they move on.
   if (e.website) return NextResponse.json({ ok: true });
 
+  // labels only: a Supabase problem must not lose the enquiry, the code's copy is used then
+  await loadSiteContent().catch(() => {});
   const f = COMMON.en.form;
   const size = f.size.options[e.size].join(" · ");
   const challenges = e.challenges.map((c) => f.challenge.options[c]).join(", ");

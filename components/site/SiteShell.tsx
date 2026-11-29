@@ -10,6 +10,8 @@ import { AiAgent } from "@/components/site/AiAgent";
 import { CircuitCanvas } from "@/components/site/CircuitCanvas";
 import { Header } from "@/components/site/Header";
 import { navMenus } from "@/lib/content/detail";
+import { loadSiteContent } from "@/lib/content/live";
+import { SiteContentProvider } from "@/components/site/SiteContentProvider";
 import { MobileBottomNav } from "@/components/site/MobileBottomNav";
 import { PageViewBeacon } from "@/components/site/PageViewBeacon";
 import { RevealController } from "@/components/site/motion";
@@ -44,9 +46,11 @@ const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GTM_ID ?? "")
  * headers are read and every page can be prerendered and served from the CDN cache.
  */
 export async function SiteShell({ lang, children }: { lang: Lang; children: ReactNode }) {
+  const hasArticles = (await getPublishedArticles()).length > 0;
+  // the database's copy, read last so nothing awaited after it could install a newer one
+  const snapshot = await loadSiteContent();
   // Only names and links reach the client, not the full page copy.
   const menus = { en: navMenus("en"), ar: navMenus("ar") };
-  const hasArticles = (await getPublishedArticles()).length > 0;
 
   return (
     <html
@@ -73,17 +77,19 @@ export async function SiteShell({ lang, children }: { lang: Lang; children: Reac
           </noscript>
         )}
         <CircuitCanvas />
-        <Providers initialLang={lang}>
-          <RevealController />
-          <div className="flex min-h-screen flex-col">
-            <Header menus={menus} hasArticles={hasArticles} />
-            <main className="flex-1 pb-16 lg:pb-0">{children}</main>
-            <Footer hasArticles={hasArticles} menus={menus} />
-            <AiAgent />
-            <MobileBottomNav />
-            <PageViewBeacon />
-          </div>
-        </Providers>
+        <SiteContentProvider snapshot={snapshot}>
+          <Providers initialLang={lang}>
+            <RevealController />
+            <div className="flex min-h-screen flex-col">
+              <Header menus={menus} hasArticles={hasArticles} />
+              <main className="flex-1 pb-16 lg:pb-0">{children}</main>
+              <Footer hasArticles={hasArticles} menus={menus} />
+              <AiAgent />
+              <MobileBottomNav />
+              <PageViewBeacon />
+            </div>
+          </Providers>
+        </SiteContentProvider>
         {jsonLdScript(getOrganizationJsonLd(lang))}
         {jsonLdScript(getWebSiteJsonLd(lang))}
         {GTM_ID && (
