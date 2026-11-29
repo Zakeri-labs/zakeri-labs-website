@@ -1,6 +1,6 @@
 import "server-only";
 
-import Markdoc, { type Node } from "@markdoc/markdoc";
+import Markdoc, { Tag, type Config, type Node } from "@markdoc/markdoc";
 import { cache } from "react";
 
 import type { Lang } from "@/lib/locales";
@@ -99,6 +99,17 @@ export const findArticle = async (slug: string) =>
   (await getArticles()).find((a) => a.slug === slug);
 
 /** Markdoc body → renderable tree (headings, lists, links, bold, images). */
+/** Body images load lazily and decode off the main thread (articles can hold many). */
+const BODY: Config = {
+  nodes: {
+    image: {
+      attributes: { src: { type: String }, alt: { type: String }, title: { type: String } },
+      transform: (node, config) =>
+        new Tag("img", { ...node.transformAttributes(config), loading: "lazy", decoding: "async" }),
+    },
+  },
+};
+
 export function renderBody(body: Node) {
-  return Markdoc.transform(body);
+  return Markdoc.transform(body, BODY);
 }
