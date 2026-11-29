@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
         hostname: "*.supabase.co",
         pathname: "/storage/v1/object/public/site-videos/**",
       },
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/site-articles/**",
+      },
     ],
   },
   // The content panel's JSON is read at request time.

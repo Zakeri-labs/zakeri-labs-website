@@ -8,9 +8,10 @@ import config from "@/keystatic.config";
 import type { Lang } from "@/lib/locales";
 
 /**
- * Articles are edited in the Keystatic panel (/keystatic) and stored as JSON
- * in content/articles. `draft` articles are reachable by URL for review but
- * are noindex and left out of the list and the sitemap.
+ * Articles live in the CRM Supabase, table site_articles (schema: supabase/migrations), written by
+ * admin.omanai.tech/admin/articles and by the content-hub webhook. Service role only, like site_videos.
+ * `draft` articles are reachable by URL for review but are noindex and left out of the list and the
+ * sitemap. Pages revalidate every minute and right away after a webhook delivery (tag "articles").
  */
 const reader = createReader(process.cwd(), config);
 
@@ -32,30 +33,68 @@ export type Article = {
   related: { href: string; label: Record<Lang, string> }[];
 } & Record<Lang, ArticleCopy>;
 
-export const getArticles = cache(async (): Promise<Article[]> => {
-  const entries = await reader.collections.articles.all();
-  const list = entries.map(({ slug, entry: e }) => {
-    const copy = (l: Lang): ArticleCopy => ({
-      title: e[l].title,
-      description: e[l].description,
-      seoTitle: e[l].seoTitle,
-      imageAlt: e[l].imageAlt,
-      body: e[l].body.node,
-    });
-    return {
-      slug,
-      status: e.status as Article["status"],
-      date: e.date ?? "",
-      image: e.image ?? "",
-      canonical: e.canonical || null,
-      noindex: e.noindex,
-      related: e.related.map((r) => ({ href: r.href, label: { en: r.en, ar: r.ar } })),
-      en: copy("en"),
-      ar: copy("ar"),
-    };
-  });
-  return list.sort((a, b) => b.date.localeCompare(a.date));
-});
+type Copy = {
+  title: string;
+  description?: string;
+  seoTitle?: string;
+  imageAlt?: string;
+  body: string;
+};
+export type ArticleRow = {
+  slug: string;
+  status: "draft" | "published";
+  date: string;
+  image: string;
+  canonical: string | null;
+  noindex: boolean;
+  related: { href: string; en: string; ar: string }[];
+  en: Copy;
+  ar: Copy;
+};
+
+export const ARTICLES_TAG = "articles";
+const COLUMNS = "slug,status,date,image,canonical,noindex,related,en,ar";
+
+async function readRows(): Promise<ArticleRow[]> {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return []; // local dev without the CRM: no articles
+  const res = await fetch(
+    `${url}/rest/v1/site_articles?select=${COLUMNS}&order=date.desc,slug.asc`,
+    {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      next: { revalidate: 60, tags: [ARTICLES_TAG] },
+      signal: AbortSignal.timeout(8000),
+    },
+  );
+  // Throwing keeps the last good ISR page instead of caching "no articles" during a Supabase blip.
+  if (!res.ok) throw new Error(`site_articles: HTTP ${res.status}`);
+  return (await res.json()) as ArticleRow[];
+}
+
+export const getArticles = cache(
+  async (): Promise<Article[]> =>
+    (await readRows()).map((e) => {
+      const copy = (l: Lang): ArticleCopy => ({
+        title: e[l].title,
+        description: e[l].description ?? "",
+        seoTitle: e[l].seoTitle ?? "",
+        imageAlt: e[l].imageAlt ?? "",
+        body: Markdoc.parse(e[l].body ?? ""),
+      });
+      return {
+        slug: e.slug,
+        status: e.status === "published" ? "published" : "draft",
+        date: e.date ?? "",
+        image: e.image ?? "",
+        canonical: e.canonical || null,
+        noindex: e.noindex,
+        related: (e.related ?? []).map((r) => ({ href: r.href, label: { en: r.en, ar: r.ar } })),
+        en: copy("en"),
+        ar: copy("ar"),
+      };
+    }),
+);
 
 export const getPublishedArticles = async () =>
   (await getArticles()).filter((a) => a.status === "published");

@@ -1,53 +1,56 @@
 import "server-only";
 
+import { revalidateTag } from "next/cache";
 import { z } from "zod";
 
+import { ARTICLES_TAG } from "@/lib/articles";
 import { SITE } from "@/lib/site";
 
 import {
   ArticleSchema,
   articleProblem,
+  contentHash,
   imageExt,
   panelImages,
   sameOrigin,
-  serialize,
   sha256,
   toArticleFile,
   type ArticleFile,
   type HubArticle,
 } from "./article";
 import {
-  BranchMoved,
-  commitFiles,
-  headSha,
-  readFolder,
-  readText,
-  type FileChange,
-  type Repo,
-} from "./github";
+  RowChanged,
+  findByHub,
+  findBySlug,
+  insertRow,
+  listAll,
+  publicImageUrl,
+  updateRow,
+  uploadImage,
+  type Db,
+} from "./store";
 
 /**
  * The site side of the content-hub contract (§4 article list, §6 webhook).
  *
- * Articles are Keystatic files in the repo, so a delivery is a commit: the article JSON in
- * content/articles and its images in public/images/articles/<slug>/. The commit redeploys the site
- * and the article is live a few minutes later, and it shows in Keystatic and admin.omanai.tech.
+ * Articles are rows of site_articles in the CRM Supabase (images in the bucket site-articles), the
+ * same table admin.omanai.tech/admin/articles edits. A delivery writes one row and the article pages
+ * revalidate at once (tag "articles"); no commit, no redeploy.
  *
  * Safety rules:
- * - content/content-hub.json records, per panel article, its slug and the hash of the file the
- *   connector wrote. A file whose hash no longer matches was edited by a person (Keystatic): the
- *   connector never writes it again (409 edited_on_site).
- * - A slug used by an article the connector did not write is 409 duplicate_slug.
+ * - hub_id is the panel's article id, hub_hash the hash of the content the connector last wrote. A row
+ *   whose content no longer hashes to hub_hash was edited by a person: never written again (409
+ *   edited_on_site). Writes are compare-and-set on hub_hash, so a concurrent edit is never overwritten.
+ * - A slug held by an article the connector did not write is 409 duplicate_slug.
  * - Images are only taken from the panel storage (CONTENT_HUB_MEDIA_ORIGIN).
- * - A repeated delivery of the same content writes nothing (same files → no commit).
+ * - A repeated delivery of the same content writes nothing.
  */
 
 export type Reply = { status: number; body: Record<string, unknown> };
-export type Config = { repo: Repo; mediaOrigin: string; siteUrl: string };
+export type Config = { db: Db; mediaOrigin: string; siteUrl: string };
 
-const INDEX = "content/content-hub.json";
-const ARTICLES = "content/articles";
-type Index = Record<string, { slug: string; sha: string }>;
+const ROW = "slug,status,date,image,canonical,noindex,related,en,ar,hub_id,hub_hash";
+type Row = ArticleFile & { slug: string; hub_id: string | null; hub_hash: string | null };
 
 const fail = (status: number, code: string, message: string): Reply => ({
   status,
@@ -64,12 +67,8 @@ const MessageSchema = z.object({
   engine_article_id: z.string().uuid().optional(),
 });
 
-async function readIndex(cfg: Config, ref?: string): Promise<Index> {
-  const text = await readText(cfg.repo, INDEX, ref);
-  return text ? (JSON.parse(text) as Index) : {};
-}
-
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" } as const;
 
 class ImageRejected extends Error {}
 
@@ -88,6 +87,11 @@ async function download(url: string, mediaOrigin: string): Promise<Buffer> {
   return bytes;
 }
 
+const ok = (cfg: Config, slug: string, status: string): Reply => ({
+  status: 200,
+  body: { ok: true, site_article_id: slug, url: articleUrl(cfg, slug), status },
+});
+
 async function save(
   article: HubArticle,
   status: "draft" | "published",
@@ -96,28 +100,17 @@ async function save(
   const problem = articleProblem(article, cfg.mediaOrigin);
   if (problem) return fail(problem.status, problem.code, problem.message);
 
-  // Every read is pinned to one commit, and the commit goes on top of it (see commitFiles).
-  const parent = await headSha(cfg.repo);
-  const index = await readIndex(cfg, parent);
-  const mine = index[article.engine_article_id];
-  // The slug is the file name and the URL: a later delivery keeps the first one.
+  const mine = await findByHub<Row>(cfg.db, article.engine_article_id, ROW);
+  // The slug is the URL: a later delivery keeps the first one.
   const slug = mine?.slug ?? article.slug;
-  const path = `${ARTICLES}/${slug}.json`;
-  const current = await readText(cfg.repo, path, parent);
-  let previous: ArticleFile | null = null;
-  if (mine) {
-    if (current === null)
-      return fail(409, "deleted_on_site", "The article was deleted on the site.");
-    if (sha256(current) !== mine.sha)
-      return fail(409, "edited_on_site", "The article was edited on the site; edit it there.");
-    previous = JSON.parse(current) as ArticleFile;
-  } else if (current !== null) {
+  if (mine && contentHash(mine) !== mine.hub_hash)
+    return fail(409, "edited_on_site", "The article was edited on the site; edit it there.");
+  if (!mine && (await findBySlug<Row>(cfg.db, slug, "slug")))
     return fail(409, "duplicate_slug", "Another article already uses this slug.");
-  }
 
   const urls = panelImages(article, cfg.mediaOrigin);
   if (urls.length > 25) return fail(422, "too_many_images", "At most 25 images per article.");
-  const files: FileChange[] = [];
+  const uploads: { path: string; bytes: Buffer; type: string }[] = [];
   const stored = new Map<string, string>();
   try {
     const downloaded = await Promise.all(urls.map((url) => download(url, cfg.mediaOrigin)));
@@ -131,9 +124,9 @@ async function save(
         url === article.cover?.url
           ? `image-${sha256(bytes).slice(0, 10)}`
           : `img-${++n}-${sha256(bytes).slice(0, 10)}`;
-      const file = `public/images/articles/${slug}/${name}.${ext}`;
-      files.push({ path: file, content: bytes });
-      stored.set(url, file.replace(/^public/, ""));
+      const path = `${slug}/${name}.${ext}`;
+      uploads.push({ path, bytes, type: MIME[ext] });
+      stored.set(url, publicImageUrl(cfg.db, path));
     });
   } catch (err) {
     if (err instanceof ImageRejected)
@@ -144,28 +137,20 @@ async function save(
   const today = new Date().toISOString().slice(0, 10);
   // Publishing dates the article today; a draft keeps its date.
   const date =
-    status === "published" && previous?.status !== "published" ? today : (previous?.date ?? today);
-  const json = serialize(
-    toArticleFile({ ...article, slug }, { status, date, stored, related: previous?.related }),
+    status === "published" && mine?.status !== "published" ? today : (mine?.date ?? today);
+  const content = toArticleFile(
+    { ...article, slug },
+    { status, date, stored, related: mine?.related },
   );
-  const reply: Reply = {
-    status: 200,
-    body: { ok: true, site_article_id: slug, url: articleUrl(cfg, slug), status },
-  };
-  if (current === json) return reply; // nothing changed: no commit, no redeploy
+  const hash = contentHash(content);
+  if (mine && hash === mine.hub_hash) return ok(cfg, slug, status); // nothing changed
 
-  files.push({ path, content: json });
-  files.push({
-    path: INDEX,
-    content: `${JSON.stringify({ ...index, [article.engine_article_id]: { slug, sha: sha256(json) } }, null, 2)}\n`,
-  });
-  await commitFiles(
-    cfg.repo,
-    parent,
-    files,
-    `content-hub: ${status === "published" ? "publish" : "draft"} ${slug}`,
-  );
-  return reply;
+  await Promise.all(uploads.map((u) => uploadImage(cfg.db, u.path, u.bytes, u.type)));
+  const row = { ...content, hub_hash: hash, updated_by: "content-hub" };
+  if (mine) await updateRow(cfg.db, slug, mine.hub_hash!, row);
+  else await insertRow(cfg.db, { slug, hub_id: article.engine_article_id, ...row });
+  revalidateTag(ARTICLES_TAG);
+  return ok(cfg, slug, status);
 }
 
 /** Unpublish: back to draft, only for an article the connector wrote and nobody edited since. */
@@ -173,53 +158,31 @@ async function unpublish(id: unknown, cfg: Config): Promise<Reply> {
   const parsed = z.string().uuid().safeParse(id);
   if (!parsed.success)
     return fail(422, "bad_message", "engine_article_id is missing or not a UUID.");
-  const engineId = parsed.data;
-  const parent = await headSha(cfg.repo);
-  const index = await readIndex(cfg, parent);
-  const mine = index[engineId];
+  const mine = await findByHub<Row>(cfg.db, parsed.data, ROW);
   if (!mine) return fail(404, "not_found", "No article for this engine_article_id.");
-  const path = `${ARTICLES}/${mine.slug}.json`;
-  const current = await readText(cfg.repo, path, parent);
-  if (current === null) return fail(409, "deleted_on_site", "The article was deleted on the site.");
-  if (sha256(current) !== mine.sha)
+  if (contentHash(mine) !== mine.hub_hash)
     return fail(409, "edited_on_site", "The article was edited on the site; change it there.");
-  const file = JSON.parse(current) as ArticleFile;
-  const reply: Reply = {
-    status: 200,
-    body: {
-      ok: true,
-      site_article_id: mine.slug,
-      url: articleUrl(cfg, mine.slug),
-      status: "draft",
-    },
-  };
-  if (file.status === "draft") return reply;
-  const json = serialize({ ...file, status: "draft" });
-  await commitFiles(
-    cfg.repo,
-    parent,
-    [
-      { path, content: json },
-      {
-        path: INDEX,
-        content: `${JSON.stringify({ ...index, [engineId]: { slug: mine.slug, sha: sha256(json) } }, null, 2)}\n`,
-      },
-    ],
-    `content-hub: unpublish ${mine.slug}`,
-  );
-  return reply;
+  if (mine.status === "draft") return ok(cfg, mine.slug, "draft");
+  const content = { ...mine, status: "draft" as const };
+  await updateRow(cfg.db, mine.slug, mine.hub_hash!, {
+    status: "draft",
+    hub_hash: contentHash(content),
+    updated_by: "content-hub",
+  });
+  revalidateTag(ARTICLES_TAG);
+  return ok(cfg, mine.slug, "draft");
 }
 
 /**
- * One webhook body whose signature was already checked. When the branch moved while we worked
- * (an editor saved in Keystatic), everything is read again once; a second miss is 503 so the panel retries.
+ * One webhook body whose signature was already checked. When the row changed while we worked (an
+ * editor saved, or a parallel delivery), everything is read again once; a second miss is 503.
  */
 export async function handleWebhook(raw: string, cfg: Config): Promise<Reply> {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       return await dispatch(raw, cfg);
     } catch (err) {
-      if (!(err instanceof BranchMoved)) throw err;
+      if (!(err instanceof RowChanged)) throw err;
     }
   }
   return fail(503, "busy", "The site changed meanwhile; retry later.");
@@ -260,7 +223,7 @@ async function dispatch(raw: string, cfg: Config): Promise<Reply> {
   return fail(422, "unknown_event", `Unknown event ${event}.`);
 }
 
-/** GET article list (§4): every article in the repo, drafts included, so the panel never repeats a subject. */
+/** GET article list (§4): every article in site_articles, drafts included, so the panel never repeats a subject. */
 export async function handleArticleList(url: URL, cfg: Config): Promise<Reply> {
   const page = Math.max(1, Number.parseInt(url.searchParams.get("page") ?? "1", 10) || 1);
   const perPage = Math.min(
@@ -271,38 +234,29 @@ export async function handleArticleList(url: URL, cfg: Config): Promise<Reply> {
   if (since && Number.isNaN(Date.parse(since)))
     return fail(400, "bad_updated_since", "updated_since is not an ISO time.");
 
-  const [files, index] = await Promise.all([readFolder(cfg.repo, ARTICLES), readIndex(cfg)]);
-  const hubBySlug = new Map(Object.entries(index).map(([id, v]) => [v.slug, id]));
-  const items = files
-    .filter((f) => f.name.endsWith(".json"))
-    .map((f) => {
-      const slug = f.name.replace(/\.json$/, "");
-      let a: Partial<ArticleFile> = {};
-      try {
-        a = JSON.parse(f.text) as Partial<ArticleFile>;
-      } catch {
-        // A broken file is still listed by its slug.
-      }
-      const date = a.date || "1970-01-01";
-      return {
-        id: slug,
-        url: articleUrl(cfg, slug),
-        title: (a.en?.title || slug).slice(0, 500),
-        category: null,
-        focus_keyword: null,
-        tags: null,
-        language: "en",
-        status: a.status === "published" ? "published" : "draft",
-        published_at: a.status === "published" ? `${date}T00:00:00.000Z` : null,
-        updated_at: `${date}T00:00:00.000Z`,
-        engine_article_id: hubBySlug.get(slug) ?? null,
-      };
-    })
-    // updated_at is the article date (day precision), so compare days: an article dated today stays in.
-    .filter(
-      (i) => !since || i.updated_at.slice(0, 10) >= new Date(since).toISOString().slice(0, 10),
-    )
-    .sort((a, b) => a.updated_at.localeCompare(b.updated_at) || a.id.localeCompare(b.id));
+  const rows = await listAll<{
+    slug: string;
+    status: string;
+    date: string;
+    title: string | null;
+    hub_id: string | null;
+    updated_at: string;
+  }>(cfg.db, "slug,status,date,title:en->>title,hub_id,updated_at");
+  const items = rows
+    .filter((r) => !since || Date.parse(r.updated_at) >= Date.parse(since))
+    .map((r) => ({
+      id: r.slug,
+      url: articleUrl(cfg, r.slug),
+      title: (r.title || r.slug).slice(0, 500),
+      category: null,
+      focus_keyword: null,
+      tags: null,
+      language: "en",
+      status: r.status === "published" ? "published" : "draft",
+      published_at: r.status === "published" ? `${r.date}T00:00:00.000Z` : null,
+      updated_at: new Date(r.updated_at).toISOString(),
+      engine_article_id: r.hub_id,
+    }));
   return {
     status: 200,
     body: {
