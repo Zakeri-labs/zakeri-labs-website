@@ -66,38 +66,6 @@ export default config({
         ),
       },
     }),
-    redirects: singleton({
-      label: "Redirects",
-      path: "content/redirects",
-      format: { data: "json" },
-      schema: {
-        items: fields.array(
-          fields.object({
-            from: fields.text({
-              label: "From path",
-              description: "e.g. /old-page",
-              validation: {
-                pattern: {
-                  regex: /^\/[\w\-/.]*$/,
-                  message: "Starts with / ; letters, numbers, - . / only",
-                },
-              },
-            }),
-            to: fields.text({
-              label: "To path or URL",
-              description: "e.g. /services or https://…",
-              validation: {
-                pattern: {
-                  regex: /^(\/|https?:\/\/)\S*$/,
-                  message: "A path starting with / or a full URL",
-                },
-              },
-            }),
-            permanent: fields.checkbox({ label: "Permanent (301/308)", defaultValue: true }),
-          }),
-          { label: "Redirects", itemLabel: (p) => `${p.fields.from.value} → ${p.fields.to.value}` },
-        ),
-      },
-    }),
+    // Redirects moved to the CRM Supabase (site_content), edited at admin.omanai.tech.
   },
 });
