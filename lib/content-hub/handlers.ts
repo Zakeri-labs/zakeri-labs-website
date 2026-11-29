@@ -16,7 +16,15 @@ import {
   type ArticleFile,
   type HubArticle,
 } from "./article";
-import { commitFiles, readFolder, readText, type FileChange, type Repo } from "./github";
+import {
+  BranchMoved,
+  commitFiles,
+  headSha,
+  readFolder,
+  readText,
+  type FileChange,
+  type Repo,
+} from "./github";
 
 /**
  * The site side of the content-hub contract (§4 article list, §6 webhook).
@@ -56,8 +64,8 @@ const MessageSchema = z.object({
   engine_article_id: z.string().uuid().optional(),
 });
 
-async function readIndex(cfg: Config): Promise<Index> {
-  const text = await readText(cfg.repo, INDEX);
+async function readIndex(cfg: Config, ref?: string): Promise<Index> {
+  const text = await readText(cfg.repo, INDEX, ref);
   return text ? (JSON.parse(text) as Index) : {};
 }
 
@@ -71,6 +79,10 @@ async function download(url: string, mediaOrigin: string): Promise<Buffer> {
   const res = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(10_000) });
   if (res.status >= 400 && res.status < 500) throw new ImageRejected(`HTTP ${res.status}`);
   if (!res.ok) throw new Error(`image download: HTTP ${res.status}`);
+  if (Number(res.headers.get("content-length")) > MAX_IMAGE_BYTES) {
+    await res.body?.cancel();
+    throw new ImageRejected("too large");
+  }
   const bytes = Buffer.from(await res.arrayBuffer());
   if (bytes.length > MAX_IMAGE_BYTES) throw new ImageRejected("too large");
   return bytes;
@@ -84,12 +96,14 @@ async function save(
   const problem = articleProblem(article, cfg.mediaOrigin);
   if (problem) return fail(problem.status, problem.code, problem.message);
 
-  const index = await readIndex(cfg);
+  // Every read is pinned to one commit, and the commit goes on top of it (see commitFiles).
+  const parent = await headSha(cfg.repo);
+  const index = await readIndex(cfg, parent);
   const mine = index[article.engine_article_id];
   // The slug is the file name and the URL: a later delivery keeps the first one.
   const slug = mine?.slug ?? article.slug;
   const path = `${ARTICLES}/${slug}.json`;
-  const current = await readText(cfg.repo, path);
+  const current = await readText(cfg.repo, path, parent);
   let previous: ArticleFile | null = null;
   if (mine) {
     if (current === null)
@@ -106,9 +120,10 @@ async function save(
   const files: FileChange[] = [];
   const stored = new Map<string, string>();
   try {
+    const downloaded = await Promise.all(urls.map((url) => download(url, cfg.mediaOrigin)));
     let n = 0;
-    for (const url of urls) {
-      const bytes = await download(url, cfg.mediaOrigin);
+    urls.forEach((url, i) => {
+      const bytes = downloaded[i];
       const ext = imageExt(bytes);
       if (!ext) throw new ImageRejected("not a JPEG, PNG or WebP image");
       // Named by content, so a repeat delivery writes the same paths.
@@ -119,7 +134,7 @@ async function save(
       const file = `public/images/articles/${slug}/${name}.${ext}`;
       files.push({ path: file, content: bytes });
       stored.set(url, file.replace(/^public/, ""));
-    }
+    });
   } catch (err) {
     if (err instanceof ImageRejected)
       return fail(422, "image_invalid", `An image could not be used: ${err.message}`);
@@ -146,6 +161,7 @@ async function save(
   });
   await commitFiles(
     cfg.repo,
+    parent,
     files,
     `content-hub: ${status === "published" ? "publish" : "draft"} ${slug}`,
   );
@@ -153,13 +169,17 @@ async function save(
 }
 
 /** Unpublish: back to draft, only for an article the connector wrote and nobody edited since. */
-async function unpublish(engineId: string | undefined, cfg: Config): Promise<Reply> {
-  if (!engineId) return fail(422, "bad_message", "engine_article_id is missing.");
-  const index = await readIndex(cfg);
+async function unpublish(id: unknown, cfg: Config): Promise<Reply> {
+  const parsed = z.string().uuid().safeParse(id);
+  if (!parsed.success)
+    return fail(422, "bad_message", "engine_article_id is missing or not a UUID.");
+  const engineId = parsed.data;
+  const parent = await headSha(cfg.repo);
+  const index = await readIndex(cfg, parent);
   const mine = index[engineId];
   if (!mine) return fail(404, "not_found", "No article for this engine_article_id.");
   const path = `${ARTICLES}/${mine.slug}.json`;
-  const current = await readText(cfg.repo, path);
+  const current = await readText(cfg.repo, path, parent);
   if (current === null) return fail(409, "deleted_on_site", "The article was deleted on the site.");
   if (sha256(current) !== mine.sha)
     return fail(409, "edited_on_site", "The article was edited on the site; change it there.");
@@ -177,6 +197,7 @@ async function unpublish(engineId: string | undefined, cfg: Config): Promise<Rep
   const json = serialize({ ...file, status: "draft" });
   await commitFiles(
     cfg.repo,
+    parent,
     [
       { path, content: json },
       {
@@ -189,8 +210,22 @@ async function unpublish(engineId: string | undefined, cfg: Config): Promise<Rep
   return reply;
 }
 
-/** One webhook body whose signature was already checked. */
+/**
+ * One webhook body whose signature was already checked. When the branch moved while we worked
+ * (an editor saved in Keystatic), everything is read again once; a second miss is 503 so the panel retries.
+ */
 export async function handleWebhook(raw: string, cfg: Config): Promise<Reply> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return await dispatch(raw, cfg);
+    } catch (err) {
+      if (!(err instanceof BranchMoved)) throw err;
+    }
+  }
+  return fail(503, "busy", "The site changed meanwhile; retry later.");
+}
+
+async function dispatch(raw: string, cfg: Config): Promise<Reply> {
   let json: unknown;
   try {
     json = JSON.parse(raw);
@@ -263,7 +298,10 @@ export async function handleArticleList(url: URL, cfg: Config): Promise<Reply> {
         engine_article_id: hubBySlug.get(slug) ?? null,
       };
     })
-    .filter((i) => !since || Date.parse(i.updated_at) >= Date.parse(since))
+    // updated_at is the article date (day precision), so compare days: an article dated today stays in.
+    .filter(
+      (i) => !since || i.updated_at.slice(0, 10) >= new Date(since).toISOString().slice(0, 10),
+    )
     .sort((a, b) => a.updated_at.localeCompare(b.updated_at) || a.id.localeCompare(b.id));
   return {
     status: 200,

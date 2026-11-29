@@ -29,9 +29,11 @@ export function contentHubEnv(): { readKeys: Key[]; webhookKeys: Key[]; config: 
 }
 
 /**
- * Nonces seen in the last 10 minutes, per server instance. Replaying a signed request inside the
- * 5-minute window on another instance only repeats an idempotent action (the same file is written, or
- * nothing changes), so no database is needed for this.
+ * Nonces seen in the last 10 minutes, per server instance. A signed request captured and replayed on
+ * another instance inside the 5-minute window is accepted again: it rewrites the state that request
+ * asked for (e.g. a replayed publish after an unpublish publishes again). Capturing one needs a TLS
+ * break, so this is accepted.
+ * ponytail: per-instance nonces; move them to a shared store (Redis SET NX EX) if that risk changes.
  */
 const seen = new Map<string, number>();
 async function claimNonce(keyId: string, nonce: string): Promise<boolean> {

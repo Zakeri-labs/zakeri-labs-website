@@ -48,7 +48,10 @@ export const ArticleSchema = z.object({
     .array(image.extend({ after_heading: z.string().max(300) }))
     .max(20)
     .nullish(),
-  translations: z.record(Translation).nullish(),
+  translations: z
+    .record(Translation)
+    .refine((t) => Object.keys(t).length <= 5, "at most 5 translations")
+    .nullish(),
 });
 
 export type HubArticle = z.infer<typeof ArticleSchema>;
@@ -130,11 +133,30 @@ export function toMarkdoc(md: string, image: (url: string) => string | null): st
     l
       .trim()
       .replace(/^\|/, "")
-      .replace(/\|$/, "")
-      .split("|")
-      .map((c) => c.trim());
+      .replace(/(?<!\\)\|$/, "")
+      .split(/(?<!\\)\|/)
+      .map((c) => escapeTags(c.trim()));
+  let fence: string | null = null;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    // Code fences are copied as they are; process=false stops Markdoc reading {% %} inside them.
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence) {
+      out.push(line);
+      if (
+        marker &&
+        marker[0] === fence[0] &&
+        marker.length >= fence.length &&
+        !line.trim().slice(marker.length).trim()
+      )
+        fence = null;
+      continue;
+    }
+    if (marker) {
+      fence = marker;
+      out.push(line.includes("{%") ? line : `${line} {% process=false %}`);
+      continue;
+    }
     if (/^#\s/.test(line.trim())) continue;
     const sep = lines[i + 1];
     if (/^\s*\|.*\|\s*$/.test(line) && sep && /^\s*\|?\s*:?-{3,}/.test(sep)) {
@@ -151,12 +173,15 @@ export function toMarkdoc(md: string, image: (url: string) => string | null): st
       continue;
     }
     out.push(
-      line.replace(
-        /!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g,
-        (_m, alt: string, url: string) => {
-          const src = image(url);
-          return src ? `![${alt}](${src})` : "";
-        },
+      escapeTags(
+        line.replace(
+          // Bounded so a crafted line cannot make the match quadratic.
+          /!\[([^\]\n]{0,500})\]\(\s*<?([^)\s>]{1,2048})>?(?:\s+"[^"\n]{0,300}")?\s*\)/g,
+          (_m, alt: string, url: string) => {
+            const src = image(url);
+            return src ? `![${alt}](${src})` : "";
+          },
+        ),
       ),
     );
   }
@@ -165,6 +190,13 @@ export function toMarkdoc(md: string, image: (url: string) => string | null): st
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
+
+/** `{%` outside inline code would open a Markdoc tag; `\{%` is literal text. */
+const escapeTags = (line: string) =>
+  line
+    .split(/(`[^`]*`)/)
+    .map((part, i) => (i % 2 ? part : part.replace(/(?<!\\)\{%/g, "\\{%")))
+    .join("");
 
 const FAQ_TITLE = { en: "Frequently asked questions", ar: "الأسئلة الشائعة" } as const;
 
@@ -175,7 +207,7 @@ function withFaq(
 ) {
   const qa = (items ?? []).filter((f) => f.q.trim() && f.a.trim());
   if (!qa.length) return md;
-  return `${md}\n\n## ${FAQ_TITLE[lang]}\n\n${qa.map((f) => `### ${f.q.trim()}\n\n${f.a.trim()}`).join("\n\n")}`;
+  return `${md}\n\n## ${FAQ_TITLE[lang]}\n\n${qa.map((f) => `### ${f.q.replace(/\s+/g, " ").trim()}\n\n${f.a.trim()}`).join("\n\n")}`;
 }
 
 const cut = (s: string, max: number) => (s.length <= max ? s : s.slice(0, max - 1).trimEnd() + "…");
@@ -216,7 +248,7 @@ export function panelImages(a: HubArticle, mediaOrigin: string): string[] {
     a.body_markdown,
     ...Object.values(a.translations ?? {}).map((t) => t.body_markdown),
   ])
-    for (const m of b.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?/g))
+    for (const m of b.matchAll(/!\[[^\]\n]{0,500}\]\(\s*<?([^)\s>]{1,2048})>?/g))
       if (sameOrigin(m[1], mediaOrigin)) urls.add(m[1]);
   return [...urls];
 }
@@ -278,7 +310,8 @@ export function toArticleFile(
       description: cut((src.meta || src.excerpt || "").trim(), 300),
       seoTitle: cut((src.seo || "").trim(), 200),
       imageAlt: cut((src.alt || src.title).trim(), 200),
-      body: withFaq(toMarkdoc(placeImages(src.body, imgs), image), src.faq, lang),
+      // FAQ first, so its answers go through the same image filter and escaping as the body.
+      body: toMarkdoc(withFaq(placeImages(src.body, imgs), src.faq, lang), image),
     };
   };
 

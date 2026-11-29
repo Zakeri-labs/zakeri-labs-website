@@ -77,6 +77,38 @@ describe("content-hub article → Keystatic file", () => {
     );
   });
 
+  it("keeps code fences, escapes Markdoc tags, splits only unescaped pipes", () => {
+    const md = toMarkdoc(
+      "```bash\n# comment\n{% raw %}\n```\n\nUse {% x %} and `{% y %}`.\n\n| a \\| b | c |\n|---|---|\n| 1 | 2 |",
+      () => null,
+    );
+    assert.ok(md.startsWith("```bash {% process=false %}\n# comment\n{% raw %}\n```"), md);
+    assert.ok(md.includes("Use \\{% x %} and `{% y %}`."), md);
+    assert.ok(md.includes("* a \\| b\n* c\n---"), md);
+  });
+
+  it("filters FAQ images like the body and keeps the question on one line", () => {
+    const f = toArticleFile(
+      {
+        ...article,
+        faq: [{ q: "Two\nlines?", a: "![e](https://evil.example/e.png) ok" }],
+      },
+      {
+        status: "draft",
+        date: "2026-11-29",
+        stored: new Map([[`${MEDIA}/c.webp`, "/images/articles/s/image.webp"]]),
+      },
+    );
+    assert.ok(!f.en.body.includes("evil.example"));
+    assert.ok(f.en.body.includes("### Two lines?\n\n"));
+  });
+
+  it("stays linear on crafted image syntax", () => {
+    const t = Date.now();
+    toMarkdoc("![](".repeat(50_000), () => null);
+    assert.ok(Date.now() - t < 2000);
+  });
+
   it("recognises image bytes", () => {
     assert.equal(imageExt(Buffer.from([0xff, 0xd8, 0xff, 0x00])), "jpg");
     assert.equal(imageExt(Buffer.from("RIFF0000WEBPVP8 ")), "webp");
@@ -107,5 +139,47 @@ describe("signing", () => {
     assert.deepEqual(await verify(req), { ok: true, keyId: "site-webhook-1" });
     assert.deepEqual(await verify(req), { ok: false, reason: "replayed" });
     assert.equal(bodyHash("").length, 64);
+  });
+
+  it("rejects a wrong signature, a stale time, an unknown key and a changed query", async () => {
+    const keys = [{ keyId: "k", secret: "s3cret" }];
+    const ts = String(Math.floor(Date.now() / 1000));
+    const base = (
+      h: Record<string, string>,
+      url = "https://omanai.tech/api/content-hub/articles?page=1",
+    ) => ({
+      method: "GET",
+      url,
+      headers: new Headers({
+        "x-engine-key-id": "k",
+        "x-engine-timestamp": ts,
+        "x-engine-nonce": "n",
+        "x-engine-signature": signature(
+          "s3cret",
+          "GET",
+          "/api/content-hub/articles?page=1",
+          ts,
+          "n",
+          "",
+        ),
+        ...h,
+      }),
+      body: "",
+      keys,
+      claimNonce: async () => true,
+    });
+    const reason = async (r: ReturnType<typeof base>) => {
+      const v = await verify(r);
+      return v.ok ? "ok" : v.reason;
+    };
+    assert.equal(await reason(base({})), "ok");
+    assert.equal(await reason(base({ "x-engine-signature": "v1=00" })), "bad_signature");
+    assert.equal(await reason(base({ "x-engine-timestamp": String(Number(ts) - 301) })), "stale");
+    assert.equal(await reason(base({ "x-engine-key-id": "other" })), "unknown_key");
+    assert.equal(
+      await reason(base({}, "https://omanai.tech/api/content-hub/articles?page=2")),
+      "bad_signature",
+    );
+    assert.equal(await reason(base({ "x-engine-nonce": "" })), "missing_headers");
   });
 });
