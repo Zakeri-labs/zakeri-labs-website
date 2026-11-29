@@ -76,3 +76,11 @@ Env on Vercel (until all are set the routes answer 404):
 - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`: the CRM Supabase, already set for videos
 
 Test: `npm test`.
+
+## Deploy
+
+Two paths, so one failing does not stop production: Vercel's Git integration deploys every push to `main`,
+and `.github/workflows/deploy-fallback.yml` waits for that deploy and runs `vercel deploy --prod` itself only
+when it did not get READY (and the commit is still the newest on `main`). One-line switch:
+
+    gh variable set DEPLOY_VIA -R Zakeri-labs/zakeri-labs-website -b auto   # default; or: actions (always CLI) | vercel (never CLI)
