@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 
-import { repoFromEnv } from "./github";
+import { dbFromEnv } from "./store";
 import { defaultSiteUrl, type Config, type Reply } from "./handlers";
 import { parseKeys, verify, type Key } from "./signing";
 
@@ -12,20 +12,20 @@ import { parseKeys, verify, type Key } from "./signing";
  *   CONTENT_HUB_READ_KEYS      keyId:secret[,keyId:secret]  (article list + profile)
  *   CONTENT_HUB_WEBHOOK_KEYS   keyId:secret[,keyId:secret]  (deliveries)
  *   CONTENT_HUB_MEDIA_ORIGIN   https://<ref>.supabase.co — the only image source
- *   CONTENT_HUB_GITHUB_TOKEN   (+ optional _REPO, _BRANCH), see github.ts
+ *   SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY   the CRM Supabase the site already uses (site_videos)
  */
 export function contentHubEnv(): { readKeys: Key[]; webhookKeys: Key[]; config: Config } | null {
   const readKeys = parseKeys(process.env.CONTENT_HUB_READ_KEYS);
   const webhookKeys = parseKeys(process.env.CONTENT_HUB_WEBHOOK_KEYS);
   const media = process.env.CONTENT_HUB_MEDIA_ORIGIN?.trim();
-  const repo = repoFromEnv();
-  if (!readKeys.length || !webhookKeys.length || !media || !repo) return null;
+  const db = dbFromEnv();
+  if (!readKeys.length || !webhookKeys.length || !media || !db) return null;
   try {
     if (new URL(media).protocol !== "https:") return null;
   } catch {
     return null;
   }
-  return { readKeys, webhookKeys, config: { repo, mediaOrigin: media, siteUrl: defaultSiteUrl() } };
+  return { readKeys, webhookKeys, config: { db, mediaOrigin: media, siteUrl: defaultSiteUrl() } };
 }
 
 /**

@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   ArticleSchema,
   articleProblem,
+  contentHash,
   imageExt,
   panelImages,
   toArticleFile,
@@ -107,6 +108,23 @@ describe("content-hub article → Keystatic file", () => {
     const t = Date.now();
     toMarkdoc("![](".repeat(50_000), () => null);
     assert.ok(Date.now() - t < 2000);
+  });
+
+  it("hashes row content regardless of jsonb key order, and sees an edit", () => {
+    const f = toArticleFile(article, {
+      status: "draft",
+      date: "2026-11-29",
+      stored: new Map([
+        [
+          `${MEDIA}/c.webp`,
+          "https://x.supabase.co/storage/v1/object/public/site-articles/s/c.webp",
+        ],
+      ]),
+    });
+    const reordered = Object.fromEntries(Object.entries(f).reverse()) as typeof f;
+    reordered.en = Object.fromEntries(Object.entries(f.en).reverse()) as typeof f.en;
+    assert.equal(contentHash(reordered), contentHash(f));
+    assert.notEqual(contentHash({ ...f, en: { ...f.en, title: "Edited" } }), contentHash(f));
   });
 
   it("recognises image bytes", () => {

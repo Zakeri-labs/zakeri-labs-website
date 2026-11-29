@@ -1,4 +1,4 @@
-import { collection, config, fields, singleton } from "@keystatic/core";
+import { config, fields, singleton } from "@keystatic/core";
 
 /**
  * Content panel at /keystatic. Locally it edits files on disk; in production
@@ -35,79 +35,13 @@ const seoFields = (lang: string) =>
     { label: lang },
   );
 
-const articleLang = (lang: "en" | "ar") =>
-  fields.object(
-    {
-      title: fields.text({ label: "Title / H1", validation: { length: { min: 1 } } }),
-      description: fields.text({ label: "Summary (also the meta description)", multiline: true }),
-      seoTitle: fields.text({ label: "SEO title", description: "Defaults to the title." }),
-      imageAlt: fields.text({ label: "Featured image alt text" }),
-      body: fields.markdoc.inline({
-        label: "Body",
-        options: {
-          image: { directory: "public/images/articles", publicPath: "/images/articles/" },
-        },
-      }),
-    },
-    { label: lang === "en" ? "English" : "Arabic (العربية)" },
-  );
-
 export default config({
   storage:
     process.env.NODE_ENV === "production"
       ? { kind: "github", repo: "Zakeri-labs/zakeri-labs-website" }
       : { kind: "local" },
   ui: { brand: { name: "IDRAK SEO panel" } },
-  collections: {
-    articles: collection({
-      label: "Articles",
-      slugField: "slug",
-      path: "content/articles/*",
-      format: { data: "json" },
-      columns: ["status", "date"],
-      schema: {
-        slug: fields.slug({
-          name: { label: "Internal name", description: "Only used in this panel." },
-          slug: {
-            label: "Slug",
-            description: "URL: /articles/<slug>. Changing it changes the URL.",
-          },
-        }),
-        status: fields.select({
-          label: "Status",
-          description:
-            "Drafts are reachable by URL for review but hidden from Google, the list and the sitemap.",
-          options: [
-            { label: "Draft", value: "draft" },
-            { label: "Published", value: "published" },
-          ],
-          defaultValue: "draft",
-        }),
-        date: fields.date({ label: "Date", validation: { isRequired: true } }),
-        image: fields.image({
-          label: "Featured image (also the social preview)",
-          directory: "public/images/articles",
-          publicPath: "/images/articles/",
-          validation: { isRequired: true },
-        }),
-        canonical: fields.url({
-          label: "Canonical override",
-          description: "Leave empty to use the article's own URL.",
-        }),
-        noindex: fields.checkbox({ label: "Force noindex", defaultValue: false }),
-        related: fields.array(
-          fields.object({
-            href: fields.text({ label: "Internal path, e.g. /services" }),
-            en: fields.text({ label: "Label (English)" }),
-            ar: fields.text({ label: "Label (Arabic)" }),
-          }),
-          { label: "Related links", itemLabel: (p) => p.fields.href.value || "Link" },
-        ),
-        en: articleLang("en"),
-        ar: articleLang("ar"),
-      },
-    }),
-  },
+  // Articles moved to the CRM Supabase (site_articles); edit them at admin.omanai.tech/admin/articles.
   singletons: {
     seo: singleton({
       label: "Page SEO",

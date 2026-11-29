@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 
 /**
- * content-hub article (contract §7) → the Keystatic article file of this site
- * (content/articles/<slug>.json, see keystatic.config.ts). Pure: no network,
+ * content-hub article (contract §7) → a row of site_articles in the CRM Supabase (the same object
+ * shape the site's Keystatic files had, see supabase/migrations). Pure: no network,
  * no `@/` imports, so it can be tested with `node --test`.
  *
  * The site has two languages: the article is English and the Arabic version
@@ -64,14 +64,13 @@ export type Copy = {
   body: string;
 };
 
-/** The JSON Keystatic stores for an article (field order as Keystatic writes it). */
+/** The content columns of a site_articles row. */
 export type ArticleFile = {
-  slug: string;
   status: "draft" | "published";
   date: string;
   image: string;
-  canonical: null;
-  noindex: false;
+  canonical: string | null;
+  noindex: boolean;
   related: { href: string; en: string; ar: string }[];
   en: Copy;
   ar: Copy;
@@ -124,7 +123,7 @@ export function placeImages(
 /**
  * Markdown → the Markdoc this site renders: the H1 is dropped (the page has its own), pipe tables become
  * Markdoc {% table %} blocks (Markdoc has no pipe tables), and image URLs go through `image` (panel URL →
- * the copy in the repo; others are dropped).
+ * the copy in the site-articles bucket; others are dropped).
  */
 export function toMarkdoc(md: string, image: (url: string) => string | null): string {
   const lines = md.replace(/\r\n?/g, "\n").split("\n");
@@ -254,8 +253,8 @@ export function panelImages(a: HubArticle, mediaOrigin: string): string[] {
 }
 
 /**
- * The Keystatic file. `stored` maps a panel image URL to its public path in the repo
- * (/images/articles/<slug>/…). `keep` carries over what an editor may set and the site keeps (related links, date).
+ * The row content. `stored` maps a panel image URL to its public URL in the site-articles bucket
+ * (…/site-articles/<slug>/…). `related` carries over what an editor may set and the site keeps (related links, date).
  */
 export function toArticleFile(
   a: HubArticle,
@@ -316,7 +315,6 @@ export function toArticleFile(
   };
 
   return {
-    slug: cut(a.title.trim(), 200),
     status: input.status,
     date: input.date,
     image: input.stored.get(a.cover!.url)!,
@@ -328,8 +326,31 @@ export function toArticleFile(
   };
 }
 
-/** Keystatic writes JSON with 2-space indent and a final newline. */
-export const serialize = (f: ArticleFile) => `${JSON.stringify(f, null, 2)}\n`;
+/** JSON with sorted keys: jsonb does not keep key order, so hashes must not depend on it. */
+const stable = (v: unknown): string =>
+  Array.isArray(v)
+    ? `[${v.map(stable).join(",")}]`
+    : v && typeof v === "object"
+      ? `{${Object.keys(v)
+          .sort()
+          .map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`)
+          .join(",")}}`
+      : JSON.stringify(v ?? null);
+
+/** Hash of a row's content columns; any edit (admin, SQL) changes it. */
+export const contentHash = (f: ArticleFile) =>
+  sha256(
+    stable({
+      status: f.status,
+      date: f.date,
+      image: f.image,
+      canonical: f.canonical ?? null,
+      noindex: f.noindex,
+      related: f.related ?? [],
+      en: f.en,
+      ar: f.ar,
+    }),
+  );
 
 /** Image bytes → extension, or null when the bytes are not JPEG, PNG or WebP. */
 export function imageExt(b: Buffer): "jpg" | "png" | "webp" | null {

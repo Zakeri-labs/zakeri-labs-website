@@ -63,17 +63,16 @@ plus the older `contact_form_started`, `contact_form_submitted`, `whatsapp|email
 ## content-hub (automatic articles)
 
 The central content panel (ch.ghcompany.ir) delivers articles through three signed routes in
-`app/api/content-hub` (article list, profile, webhook). A delivery is a GitHub commit: the article JSON in
-`content/articles/<slug>.json` (the same file Keystatic writes) and its images in
-`public/images/articles/<slug>/`, so it redeploys the site and shows in Keystatic and admin.omanai.tech.
-`content/content-hub.json` records which articles the panel wrote; once someone edits one in Keystatic the
-panel never writes it again. See `lib/content-hub/handlers.ts`.
+`app/api/content-hub` (article list, profile, webhook). Articles live in the CRM Supabase, table
+`site_articles` (images in the public bucket `site-articles`; schema in `supabase/migrations`), the same rows
+admin.omanai.tech/admin/articles edits. A delivery writes one row and the article pages revalidate at once;
+no commit, no redeploy. `hub_id`/`hub_hash` record what the panel wrote; once someone edits the article
+the panel never writes it again. See `lib/content-hub/handlers.ts`.
 
 Env on Vercel (until all are set the routes answer 404):
 
 - `CONTENT_HUB_READ_KEYS`, `CONTENT_HUB_WEBHOOK_KEYS`: `keyId:secret` pairs issued by the panel
 - `CONTENT_HUB_MEDIA_ORIGIN`: the panel's storage origin; the only source images are taken from
-- `CONTENT_HUB_GITHUB_TOKEN`: fine-grained token, this repository only, Contents: read and write
-  (optional `CONTENT_HUB_GITHUB_REPO`, `CONTENT_HUB_GITHUB_BRANCH`, default `main`)
+- `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`: the CRM Supabase, already set for videos
 
-Test: `node --experimental-strip-types --test lib/content-hub/content-hub.test.ts`.
+Test: `npm test`.
