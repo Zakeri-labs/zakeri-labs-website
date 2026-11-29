@@ -10,7 +10,7 @@ import { DETAIL_PAGES } from "@/lib/content/detail";
 import { PRODUCTS } from "@/lib/content/products";
 import { SERVICES } from "@/lib/content/services";
 import { LANGUAGES, localizePathname, type Lang } from "@/lib/locales";
-import { PROJECTS } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 import { SITE } from "@/lib/site";
 
 export type PublicPage =
@@ -507,7 +507,7 @@ export function getProjectsJsonLd(lang: Lang) {
     "@type": "ItemList",
     name: SEO_COPY.work[lang].title,
     url: absoluteUrl(localizePathname("/work", lang)),
-    itemListElement: PROJECTS.map((p, i) => ({
+    itemListElement: projects().map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: { "@type": "CreativeWork", name: p.name, url: p.url, creator: provider },

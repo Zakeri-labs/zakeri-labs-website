@@ -1,5 +1,3 @@
-import { SITE } from "@/lib/site";
-
 import type { PRIVACY } from "./privacy";
 import { withOverrides } from "@/lib/content/overrides";
 
@@ -9,7 +7,7 @@ const en: Legal = {
   eyebrow: "Legal",
   title: "Terms of Service",
   updated: "Last updated: 27 September 2026",
-  intro: `These terms govern your use of this website, the IDRAK AI assistant and our WhatsApp and messaging services, provided by ${SITE.legalName}, Commercial Registration ${SITE.crNumber}, ${SITE.legalCity}. By using them you agree to these terms.`,
+  intro: `These terms govern your use of this website, the IDRAK AI assistant and our WhatsApp and messaging services, provided by {{legalName}}, Commercial Registration {{crNumber}}, {{legalCity}}. By using them you agree to these terms.`,
   sections: [
     {
       h: "Our services",
@@ -63,7 +61,7 @@ const en: Legal = {
     {
       h: "Contact",
       p: [
-        `${SITE.legalName}. Office: ${SITE.office.address.en}. Registered address (CR ${SITE.crNumber}): ${SITE.registeredAddress.en}. Email: ${SITE.email}. Phone / WhatsApp: ${SITE.phone}.`,
+        `{{legalName}}. Office: {{officeAddress}}. Registered address (CR {{crNumber}}): {{registeredAddress}}. Email: {{email}}. Phone / WhatsApp: {{phone}}.`,
       ],
     },
   ],
@@ -73,7 +71,7 @@ const ar: Legal = {
   eyebrow: "قانوني",
   title: "شروط الخدمة",
   updated: "آخر تحديث: 27 سبتمبر 2026",
-  intro: `تحكم هذه الشروط استخدامك لهذا الموقع والمساعد الذكي لإدراك وخدمات واتساب والمراسلة المقدّمة من ${SITE.legalName}، سجل تجاري رقم ${SITE.crNumber}، مسقط، سلطنة عُمان. باستخدامك لها فإنك توافق على هذه الشروط.`,
+  intro: `تحكم هذه الشروط استخدامك لهذا الموقع والمساعد الذكي لإدراك وخدمات واتساب والمراسلة المقدّمة من {{legalName}}، سجل تجاري رقم {{crNumber}}، مسقط، سلطنة عُمان. باستخدامك لها فإنك توافق على هذه الشروط.`,
   sections: [
     {
       h: "خدماتنا",
@@ -125,7 +123,7 @@ const ar: Legal = {
     {
       h: "التواصل",
       p: [
-        `${SITE.legalName}. المكتب: ${SITE.office.address.ar}. العنوان المسجّل (السجل التجاري رقم ${SITE.crNumber}): ${SITE.registeredAddress.ar}. البريد الإلكتروني: ${SITE.email}. الهاتف / واتساب: \u2066${SITE.phone.replace(/ /g, "\u00a0")}\u2069.`,
+        `{{legalName}}. المكتب: {{officeAddress}}. العنوان المسجّل (السجل التجاري رقم {{crNumber}}): {{registeredAddress}}. البريد الإلكتروني: {{email}}. الهاتف / واتساب: \u2066{{phoneNbsp}}\u2069.`,
       ],
     },
   ],

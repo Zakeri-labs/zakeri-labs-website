@@ -85,3 +85,13 @@ export const IMG = Object.defineProperties(
     ]),
   ),
 ) as unknown as typeof BUILT_IN;
+
+/**
+ * An image of a stored list (projects, client logos): a key visual above (keeps its blur and any panel
+ * replacement), or the URL of an upload in the site-images bucket with its size.
+ */
+export function listImage(value: string, width = 1200, height = 675) {
+  const key = value as keyof typeof BUILT_IN;
+  if (key in BUILT_IN) return IMG[key];
+  return { src: value, width, height, blurDataURL: NAVY };
+}

@@ -32,7 +32,7 @@ import { HOME } from "@/lib/content/home";
 import type { NavMenus } from "@/lib/content/detail";
 import { useCopy, useI18n } from "@/lib/i18n";
 import { IMG } from "@/lib/images";
-import { PROJECTS } from "@/lib/projects";
+import { projects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 type ImgKey = keyof typeof IMG;
@@ -683,8 +683,9 @@ function Products() {
 
 function Work() {
   const w = useCopy(HOME).work;
-  const half = Math.ceil(PROJECTS.length / 2);
-  const rows = [PROJECTS.slice(0, half), PROJECTS.slice(half)];
+  const all = projects();
+  const half = Math.ceil(all.length / 2);
+  const rows = [all.slice(0, half), all.slice(half)];
   return (
     <section id="work" className="relative overflow-hidden py-24 lg:py-32">
       <Container>

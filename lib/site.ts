@@ -1,3 +1,4 @@
+import { setTokenResolver } from "@/lib/content/overrides";
 import { SITE_COPY } from "@/lib/content/site-info";
 import type { Lang } from "@/lib/locales";
 
@@ -53,8 +54,13 @@ export const SITE = {
       return en().office.region;
     },
     country: "OM",
-    lat: 23.614832,
-    lng: 58.204288,
+    /** map pin, editable in «site» (office.lat / office.lng) */
+    get lat() {
+      return Number(en().office.lat);
+    },
+    get lng() {
+      return Number(en().office.lng);
+    },
     get mapUrl() {
       return en().office.mapUrl;
     },
@@ -98,3 +104,21 @@ export const SITE = {
 export function whatsappUrl(lang: Lang): string {
   return `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(SITE_COPY[lang].whatsappGreeting)}`;
 }
+
+/** {{token}} → company fact, for page copy that mentions them (lib/content/overrides.ts). */
+const TOKENS: Record<string, (lang: Lang) => string> = {
+  name: () => SITE.name,
+  legalName: () => SITE.legalName,
+  crNumber: () => SITE.crNumber,
+  legalCity: () => SITE.legalCity,
+  founder: () => SITE.founder,
+  phone: () => SITE.phone,
+  /** the phone with no-break spaces, for Arabic text */
+  phoneNbsp: () => SITE.phone.replace(/ /g, "\u00a0"),
+  email: () => SITE.email,
+  officeAddress: (l) => SITE.office.address[l],
+  registeredAddress: (l) => SITE.registeredAddress[l],
+  officeArea: (l) => SITE.office.area[l],
+  hours: (l) => SITE.office.hours[l],
+};
+setTokenResolver((name, lang) => TOKENS[name]?.(lang));

@@ -34,6 +34,46 @@ export function setSnapshot(next: Snapshot) {
   version++;
 }
 
+/**
+ * Company facts written as {{phone}}, {{email}}, {{officeAddress}}… inside page copy are filled in on every read,
+ * so changing the «site» page updates every page that mentions them. lib/site.ts installs the resolver.
+ */
+let resolveToken: ((name: string, lang: Lang) => string | undefined) | null = null;
+export function setTokenResolver(fn: (name: string, lang: Lang) => string | undefined) {
+  resolveToken = fn;
+  version++;
+}
+
+/** The same value with every {{token}} filled in; unchanged parts (and token-free values) keep their identity. */
+function fill<T>(v: T, lang: Lang): T {
+  if (typeof v === "string")
+    return (
+      v.includes("{{") && resolveToken
+        ? v.replace(/\{\{(\w+)\}\}/g, (m, k: string) => resolveToken!(k, lang) ?? m)
+        : v
+    ) as T;
+  if (Array.isArray(v)) {
+    const out = v.map((x) => fill(x, lang));
+    return (out.some((x, i) => x !== v[i]) ? out : v) as T;
+  }
+  if (isBag(v)) {
+    let changed = false;
+    const out = Object.fromEntries(
+      Object.entries(v).map(([k, x]) => {
+        const y = fill(x, lang);
+        if (y !== x) changed = true;
+        return [k, y];
+      }),
+    );
+    return (changed ? out : v) as T;
+  }
+  return v;
+}
+
+/** A list stored whole in site_content (reserved rows "_projects", "_clients"), or undefined for the code's. */
+export const listOverride = <T>(id: "_projects" | "_clients") =>
+  ((ALL as Record<string, unknown>)[id] as { items?: T[] } | undefined)?.items;
+
 /** Replacements for the key visuals in lib/images.ts, by image key (reserved entry "_images"). */
 export const imageOverrides = () =>
   ((ALL as Record<string, unknown>)._images ?? {}) as Record<
@@ -113,7 +153,15 @@ export function withOverrides<T extends Record<Lang, unknown>>(id: string, copy:
   DEFAULT_COPY[id] = copy;
   let memo: { v: number; out: T } | null = null;
   const current = () => {
-    if (!memo || memo.v !== version) memo = { v: version, out: apply(copy, ALL[id]) };
+    if (!memo || memo.v !== version) {
+      const applied = apply(copy, ALL[id]);
+      const en = fill(applied.en, "en");
+      const ar = fill(applied.ar, "ar");
+      memo = {
+        v: version,
+        out: en === applied.en && ar === applied.ar ? applied : ({ ...applied, en, ar } as T),
+      };
+    }
     return memo.out;
   };
   const live = {} as T;

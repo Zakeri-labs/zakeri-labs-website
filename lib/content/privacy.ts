@@ -1,4 +1,3 @@
-import { SITE } from "@/lib/site";
 import { withOverrides } from "@/lib/content/overrides";
 
 type Block = { h: string; p: string[] };
@@ -7,7 +6,7 @@ const en = {
   eyebrow: "Legal",
   title: "Privacy Policy",
   updated: "Last updated: 27 September 2026",
-  intro: `This policy explains how ${SITE.legalName} ("IDRAK", "we", "us"), Commercial Registration ${SITE.crNumber}, ${SITE.legalCity}, collects, uses and protects personal information when you use this website, message us on WhatsApp, or use services we provide.`,
+  intro: `This policy explains how {{legalName}} ("IDRAK", "we", "us"), Commercial Registration {{crNumber}}, {{legalCity}}, collects, uses and protects personal information when you use this website, message us on WhatsApp, or use services we provide.`,
   sections: [
     {
       h: "Information we collect",
@@ -54,7 +53,7 @@ const en = {
     {
       h: "Your rights",
       p: [
-        `You can ask to access, correct or delete the personal information we hold about you, or withdraw consent to being contacted, by emailing ${SITE.email}. We will respond within a reasonable time and in line with the Personal Data Protection Law of the Sultanate of Oman.`,
+        `You can ask to access, correct or delete the personal information we hold about you, or withdraw consent to being contacted, by emailing {{email}}. We will respond within a reasonable time and in line with the Personal Data Protection Law of the Sultanate of Oman.`,
       ],
     },
     {
@@ -77,7 +76,7 @@ const en = {
     {
       h: "Contact",
       p: [
-        `${SITE.legalName}. Office: ${SITE.office.address.en}. Registered address (CR ${SITE.crNumber}): ${SITE.registeredAddress.en}. Email: ${SITE.email}. Phone / WhatsApp: ${SITE.phone}.`,
+        `{{legalName}}. Office: {{officeAddress}}. Registered address (CR {{crNumber}}): {{registeredAddress}}. Email: {{email}}. Phone / WhatsApp: {{phone}}.`,
       ],
     },
   ] as Block[],
@@ -87,7 +86,7 @@ const ar: typeof en = {
   eyebrow: "قانوني",
   title: "سياسة الخصوصية",
   updated: "آخر تحديث: 27 سبتمبر 2026",
-  intro: `توضّح هذه السياسة كيف تجمع ${SITE.legalName} ("إدراك" أو "نحن")، سجل تجاري رقم ${SITE.crNumber}، مسقط، سلطنة عُمان، المعلومات الشخصية وتستخدمها وتحميها عند استخدامك هذا الموقع أو مراسلتنا عبر واتساب أو استخدام خدماتنا.`,
+  intro: `توضّح هذه السياسة كيف تجمع {{legalName}} ("إدراك" أو "نحن")، سجل تجاري رقم {{crNumber}}، مسقط، سلطنة عُمان، المعلومات الشخصية وتستخدمها وتحميها عند استخدامك هذا الموقع أو مراسلتنا عبر واتساب أو استخدام خدماتنا.`,
   sections: [
     {
       h: "المعلومات التي نجمعها",
@@ -134,7 +133,7 @@ const ar: typeof en = {
     {
       h: "حقوقك",
       p: [
-        `يمكنك طلب الاطلاع على معلوماتك الشخصية لدينا أو تصحيحها أو حذفها، أو سحب موافقتك على التواصل، بمراسلة ${SITE.email}. سنرد خلال مدة معقولة ووفق قانون حماية البيانات الشخصية في سلطنة عُمان.`,
+        `يمكنك طلب الاطلاع على معلوماتك الشخصية لدينا أو تصحيحها أو حذفها، أو سحب موافقتك على التواصل، بمراسلة {{email}}. سنرد خلال مدة معقولة ووفق قانون حماية البيانات الشخصية في سلطنة عُمان.`,
       ],
     },
     {
@@ -155,7 +154,7 @@ const ar: typeof en = {
     {
       h: "التواصل",
       p: [
-        `${SITE.legalName}. المكتب: ${SITE.office.address.ar}. العنوان المسجّل (السجل التجاري رقم ${SITE.crNumber}): ${SITE.registeredAddress.ar}. البريد الإلكتروني: ${SITE.email}. الهاتف / واتساب: \u2066${SITE.phone.replace(/ /g, "\u00a0")}\u2069.`,
+        `{{legalName}}. المكتب: {{officeAddress}}. العنوان المسجّل (السجل التجاري رقم {{crNumber}}): {{registeredAddress}}. البريد الإلكتروني: {{email}}. الهاتف / واتساب: \u2066{{phoneNbsp}}\u2069.`,
       ],
     },
   ],
