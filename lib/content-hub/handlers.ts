@@ -24,6 +24,7 @@ import {
   findBySlug,
   insertRow,
   listAll,
+  pruneImages,
   publicImageUrl,
   updateRow,
   uploadImage,
@@ -150,6 +151,8 @@ async function save(
   if (mine) await updateRow(cfg.db, slug, mine.hub_hash!, row);
   else await insertRow(cfg.db, { slug, hub_id: article.engine_article_id, ...row });
   revalidateTag(ARTICLES_TAG);
+  // best effort: a failed cleanup only leaves an unused file behind
+  await pruneImages(cfg.db, slug, stored.values()).catch(() => {});
   return ok(cfg, slug, status);
 }
 

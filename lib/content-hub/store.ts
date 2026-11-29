@@ -98,5 +98,37 @@ export async function uploadImage(
   return `${db.url}/storage/v1/object/public/${BUCKET}/${path}`;
 }
 
+/** Deletes the files in `<slug>/` that `keep` (public URLs) no longer uses: replaced covers and inline images. */
+export async function pruneImages(db: Db, slug: string, keep: Iterable<string>): Promise<void> {
+  const used = new Set(
+    [...keep].map((u) => u.split(`/object/public/${BUCKET}/`)[1]).filter(Boolean),
+  );
+  const res = await fetch(`${db.url}/storage/v1/object/list/${BUCKET}`, {
+    method: "POST",
+    headers: {
+      apikey: db.key,
+      Authorization: `Bearer ${db.key}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ prefix: `${slug}/`, limit: 200 }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!res.ok) return;
+  const stale = ((await res.json()) as { name: string }[])
+    .map((f) => `${slug}/${f.name}`)
+    .filter((p) => !used.has(p));
+  if (!stale.length) return;
+  await fetch(`${db.url}/storage/v1/object/${BUCKET}`, {
+    method: "DELETE",
+    headers: {
+      apikey: db.key,
+      Authorization: `Bearer ${db.key}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ prefixes: stale }),
+    signal: AbortSignal.timeout(10_000),
+  });
+}
+
 export const publicImageUrl = (db: Db, path: string) =>
   `${db.url}/storage/v1/object/public/${BUCKET}/${path}`;
