@@ -60,7 +60,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "WhatsApp follow-up",
-            text: "An AI assistant answers project questions in Arabic and English, qualifies the buyer and hands hot leads to a broker. (AI Agents & WhatsApp Automation)",
+            text: "An AI assistant answers project questions in Arabic and English, qualifies the buyer and hands hot leads to a broker. (WhatsApp Automation)",
           },
           {
             title: "Property CRM",
@@ -189,7 +189,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "المتابعة عبر واتساب",
-            text: "مساعد ذكي يجيب عن أسئلة المشروع بالعربية والإنجليزية، ويؤهّل المشتري، ويحوّل العميل الجاد إلى وسيط. (وكلاء الذكاء الاصطناعي وأتمتة واتساب)",
+            text: "مساعد ذكي يجيب عن أسئلة المشروع بالعربية والإنجليزية، ويؤهّل المشتري، ويحوّل العميل الجاد إلى وسيط. (أتمتة واتساب)",
           },
           {
             title: "نظام CRM عقاري",
@@ -337,11 +337,11 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "WhatsApp booking and reminders",
-            text: "Patients move from a question to a booking request and receive reminders in the same chat. (AI Agents & WhatsApp Automation)",
+            text: "Patients move from a question to a booking request and receive reminders in the same chat. (WhatsApp Automation)",
           },
           {
             title: "Patient follow-up and reviews",
-            text: "Follow up on enquiries and missed visits, collect feedback and send review links to satisfied patients. (AI Agents & WhatsApp Automation)",
+            text: "Follow up on enquiries and missed visits, collect feedback and send review links to satisfied patients. (WhatsApp Automation)",
           },
           {
             title: "Custom clinic systems",
@@ -458,11 +458,11 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "الحجز والتذكير عبر واتساب",
-            text: "ينتقل المراجع من السؤال إلى طلب الحجز ويستلم التذكير في المحادثة نفسها. (وكلاء الذكاء الاصطناعي وأتمتة واتساب)",
+            text: "ينتقل المراجع من السؤال إلى طلب الحجز ويستلم التذكير في المحادثة نفسها. (أتمتة واتساب)",
           },
           {
             title: "متابعة المراجعين وتقييمات Google",
-            text: "متابعة الاستفسارات والمواعيد الفائتة، وجمع آراء المراجعين، وإرسال روابط تقييمات Google للمراجعين الراضين. (وكلاء الذكاء الاصطناعي وأتمتة واتساب)",
+            text: "متابعة الاستفسارات والمواعيد الفائتة، وجمع آراء المراجعين، وإرسال روابط تقييمات Google للمراجعين الراضين. (أتمتة واتساب)",
           },
           {
             title: "أنظمة مخصّصة للعيادات",
@@ -611,7 +611,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "WhatsApp updates and enquiries",
-            text: "Capture enquiries and send structured updates on WhatsApp, connected to your CRM. (AI Agents & WhatsApp Automation)",
+            text: "Capture enquiries and send structured updates on WhatsApp, connected to your CRM. (WhatsApp Automation)",
           },
           {
             title: "Project visualisation video",
@@ -736,7 +736,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "التحديثات والاستفسارات عبر واتساب",
-            text: "التقاط الاستفسارات وإرسال تحديثات منظّمة عبر واتساب، مرتبطة بنظام CRM. (وكلاء الذكاء الاصطناعي وأتمتة واتساب)",
+            text: "التقاط الاستفسارات وإرسال تحديثات منظّمة عبر واتساب، مرتبطة بنظام CRM. (أتمتة واتساب)",
           },
           {
             title: "فيديو لعرض المشاريع",
@@ -862,7 +862,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "WhatsApp ordering and product questions",
-            text: "An assistant answers product and price questions and captures orders on WhatsApp, with handover to sales. (AI Agents & WhatsApp Automation)",
+            text: "An assistant answers product and price questions and captures orders on WhatsApp, with handover to sales. (WhatsApp Automation)",
           },
           {
             title: "Sales and operations dashboards",
@@ -983,7 +983,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "الطلب والاستفسار عبر واتساب",
-            text: "مساعد يجيب عن أسئلة المنتجات والأسعار ويسجّل الطلبات عبر واتساب، مع التحويل إلى المبيعات. (وكلاء الذكاء الاصطناعي وأتمتة واتساب)",
+            text: "مساعد يجيب عن أسئلة المنتجات والأسعار ويسجّل الطلبات عبر واتساب، مع التحويل إلى المبيعات. (أتمتة واتساب)",
           },
           {
             title: "لوحات متابعة المبيعات والعمليات",
@@ -1118,7 +1118,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "Tenant and client requests on WhatsApp",
-            text: "An assistant logs requests, asks for details and photos and confirms the visit on WhatsApp. (AI Agents & WhatsApp Automation)",
+            text: "An assistant logs requests, asks for details and photos and confirms the visit on WhatsApp. (WhatsApp Automation)",
           },
           {
             title: "Technician app and job reports",
@@ -1239,7 +1239,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "طلبات المستأجرين والعملاء عبر واتساب",
-            text: "مساعد يسجّل الطلب ويطلب التفاصيل والصور ويؤكد موعد الزيارة عبر واتساب. (وكلاء الذكاء الاصطناعي وأتمتة واتساب)",
+            text: "مساعد يسجّل الطلب ويطلب التفاصيل والصور ويؤكد موعد الزيارة عبر واتساب. (أتمتة واتساب)",
           },
           {
             title: "تطبيق الفنيين وتقارير المهام",
@@ -1377,7 +1377,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "Shipment updates on WhatsApp",
-            text: "Customers ask for status and receive updates on WhatsApp, with handover to your team. (AI Agents & WhatsApp Automation)",
+            text: "Customers ask for status and receive updates on WhatsApp, with handover to your team. (WhatsApp Automation)",
           },
           {
             title: "Operations dashboards",
@@ -1498,7 +1498,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
           },
           {
             title: "تحديثات الشحنات عبر واتساب",
-            text: "يسأل العملاء عن الحالة ويستلمون التحديثات عبر واتساب، مع التحويل إلى فريقك. (وكلاء الذكاء الاصطناعي وأتمتة واتساب)",
+            text: "يسأل العملاء عن الحالة ويستلمون التحديثات عبر واتساب، مع التحويل إلى فريقك. (أتمتة واتساب)",
           },
           {
             title: "لوحات متابعة العمليات",

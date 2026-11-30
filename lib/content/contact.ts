@@ -72,7 +72,7 @@ const en = {
       },
       {
         problem: "Leads are not followed up consistently",
-        area: "AI Agents & WhatsApp Automation",
+        area: "WhatsApp Automation",
         href: "/services/whatsapp-ai-automation",
       },
       {

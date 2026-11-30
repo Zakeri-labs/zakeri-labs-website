@@ -720,7 +720,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
     },
     en: {
       seo: {
-        title: "AI Agent Development in Oman | IDRAK",
+        title: "AI Agent Development Company in Oman | IDRAK",
         description:
           "AI agents that work across your business systems in Oman: they handle defined tasks in Arabic and English and ask a person to approve important decisions.",
       },
@@ -860,7 +860,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
         },
         {
           q: "How is an AI agent project priced?",
-          a: "It depends on the task, the systems involved and the approval steps. Most projects start with a focused pilot on one task, quoted in OMR with VAT shown separately.",
+          a: "It depends on the task, the systems involved and the approval steps. Most projects start with a focused pilot on one task.",
         },
       ],
       cta: {
@@ -882,9 +882,9 @@ export const SERVICE_PAGES: DetailEntry[] = [
         eyebrow: "وكلاء الذكاء الاصطناعي · عُمان",
         title: "تطوير وكلاء الذكاء الاصطناعي للشركات في عُمان.",
         intro:
-          "وكيل الذكاء الاصطناعي لا يكتفي بالإجابة عن سؤال. يتسلّم مهمة محددة، وينجز خطواتها عبر البريد وواتساب وأنظمة CRM وERP والمستندات، ثم يسلّم النتيجة لفريقك. نبني الوكلاء للشركات العُمانية حول مهمة واضحة واحدة في كل مرة.",
+          "وكيل الذكاء الاصطناعي لا يكتفي بالإجابة عن سؤال. يتسلّم مهمة محددة، وينجز خطواتها عبر البريد وواتساب وأنظمة CRM وERP والمستندات، ثم يسلّم النتيجة لفريقكم. نبني الوكلاء للشركات العُمانية حول مهمة واضحة واحدة في كل مرة.",
         support:
-          "لكل وكيل حدود تضعها أنت: ما الذي يقرؤه، وما الذي يغيّره، وأي القرارات تذهب دائماً إلى موظف أولاً.",
+          "لكل وكيل حدود تضعونها أنتم: ما الذي يقرؤه، وما الذي يغيّره، وأي القرارات تذهب دائماً إلى موظف أولاً.",
       },
       problem: {
         eyebrow: "أين ما زال العمل ينتظر الموظفين",
@@ -903,7 +903,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
         items: [
           {
             title: "وكلاء إدخال الطلبات",
-            text: "يقرؤون الطلبات من واتساب أو البريد أو ملفات PDF، ويتحققون من العميل والأصناف، ويجهّزون القيد في نظام ERP أو المبيعات للتأكيد.",
+            text: "يقرؤون الطلبات من واتساب أو البريد أو ملفات PDF، ويتحققون من العميل والأصناف، ويجهّزون الطلب في نظام ERP أو نظام المبيعات للتأكيد.",
           },
           {
             title: "تأهيل العملاء المحتملين ومتابعتهم",
@@ -928,7 +928,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
         ],
       },
       chips: {
-        label: "مبنية مع الحفاظ على السيطرة",
+        label: "القرار يبقى بيدكم",
         items: [
           "العربية والإنجليزية",
           "خطوات موافقة بشرية",
@@ -937,7 +937,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
           "تكامل مع ERP وCRM",
           "واتساب والبريد",
           "مستنداتكم الخاصة",
-          "تجربة أولية أولاً",
+          "نبدأ بتجربة تشغيلية",
         ],
       },
       process: {
@@ -964,11 +964,11 @@ export const SERVICE_PAGES: DetailEntry[] = [
       },
       outcomes: {
         eyebrow: "ما الذي يتغيّر",
-        title: "ما يقدّمه وكيل الذكاء الاصطناعي لفريقك.",
+        title: "ما يقدّمه وكيل الذكاء الاصطناعي لفريقكم.",
         items: [
           {
             title: "مهام تُنجز، لا مجرد إجابات",
-            text: "يُكمل الوكيل الخطوات عبر الأنظمة ويسلّم فريقك نتيجة جاهزة للموافقة.",
+            text: "يُكمل الوكيل الخطوات عبر الأنظمة ويسلّم فريقكم نتيجة جاهزة للموافقة.",
           },
           {
             title: "استجابة أسرع",
@@ -1011,18 +1011,18 @@ export const SERVICE_PAGES: DetailEntry[] = [
         },
         {
           q: "كيف يُسعَّر مشروع وكيل الذكاء الاصطناعي؟",
-          a: "يعتمد على المهمة والأنظمة المعنية وخطوات الموافقة. تبدأ معظم المشاريع بتجربة أولية مركّزة على مهمة واحدة، بسعر بالريال العُماني مع ضريبة القيمة المضافة في بند منفصل.",
+          a: "يعتمد على المهمة والأنظمة المعنية وخطوات الموافقة. تبدأ معظم المشاريع بتجربة أولية مركّزة على مهمة واحدة.",
         },
       ],
       cta: {
         title: "أي مهمة ستسلّمها لوكيل ذكاء اصطناعي؟",
-        text: "أخبرنا عن مهمة يكرّرها فريقك كل يوم، وسنوضح لك كيف يمكن لوكيل أن يتولاها، وأين يجب أن يبقى الموظف في الصورة.",
-        button: "ناقش استخدام وكيل ذكاء اصطناعي",
+        text: "أخبرنا عن مهمة يكرّرها فريقكم كل يوم، وسنوضح لكم كيف يمكن لوكيل أن يتولاها، وأين يبقى القرار بيد موظف.",
+        button: "ناقش معنا مهمة لوكيل ذكي",
       },
     },
   },
 
-  // 4 ───────────────────────────────────────────── AI Agents & WhatsApp Automation
+  // 4 ───────────────────────────────────────────── WhatsApp Automation
   {
     kind: "services",
     slug: "whatsapp-ai-automation",
@@ -1051,11 +1051,11 @@ export const SERVICE_PAGES: DetailEntry[] = [
         description:
           "WhatsApp AI chatbot and sales automation in Oman: an Arabic and English AI agent that answers, qualifies leads, updates your CRM and hands over to your team.",
       },
-      name: "AI Agents & WhatsApp Automation",
+      name: "WhatsApp Automation",
       summary:
         "An Arabic and English AI assistant on WhatsApp that answers, qualifies leads, updates your CRM and follows up.",
       hero: {
-        eyebrow: "AI agents & WhatsApp automation · Oman",
+        eyebrow: "WhatsApp automation · Oman",
         title: "WhatsApp AI Chatbot and Sales Automation for Oman.",
         intro:
           "Your customers in Oman already ask questions, request prices and decide on WhatsApp. We build AI agents that answer in Arabic and English, qualify leads, recommend products, record every request in your CRM and follow up, then hand the conversation to your sales team when a person is needed.",
@@ -1074,7 +1074,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
       },
       offer: {
         eyebrow: "What we build",
-        title: "AI Agents That Work Inside Your WhatsApp Sales Flow.",
+        title: "AI Assistants That Work Inside Your WhatsApp Sales Flow.",
         items: [
           {
             title: "WhatsApp AI assistant",
@@ -1210,11 +1210,11 @@ export const SERVICE_PAGES: DetailEntry[] = [
         description:
           "شات بوت واتساب بالذكاء الاصطناعي في عُمان يرد بالعربية والإنجليزية، ويؤهّل العملاء المحتملين، ويحدّث نظام CRM، ويحيل المحادثة إلى فريق المبيعات عند الحاجة.",
       },
-      name: "وكلاء الذكاء الاصطناعي وأتمتة واتساب",
+      name: "أتمتة واتساب",
       summary:
         "مساعد ذكي على واتساب يرد بالعربية والإنجليزية، ويؤهّل العملاء، ويحدّث CRM، ويتابع تلقائياً.",
       hero: {
-        eyebrow: "وكلاء الذكاء الاصطناعي وأتمتة واتساب · عُمان",
+        eyebrow: "أتمتة واتساب · عُمان",
         title: "شات بوت واتساب بالذكاء الاصطناعي لأتمتة المبيعات في عُمان.",
         intro:
           "عملاؤك في عُمان يسألون ويطلبون الأسعار ويتخذون قرار الشراء على واتساب. نبني وكلاء ذكاء اصطناعي يردّون بالعربية والإنجليزية، ويؤهّلون العملاء المحتملين، ويقترحون المنتجات، ويسجّلون كل طلب في نظام CRM ويتابعونه، ثم يحيلون المحادثة إلى فريق المبيعات عندما يلزم تدخّل بشري.",

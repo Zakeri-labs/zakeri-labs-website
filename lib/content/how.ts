@@ -118,7 +118,7 @@ const en = {
       ["Custom Software Development", "Discovery or Pilot", "Scoped Project / Expansion"],
       ["AI & Business Automation", "Process Review or Pilot", "Scoped Project / Expansion"],
       [
-        "AI Agents & WhatsApp Automation",
+        "WhatsApp Automation",
         "Conversation Review or Pilot",
         "Initial Deployment / Ongoing Improvement",
       ],

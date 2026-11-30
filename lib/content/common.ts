@@ -163,7 +163,7 @@ const en = {
     interests: {
       automation: "Custom Software Development",
       "ai-automation": "AI & Business Automation",
-      whatsapp: "AI Agents & WhatsApp Automation",
+      whatsapp: "WhatsApp Automation",
       "ai-video": "AI Video Production",
       content: "Content & Social Media Management",
       web: "Web Design",
@@ -333,7 +333,7 @@ const ar: CommonCopy = {
     interests: {
       automation: "تطوير البرمجيات المخصّصة",
       "ai-automation": "أتمتة الأعمال بالذكاء الاصطناعي",
-      whatsapp: "وكلاء الذكاء الاصطناعي وأتمتة واتساب",
+      whatsapp: "أتمتة واتساب",
       "ai-video": "إنتاج الفيديو بالذكاء الاصطناعي",
       content: "المحتوى ووسائل التواصل الاجتماعي",
       web: "تصميم المواقع",
