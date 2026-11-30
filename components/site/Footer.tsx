@@ -55,15 +55,15 @@ export function Footer({
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               {c.footer.description}
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <Cta href="/contact" className="min-h-11 px-5 text-sm">
+            <div className="mt-6 flex max-w-xs flex-col gap-3 sm:max-w-none sm:flex-row xl:flex-col">
+              <Cta href="/contact" className="min-h-11 whitespace-nowrap px-5 text-sm xl:w-full">
                 {c.cta.discuss}
               </Cta>
               <Cta
                 href={whatsappUrl(lang)}
                 variant="outline"
                 icon="whatsapp"
-                className="min-h-11 px-5 text-sm"
+                className="min-h-11 whitespace-nowrap px-5 text-sm xl:w-full"
               >
                 {c.cta.whatsappShort}
               </Cta>
