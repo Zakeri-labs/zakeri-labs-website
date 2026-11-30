@@ -41,7 +41,7 @@ const en = {
   },
   solutions: {
     eyebrow: "Our solutions",
-    title: "One team. Seven services. Real business value.",
+    title: "One team. Eight services. Real business value.",
     intro:
       "We start with the business need, then choose the right mix of AI, automation, content and digital tools.",
     more: "Explore all solutions",
@@ -279,7 +279,7 @@ const ar: HomeCopy = {
   },
   solutions: {
     eyebrow: "حلولنا",
-    title: "فريق واحد. سبع خدمات. قيمة حقيقية لعملك.",
+    title: "فريق واحد. ثماني خدمات. قيمة حقيقية لعملك.",
     intro:
       "نبدأ من حاجة العمل، ثم نختار المزيج المناسب من الذكاء الاصطناعي والأتمتة والمحتوى والأدوات الرقمية.",
     more: "استكشف جميع الحلول",

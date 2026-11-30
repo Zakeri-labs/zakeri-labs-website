@@ -67,12 +67,12 @@ const SEO_COPY: Record<PublicPage, Record<Lang, SeoEntry>> = {
     en: {
       title: "Software & AI Services in Oman: Automation, Video, Web | IDRAK",
       description:
-        "IDRAK services in Oman: custom software development, AI business automation, WhatsApp AI agents, AI video production, content, web design and SEO & GEO.",
+        "IDRAK services in Oman: custom software, AI business automation, AI agents, WhatsApp automation, AI video production, content, web design and SEO & GEO.",
     },
     ar: {
       title: "خدمات البرمجيات والذكاء الاصطناعي في عُمان | تطوير وأتمتة | إدراك",
       description:
-        "خدمات إدراك في عُمان: تطوير برمجيات مخصّصة، وأتمتة الأعمال بالذكاء الاصطناعي، ووكلاء واتساب الذكية، وإنتاج الفيديو، والمحتوى، وتصميم المواقع، وSEO وGEO.",
+        "خدمات إدراك في عُمان: تطوير برمجيات مخصّصة، وأتمتة الأعمال بالذكاء الاصطناعي، ووكلاء الذكاء الاصطناعي، وأتمتة واتساب، وإنتاج الفيديو، والمحتوى، وتصميم المواقع، وSEO وGEO.",
     },
   },
   products: {

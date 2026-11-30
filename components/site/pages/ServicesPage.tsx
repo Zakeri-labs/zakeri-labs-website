@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Bot,
   ArrowRight,
   Clapperboard,
   Globe,
@@ -49,6 +50,7 @@ const LEGACY: Record<string, string> = {
 const ICONS: Record<string, typeof Sparkles> = {
   "custom-software-development": Layers,
   "ai-business-automation": Workflow,
+  "ai-agents": Bot,
   "whatsapp-ai-automation": MessageCircle,
   "ai-video-production": Clapperboard,
   "content-social-media": Megaphone,
@@ -111,7 +113,7 @@ export function ServicesPage({ menus }: { menus: NavMenus }) {
                   href={card.href}
                   className={cn(
                     "group card-surface flex h-full flex-col p-6 transition hover:-translate-y-1 hover:border-primary/30 hover:shadow-[var(--shadow-lift)]",
-                    i === 0 && "border-primary/30 sm:col-span-2",
+                    i === 0 && "border-primary/30 lg:col-span-2 xl:col-span-1",
                   )}
                 >
                   <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand text-white">

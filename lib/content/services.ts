@@ -13,7 +13,7 @@ const en = {
   },
   overview: {
     eyebrow: "What we do",
-    title: "Seven Services. One Goal: Real Business Value.",
+    title: "Eight Services. One Goal: Real Business Value.",
     intro:
       "Different business challenges require different solutions. Our services cover operations, customer acquisition, brand communication and digital visibility.",
     cards: [
@@ -30,7 +30,7 @@ const en = {
         href: "/services/ai-business-automation",
       },
       {
-        title: "AI Agents & WhatsApp Automation",
+        title: "WhatsApp Automation",
         text: "An AI assistant on WhatsApp that answers, qualifies, updates your CRM and follows up.",
         cta: "Explore WhatsApp Automation",
         href: "/services/whatsapp-ai-automation",
@@ -255,7 +255,7 @@ const en = {
       },
       {
         need: "Leads or customers are not being followed up consistently",
-        service: "AI Agents & WhatsApp Automation",
+        service: "WhatsApp Automation",
         href: "/services/whatsapp-ai-automation",
       },
       {
@@ -338,7 +338,7 @@ const ar: ServicesCopy = {
   },
   overview: {
     eyebrow: "ماذا نقدّم",
-    title: "سبع خدمات، وهدف واحد: قيمة حقيقية لعملك.",
+    title: "ثماني خدمات، وهدف واحد: قيمة حقيقية لعملك.",
     intro:
       "التحديات المختلفة تحتاج إلى حلول مختلفة. تغطي خدماتنا العمليات، واستقطاب العملاء، والتواصل مع العلامة، والظهور الرقمي.",
     cards: [
@@ -355,7 +355,7 @@ const ar: ServicesCopy = {
         href: "/services/ai-business-automation",
       },
       {
-        title: "وكلاء الذكاء الاصطناعي وأتمتة واتساب",
+        title: "أتمتة واتساب",
         text: "مساعد ذكي على واتساب يرد ويؤهّل العملاء ويحدّث CRM ويتابع.",
         cta: "استكشف أتمتة واتساب",
         href: "/services/whatsapp-ai-automation",

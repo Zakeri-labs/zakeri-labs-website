@@ -1,5 +1,5 @@
 /**
- * The 7 standalone service pages of Sajjad's architecture (/services/<slug>), in menu order.
+ * The 8 standalone service pages of Sajjad's architecture (/services/<slug>), in menu order.
  * Keywords per page come from a light Oman/GCC search (Nov 2026); Arabic is written for Gulf
  * buyers, not translated. No prices, stats, clients or guarantees: commercial answers follow
  * how.ts ("scope before price", pilot / defined project / ongoing partnership).
@@ -14,7 +14,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
     image: "automation",
     interest: "automation",
     related: {
-      services: ["ai-business-automation", "whatsapp-ai-automation", "web-design"],
+      services: ["ai-business-automation", "ai-agents", "whatsapp-ai-automation", "web-design"],
       industries: [
         "construction",
         "wholesale-distribution",
@@ -380,7 +380,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
     image: "approach",
     interest: "ai-automation",
     related: {
-      services: ["custom-software-development", "whatsapp-ai-automation"],
+      services: ["ai-agents", "custom-software-development", "whatsapp-ai-automation"],
       industries: [
         "wholesale-distribution",
         "logistics-transport",
@@ -702,14 +702,334 @@ export const SERVICE_PAGES: DetailEntry[] = [
     },
   },
 
-  // 3 ───────────────────────────────────────────── AI Agents & WhatsApp Automation
+  // 3 ───────────────────────────────────────────── AI Agents (fourth P0 pillar, Sajjad Nov 2026)
+  {
+    kind: "services",
+    slug: "ai-agents",
+    image: "agent",
+    interest: "ai-automation",
+    related: {
+      services: ["ai-business-automation", "whatsapp-ai-automation", "custom-software-development"],
+      industries: ["wholesale-distribution", "construction", "real-estate", "healthcare"],
+      products: ["construction-supervision-reporting", "clinic-crm-whatsapp-assistant"],
+      work: [
+        "ai-hiring-platform-voice-interviews",
+        "whatsapp-ai-sales-assistant-carpet-retailer",
+        "sales-crm-lead-distribution-whatsapp",
+      ],
+    },
+    en: {
+      seo: {
+        title: "AI Agent Development Company in Oman | IDRAK",
+        description:
+          "AI agents that work across your business systems in Oman: they handle defined tasks in Arabic and English and ask a person to approve important decisions.",
+      },
+      name: "AI Agents",
+      summary:
+        "AI agents that carry out defined, multi-step tasks across your systems, in Arabic and English, with a person approving what matters.",
+      hero: {
+        eyebrow: "AI agents · Oman",
+        title: "AI Agent Development for Companies in Oman.",
+        intro:
+          "An AI agent does more than answer a question. It takes a defined task, works through the steps across your email, WhatsApp, CRM, ERP and documents, and hands the result to your team. We build agents for Omani companies around one clear job at a time.",
+        support:
+          "Every agent has limits you set: what it may read, what it may change, and which decisions always go to a person first.",
+      },
+      problem: {
+        eyebrow: "Where work still waits for people",
+        title: "Multi-Step Work That Is Still Done by Hand.",
+        points: [
+          "Orders arrive by WhatsApp and email, and someone re-types each one into the ERP.",
+          "New leads wait hours for a first reply, and follow-up depends on who remembers.",
+          "Site and field reports come in as messages and photos, and a manager rewrites them into a daily summary.",
+          "Staff spend time searching contracts, policies and price lists to answer the same internal questions.",
+          "A chatbot answers simple questions, but cannot finish a task that needs more than one system.",
+        ],
+      },
+      offer: {
+        eyebrow: "What our agents do",
+        title: "AI Agents for Defined Business Tasks.",
+        items: [
+          {
+            title: "Order entry agents",
+            text: "Read orders from WhatsApp, email or PDF, check the customer and items, and prepare the entry in your ERP or sales system for confirmation.",
+          },
+          {
+            title: "Lead qualification and follow-up",
+            text: "Reply to new enquiries, ask the qualifying questions, update the CRM and remind the sales team when a lead needs a person.",
+          },
+          {
+            title: "Report and summary agents",
+            text: "Collect updates, photos and notes from the field and turn them into a structured daily or weekly report.",
+          },
+          {
+            title: "Internal knowledge assistants",
+            text: "Answer staff questions from your own documents, procedures and price lists, and show where each answer came from.",
+          },
+          {
+            title: "Document and data agents",
+            text: "Extract data from invoices, forms and contracts, compare it with your records and flag what does not match.",
+          },
+          {
+            title: "Agents inside your existing tools",
+            text: "Agents that work through the CRM, ERP, WhatsApp, email and spreadsheets you already use, instead of a new screen for your team.",
+          },
+        ],
+      },
+      chips: {
+        label: "Built with control in mind",
+        items: [
+          "Arabic and English",
+          "Human approval steps",
+          "Role-based access",
+          "Full activity log",
+          "ERP and CRM integration",
+          "WhatsApp and email",
+          "Your own documents",
+          "Pilot first",
+        ],
+      },
+      process: {
+        eyebrow: "How we build an agent",
+        title: "One Task, a Pilot, Then Scale.",
+        steps: [
+          {
+            title: "Pick one task",
+            text: "We choose a single, frequent task with a clear result, and write down the steps, the systems and the decisions involved.",
+          },
+          {
+            title: "Set the limits",
+            text: "We agree what the agent may read and change, and which actions always wait for a person to approve.",
+          },
+          {
+            title: "Pilot and measure",
+            text: "The agent runs on real work with your team checking its output, so you can see accuracy and time saved before relying on it.",
+          },
+          {
+            title: "Extend",
+            text: "Once the first task runs well, the agent takes on the next step or the next process.",
+          },
+        ],
+      },
+      outcomes: {
+        eyebrow: "What changes",
+        title: "What an AI Agent Gives Your Team.",
+        items: [
+          {
+            title: "Tasks finished, not just answered",
+            text: "The agent completes the steps across systems and hands your team a result to approve.",
+          },
+          {
+            title: "Faster response",
+            text: "Orders, leads and requests are picked up as they arrive, including outside office hours.",
+          },
+          {
+            title: "People stay in control",
+            text: "Important decisions wait for approval, and every action is recorded.",
+          },
+          {
+            title: "Arabic and English",
+            text: "The agent understands and writes both languages, as your customers and staff use them.",
+          },
+        ],
+      },
+      faq: [
+        {
+          q: "What is the difference between an AI agent and a chatbot?",
+          a: "A chatbot answers questions in a conversation. An AI agent works towards a task: it can read documents, look up records, update your systems and prepare results across several steps, within the limits you set.",
+        },
+        {
+          q: "How is an AI agent different from automation?",
+          a: "Classic automation follows fixed rules. An agent handles steps that need some reading or judgement, such as understanding a free-text order or a messy report, and still follows your rules and approval steps.",
+        },
+        {
+          q: "Will the agent act without our approval?",
+          a: "Only where you allow it. We decide together which actions run on their own and which always wait for a person, such as confirming an order, sending a quotation or changing a record.",
+        },
+        {
+          q: "Can it connect to our ERP and CRM?",
+          a: "Yes, in most cases, through their APIs, databases or exports. If a system has no way to connect, we will tell you early and suggest a practical alternative.",
+        },
+        {
+          q: "Does it understand Arabic?",
+          a: "Yes. Agents can read and write Arabic and English, including mixed messages. We test them on your real messages and documents during the pilot.",
+        },
+        {
+          q: "Where does our data stay?",
+          a: "The agent only reaches the systems and data you grant it, access is logged, and we agree the hosting and AI providers with you before the project starts.",
+        },
+        {
+          q: "How is an AI agent project priced?",
+          a: "It depends on the task, the systems involved and the approval steps. Most projects start with a focused pilot on one task.",
+        },
+      ],
+      cta: {
+        title: "Which Task Would You Hand to an AI Agent?",
+        text: "Tell us about one task your team repeats every day. We will show you how an agent could handle it, and where a person should stay in the loop.",
+        button: "Discuss an AI Agent Use Case",
+      },
+    },
+    ar: {
+      seo: {
+        title: "تطوير وكلاء الذكاء الاصطناعي في عُمان | إدراك",
+        description:
+          "وكلاء ذكاء اصطناعي يعملون عبر أنظمة شركتك في عُمان: ينجزون مهام محددة بالعربية والإنجليزية ويطلبون موافقة الموظف على القرارات المهمة.",
+      },
+      name: "وكلاء الذكاء الاصطناعي",
+      summary:
+        "وكلاء ذكاء اصطناعي ينجزون مهام محددة متعددة الخطوات عبر أنظمتك، بالعربية والإنجليزية، مع موافقة بشرية على ما يهم.",
+      hero: {
+        eyebrow: "وكلاء الذكاء الاصطناعي · عُمان",
+        title: "تطوير وكلاء الذكاء الاصطناعي للشركات في عُمان.",
+        intro:
+          "وكيل الذكاء الاصطناعي لا يكتفي بالإجابة عن سؤال. يتسلّم مهمة محددة، وينجز خطواتها عبر البريد وواتساب وأنظمة CRM وERP والمستندات، ثم يسلّم النتيجة لفريقكم. نبني الوكلاء للشركات العُمانية حول مهمة واضحة واحدة في كل مرة.",
+        support:
+          "لكل وكيل حدود تضعونها أنتم: ما الذي يقرؤه، وما الذي يغيّره، وأي القرارات تذهب دائماً إلى موظف أولاً.",
+      },
+      problem: {
+        eyebrow: "أين ما زال العمل ينتظر الموظفين",
+        title: "أعمال متعددة الخطوات ما زالت تُنجز يدوياً.",
+        points: [
+          "الطلبات تصل عبر واتساب والبريد، وموظف يعيد إدخال كل طلب في نظام ERP.",
+          "العملاء المحتملون ينتظرون ساعات للرد الأول، والمتابعة تعتمد على من يتذكّر.",
+          "تقارير المواقع والميدان تصل رسائل وصوراً، ومدير يعيد كتابتها في ملخص يومي.",
+          "الموظفون يبحثون في العقود والسياسات وقوائم الأسعار للإجابة عن الأسئلة الداخلية نفسها.",
+          "روبوت المحادثة يجيب عن الأسئلة البسيطة، لكنه لا يُكمل مهمة تحتاج إلى أكثر من نظام.",
+        ],
+      },
+      offer: {
+        eyebrow: "ماذا ينجز وكلاؤنا",
+        title: "وكلاء ذكاء اصطناعي لمهام عمل محددة.",
+        items: [
+          {
+            title: "وكلاء إدخال الطلبات",
+            text: "يقرؤون الطلبات من واتساب أو البريد أو ملفات PDF، ويتحققون من العميل والأصناف، ويجهّزون الطلب في نظام ERP أو نظام المبيعات للتأكيد.",
+          },
+          {
+            title: "تأهيل العملاء المحتملين ومتابعتهم",
+            text: "يردّون على الاستفسارات الجديدة، ويطرحون أسئلة التأهيل، ويحدّثون CRM، وينبّهون فريق المبيعات عندما يحتاج العميل إلى موظف.",
+          },
+          {
+            title: "وكلاء التقارير والملخصات",
+            text: "يجمعون التحديثات والصور والملاحظات من الميدان ويحوّلونها إلى تقرير يومي أو أسبوعي منظّم.",
+          },
+          {
+            title: "مساعد المعرفة الداخلية",
+            text: "يجيب عن أسئلة الموظفين من مستنداتكم وإجراءاتكم وقوائم أسعاركم، ويوضح مصدر كل إجابة.",
+          },
+          {
+            title: "وكلاء المستندات والبيانات",
+            text: "يستخرجون البيانات من الفواتير والنماذج والعقود، ويقارنونها بسجلاتكم، وينبّهون إلى ما لا يتطابق.",
+          },
+          {
+            title: "وكلاء داخل أدواتكم الحالية",
+            text: "وكلاء يعملون من خلال CRM وERP وواتساب والبريد وجداول البيانات التي تستخدمونها، بدل شاشة جديدة لفريقكم.",
+          },
+        ],
+      },
+      chips: {
+        label: "القرار يبقى بيدكم",
+        items: [
+          "العربية والإنجليزية",
+          "خطوات موافقة بشرية",
+          "صلاحيات حسب الدور",
+          "سجل كامل للنشاط",
+          "تكامل مع ERP وCRM",
+          "واتساب والبريد",
+          "مستنداتكم الخاصة",
+          "نبدأ بتجربة تشغيلية",
+        ],
+      },
+      process: {
+        eyebrow: "كيف نبني الوكيل",
+        title: "مهمة واحدة، ثم تجربة، ثم توسّع.",
+        steps: [
+          {
+            title: "اختيار مهمة واحدة",
+            text: "نختار مهمة واحدة متكررة ونتيجتها واضحة، ونكتب خطواتها والأنظمة والقرارات المرتبطة بها.",
+          },
+          {
+            title: "تحديد الحدود",
+            text: "نتفق على ما يقرؤه الوكيل وما يغيّره، وأي الإجراءات تنتظر دائماً موافقة موظف.",
+          },
+          {
+            title: "التجربة والقياس",
+            text: "يعمل الوكيل على عمل حقيقي ويراجع فريقكم مخرجاته، لتروا الدقة والوقت الموفَّر قبل الاعتماد عليه.",
+          },
+          {
+            title: "التوسّع",
+            text: "عندما تعمل المهمة الأولى جيداً، يتولى الوكيل الخطوة التالية أو العملية التالية.",
+          },
+        ],
+      },
+      outcomes: {
+        eyebrow: "ما الذي يتغيّر",
+        title: "ما يقدّمه وكيل الذكاء الاصطناعي لفريقكم.",
+        items: [
+          {
+            title: "مهام تُنجز، لا مجرد إجابات",
+            text: "يُكمل الوكيل الخطوات عبر الأنظمة ويسلّم فريقكم نتيجة جاهزة للموافقة.",
+          },
+          {
+            title: "استجابة أسرع",
+            text: "الطلبات والعملاء والاستفسارات تُستقبل فور وصولها، حتى خارج ساعات الدوام.",
+          },
+          {
+            title: "السيطرة تبقى معكم",
+            text: "القرارات المهمة تنتظر الموافقة، وكل إجراء مسجّل.",
+          },
+          {
+            title: "العربية والإنجليزية",
+            text: "يفهم الوكيل اللغتين ويكتب بهما كما يستخدمهما عملاؤكم وموظفوكم.",
+          },
+        ],
+      },
+      faq: [
+        {
+          q: "ما الفرق بين وكيل الذكاء الاصطناعي وروبوت المحادثة؟",
+          a: "روبوت المحادثة يجيب عن الأسئلة داخل المحادثة. أما الوكيل فيعمل لإنجاز مهمة: يقرأ المستندات، ويبحث في السجلات، ويحدّث أنظمتكم، ويجهّز النتائج عبر عدة خطوات، ضمن الحدود التي تضعونها.",
+        },
+        {
+          q: "ما الفرق بين الوكيل والأتمتة؟",
+          a: "الأتمتة التقليدية تتبع قواعد ثابتة. الوكيل يتعامل مع خطوات تحتاج إلى قراءة أو تقدير، مثل فهم طلب مكتوب بشكل حر أو تقرير غير منظّم، مع التزامه بقواعدكم وخطوات الموافقة.",
+        },
+        {
+          q: "هل يتصرّف الوكيل دون موافقتنا؟",
+          a: "فقط حيث تسمحون بذلك. نحدّد معاً الإجراءات التي تعمل تلقائياً وتلك التي تنتظر دائماً موظفاً، مثل تأكيد طلب أو إرسال عرض سعر أو تعديل سجل.",
+        },
+        {
+          q: "هل يتصل بأنظمة ERP وCRM لدينا؟",
+          a: "نعم في أغلب الحالات، عبر واجهات البرمجة أو قواعد البيانات أو ملفات التصدير. وإذا لم يكن الربط ممكناً، نخبركم مبكراً ونقترح بديلاً عملياً.",
+        },
+        {
+          q: "هل يفهم اللغة العربية؟",
+          a: "نعم. يقرأ الوكلاء ويكتبون بالعربية والإنجليزية، حتى في الرسائل المختلطة. ونختبرهم على رسائلكم ومستنداتكم الحقيقية أثناء التجربة.",
+        },
+        {
+          q: "أين تبقى بياناتنا؟",
+          a: "لا يصل الوكيل إلا إلى الأنظمة والبيانات التي تمنحونه إياها، والوصول مسجّل، ونتفق معكم على الاستضافة ومزوّدي الذكاء الاصطناعي قبل بدء المشروع.",
+        },
+        {
+          q: "كيف يُسعَّر مشروع وكيل الذكاء الاصطناعي؟",
+          a: "يعتمد على المهمة والأنظمة المعنية وخطوات الموافقة. تبدأ معظم المشاريع بتجربة أولية مركّزة على مهمة واحدة.",
+        },
+      ],
+      cta: {
+        title: "أي مهمة ستسلّمها لوكيل ذكاء اصطناعي؟",
+        text: "أخبرنا عن مهمة يكرّرها فريقكم كل يوم، وسنوضح لكم كيف يمكن لوكيل أن يتولاها، وأين يبقى القرار بيد موظف.",
+        button: "ناقش معنا مهمة لوكيل ذكي",
+      },
+    },
+  },
+
+  // 4 ───────────────────────────────────────────── WhatsApp Automation
   {
     kind: "services",
     slug: "whatsapp-ai-automation",
     image: "whatsapp",
     interest: "whatsapp",
     related: {
-      services: ["custom-software-development", "ai-business-automation", "web-design"],
+      services: ["custom-software-development", "ai-business-automation", "ai-agents"],
       industries: [
         "real-estate",
         "healthcare",
@@ -731,11 +1051,11 @@ export const SERVICE_PAGES: DetailEntry[] = [
         description:
           "WhatsApp AI chatbot and sales automation in Oman: an Arabic and English AI agent that answers, qualifies leads, updates your CRM and hands over to your team.",
       },
-      name: "AI Agents & WhatsApp Automation",
+      name: "WhatsApp Automation",
       summary:
         "An Arabic and English AI assistant on WhatsApp that answers, qualifies leads, updates your CRM and follows up.",
       hero: {
-        eyebrow: "AI agents & WhatsApp automation · Oman",
+        eyebrow: "WhatsApp automation · Oman",
         title: "WhatsApp AI Chatbot and Sales Automation for Oman.",
         intro:
           "Your customers in Oman already ask questions, request prices and decide on WhatsApp. We build AI agents that answer in Arabic and English, qualify leads, recommend products, record every request in your CRM and follow up, then hand the conversation to your sales team when a person is needed.",
@@ -754,7 +1074,7 @@ export const SERVICE_PAGES: DetailEntry[] = [
       },
       offer: {
         eyebrow: "What we build",
-        title: "AI Agents That Work Inside Your WhatsApp Sales Flow.",
+        title: "AI Assistants That Work Inside Your WhatsApp Sales Flow.",
         items: [
           {
             title: "WhatsApp AI assistant",
@@ -890,11 +1210,11 @@ export const SERVICE_PAGES: DetailEntry[] = [
         description:
           "شات بوت واتساب بالذكاء الاصطناعي في عُمان يرد بالعربية والإنجليزية، ويؤهّل العملاء المحتملين، ويحدّث نظام CRM، ويحيل المحادثة إلى فريق المبيعات عند الحاجة.",
       },
-      name: "وكلاء الذكاء الاصطناعي وأتمتة واتساب",
+      name: "أتمتة واتساب",
       summary:
         "مساعد ذكي على واتساب يرد بالعربية والإنجليزية، ويؤهّل العملاء، ويحدّث CRM، ويتابع تلقائياً.",
       hero: {
-        eyebrow: "وكلاء الذكاء الاصطناعي وأتمتة واتساب · عُمان",
+        eyebrow: "أتمتة واتساب · عُمان",
         title: "شات بوت واتساب بالذكاء الاصطناعي لأتمتة المبيعات في عُمان.",
         intro:
           "عملاؤك في عُمان يسألون ويطلبون الأسعار ويتخذون قرار الشراء على واتساب. نبني وكلاء ذكاء اصطناعي يردّون بالعربية والإنجليزية، ويؤهّلون العملاء المحتملين، ويقترحون المنتجات، ويسجّلون كل طلب في نظام CRM ويتابعونه، ثم يحيلون المحادثة إلى فريق المبيعات عندما يلزم تدخّل بشري.",

@@ -11,6 +11,7 @@ export type DetailKind = "services" | "products" | "industries" | "work";
 export type ServiceSlug =
   | "custom-software-development"
   | "ai-business-automation"
+  | "ai-agents"
   | "whatsapp-ai-automation"
   | "ai-video-production"
   | "content-social-media"
