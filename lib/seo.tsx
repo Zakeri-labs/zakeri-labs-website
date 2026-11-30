@@ -241,7 +241,7 @@ export type SeoOverride = {
 /** Pages with their own default share image (1200×630, in /public/og). */
 const PAGE_IMAGE: Partial<Record<PublicPage, () => string>> = {
   portfolio: () => IMG.ogPortfolio.src,
-  prices: () => IMG.ogPortfolio.src,
+  prices: () => "/og/prices.jpg",
 };
 
 /** A share image picked in the admin panel, in the shape buildMetadata wants. */
