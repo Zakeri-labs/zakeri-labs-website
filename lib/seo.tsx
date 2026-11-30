@@ -20,6 +20,7 @@ export type PublicPage =
   | "industries"
   | "work"
   | "portfolio"
+  | "prices"
   | "about"
   | "how-we-work"
   | "contact"
@@ -34,6 +35,7 @@ export const PUBLIC_PAGE_PATHS: Record<PublicPage, string> = {
   industries: "/industries",
   work: "/work",
   portfolio: "/portfolio",
+  prices: "/prices",
   about: "/about",
   "how-we-work": "/how-we-work",
   contact: "/contact",
@@ -183,6 +185,18 @@ const SEO_COPY: Record<PublicPage, Record<Lang, SeoEntry>> = {
         "الشروط التي تحكم استخدام موقع إدراك للحلول الذكية ومساعدها الذكي وخدمات واتساب، بما في ذلك الاستخدام المقبول والمسؤولية والقانون العُماني المطبّق.",
     },
   },
+  prices: {
+    en: {
+      title: "Price List: Social Media Packages & Meta Ads in Oman | IDRAK",
+      description:
+        "IDRAK prices in Oman: monthly content packages from 50 OMR, Meta ads management, Instagram page management and filming at your location. Free first consultation.",
+    },
+    ar: {
+      title: "قائمة الأسعار: باقات السوشيال ميديا وإعلانات ميتا في عُمان | إدراك",
+      description:
+        "أسعار إدراك في عُمان: باقات محتوى شهرية تبدأ من 50 ر.ع، وإدارة إعلانات ميتا، وإدارة صفحات انستقرام، والتصوير في موقعك. الاستشارة الأولى مجانية.",
+    },
+  },
   deletion: {
     en: {
       title: "Data Deletion Instructions | IDRAK AI Solutions",
@@ -227,6 +241,7 @@ export type SeoOverride = {
 /** Pages with their own default share image (1200×630, in /public/og). */
 const PAGE_IMAGE: Partial<Record<PublicPage, () => string>> = {
   portfolio: () => IMG.ogPortfolio.src,
+  prices: () => "/og/prices.jpg",
 };
 
 /** A share image picked in the admin panel, in the shape buildMetadata wants. */

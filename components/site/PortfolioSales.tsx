@@ -25,7 +25,8 @@ import { SITE } from "@/lib/site";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
-const wa = (text: string) => `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(text)}`;
+export const wa = (text: string) =>
+  `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(text)}`;
 const PACKAGE_KEYS = ["starter", "growth", "professional", "advanced"];
 const MENU_ICONS = [Clapperboard, Share2, Megaphone, MapPin, Globe, Bot, Users, Target];
 
@@ -62,10 +63,11 @@ export function OfficeMap({ showLabel, title }: { showLabel: string; title: stri
 }
 
 /** The four content packages, as in Zakeri's sales images; Professional is the recommended one. */
-export function Packages() {
+/** `suffix` is added to every WhatsApp message (the price list names the seller who shared the link). */
+export function Packages({ suffix = "", className }: { suffix?: string; className?: string }) {
   const t = useCopy(PORTFOLIO).packages;
   return (
-    <Section id="packages" tone="tint" className="pt-12 lg:pt-16">
+    <Section id="packages" tone="tint" className={cn("pt-12 lg:pt-16", className)}>
       <SectionHeading eyebrow={t.eyebrow} title={t.title} intro={t.intro} />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
         {t.items.map((p, i) => {
@@ -111,7 +113,9 @@ export function Packages() {
                 ))}
               </ul>
               <a
-                href={wa(t.whatsappText.replace("{name}", p.name).replace("{price}", p.price))}
+                href={wa(
+                  t.whatsappText.replace("{name}", p.name).replace("{price}", p.price) + suffix,
+                )}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() =>

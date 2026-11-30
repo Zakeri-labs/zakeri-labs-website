@@ -8,6 +8,7 @@ import { HOW } from "@/lib/content/how";
 import { defaultCopy } from "@/lib/content/live";
 import { DEFAULT_COPY } from "@/lib/content/overrides";
 import { PORTFOLIO } from "@/lib/content/portfolio";
+import { PRICES } from "@/lib/content/prices";
 import { PRIVACY } from "@/lib/content/privacy";
 import { PRODUCTS } from "@/lib/content/products";
 import { SERVICES } from "@/lib/content/services";
@@ -29,6 +30,7 @@ void [
   HOME,
   HOW,
   PORTFOLIO,
+  PRICES,
   PRIVACY,
   PRODUCTS,
   SERVICES,
@@ -46,6 +48,7 @@ const NAMES: Record<string, string> = {
   industries: "Industries (hub)",
   work: "Work (hub)",
   portfolio: "Video portfolio",
+  prices: "Price list (sellers share it)",
   about: "About",
   "how-we-work": "How we work",
   contact: "Contact",
