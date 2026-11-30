@@ -25,7 +25,8 @@ import { SITE } from "@/lib/site";
 import { track } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
-const wa = (text: string) => `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(text)}`;
+export const wa = (text: string) =>
+  `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(text)}`;
 const PACKAGE_KEYS = ["starter", "growth", "professional", "advanced"];
 const MENU_ICONS = [Clapperboard, Share2, Megaphone, MapPin, Globe, Bot, Users, Target];
 

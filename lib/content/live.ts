@@ -24,6 +24,7 @@ import {
   type Snapshot,
 } from "@/lib/content/overrides";
 import { PORTFOLIO } from "@/lib/content/portfolio";
+import { PRICES } from "@/lib/content/prices";
 import { PRIVACY } from "@/lib/content/privacy";
 import { PRODUCTS } from "@/lib/content/products";
 import { SERVICES } from "@/lib/content/services";
@@ -58,6 +59,7 @@ void [
   HOME,
   HOW,
   PORTFOLIO,
+  PRICES,
   PRIVACY,
   PRODUCTS,
   SERVICES,
