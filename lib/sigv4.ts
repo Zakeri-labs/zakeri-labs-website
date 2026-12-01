@@ -23,6 +23,8 @@ export function presignUrl(o: {
   region: string;
   expires: number;
   headers?: Record<string, string>;
+  /** Extra signed query parameters, e.g. response-content-disposition for a forced download. */
+  query?: Record<string, string>;
   now?: Date;
 }): string {
   const u = new URL(o.url);
@@ -38,8 +40,10 @@ export function presignUrl(o: {
     ["X-Amz-Date", amzDate],
     ["X-Amz-Expires", String(o.expires)],
     ["X-Amz-SignedHeaders", signed],
+    ...Object.entries(o.query ?? {}),
   ]
     .map(([k, v]) => `${enc(k)}=${enc(v)}`)
+    .sort()
     .join("&");
   const path = u.pathname
     .split("/")

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image, { getImageProps } from "next/image";
 import {
   CalendarCheck,
+  Download,
   Check,
   CheckCircle2,
   ChevronLeft,
@@ -353,6 +354,17 @@ function Lightbox({
                 {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
                 <span aria-live="polite">{copied ? t.sample.copied : t.sample.copy}</span>
               </button>
+              {v.src && (
+                <a
+                  href={`/api/portfolio/${encodeURIComponent(v.code ?? v.id)}/download`}
+                  download
+                  onClick={() => track("portfolio_video_download", { sample: v.code ?? v.id })}
+                  className="inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/25 px-4 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Download className="h-4 w-4 shrink-0" />
+                  {t.sample.download}
+                </a>
+              )}
             </div>
           </div>
         </DialogContent>
