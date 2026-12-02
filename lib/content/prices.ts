@@ -65,7 +65,7 @@ const en = {
       intro:
         "With our content packages, we edit the videos and photos you send us. Want us to film at your shop, restaurant or office? We bring a camera team.",
       items: [
-        { name: "On-site filming (camera team)", price: "", unit: "Quoted per shoot" },
+        { name: "On-site filming, added to your package", price: "30", unit: "4–5 hour shoot" },
         { name: "Drone filming", price: "", unit: "On request" },
       ],
       note: "",
@@ -133,7 +133,7 @@ const ar: typeof en = {
       intro:
         "باقات المحتوى تشمل مونتاج الفيديوهات وتعديل الصور التي ترسلها لنا. وإذا تبغى نصوّر في محلك أو مطعمك أو مكتبك، نرسل لك فريق تصوير.",
       items: [
-        { name: "تصوير ميداني في موقعك", price: "", unit: "السعر حسب طبيعة التصوير" },
+        { name: "تصوير ميداني في موقعك، إضافة على الباقة", price: "30", unit: "جلسة 4–5 ساعات" },
         { name: "تصوير بالدرون", price: "", unit: "عند الطلب" },
       ],
       note: "",
