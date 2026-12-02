@@ -218,6 +218,25 @@ function r2Presign(method: "PUT" | "DELETE", objectKey: string, contentType?: st
 }
 
 /**
+ * A 10-minute link that makes the browser save a site video instead of playing it (sellers save portfolio
+ * reels to their phone gallery to send on WhatsApp). Null for anything not on our media host.
+ */
+export function signDownload(publicUrl: string, filename: string): string | null {
+  if (!publicUrl.startsWith(`${MEDIA_URL}/`)) return null;
+  const { R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = process.env;
+  if (!R2_ENDPOINT || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) return null;
+  return presignUrl({
+    method: "GET",
+    url: `${R2_ENDPOINT.replace(/\/$/, "")}/${R2_BUCKET || "idrak-media"}/${publicUrl.slice(MEDIA_URL.length + 1)}`,
+    accessKeyId: R2_ACCESS_KEY_ID,
+    secretAccessKey: R2_SECRET_ACCESS_KEY,
+    region: "auto",
+    expires: 600,
+    query: { "response-content-disposition": `attachment; filename="${filename}"` },
+  });
+}
+
+/**
  * Presigned upload: the browser/automation PUTs the file body straight to R2 with the returned
  * headers, then saves `path` (the public URL) on the row. The pixel size goes into the file name
  * (video-1080x1920.mp4) so the pages know the shape of a video without a schema change.
