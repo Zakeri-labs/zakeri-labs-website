@@ -98,10 +98,19 @@ export const getPublishedArticles = async () =>
 export const findArticle = async (slug: string) =>
   (await getArticles()).find((a) => a.slug === slug);
 
-/** Markdoc body → renderable tree (headings, lists, links, bold, images). */
+/** Markdoc body → renderable tree (headings, lists, links, bold, images, tables). */
 /** Body images load lazily and decode off the main thread (articles can hold many). */
 const BODY: Config = {
   nodes: {
+    // A table scrolls sideways inside its own box on a narrow screen instead of widening the page.
+    table: {
+      render: "table",
+      children: ["thead", "tbody", "tr", "th", "td"],
+      transform: (node, config) =>
+        new Tag("div", { class: "article-table" }, [
+          new Tag("table", {}, node.transformChildren(config)),
+        ]),
+    },
     image: {
       attributes: { src: { type: String }, alt: { type: String }, title: { type: String } },
       transform: (node, config) =>

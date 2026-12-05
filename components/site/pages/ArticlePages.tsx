@@ -141,8 +141,8 @@ export function ArticleView({ article, lang }: { article: Article; lang: Lang })
             sizes="(min-width: 768px) 768px, 100vw"
             className="mt-10 aspect-[16/9] w-full rounded-3xl object-cover"
           />
-          {/* Body from the Keystatic editor: headings, paragraphs, lists, links, images. */}
-          <div className="mt-12 text-[17px] leading-8 text-foreground/75 [&_a]:font-semibold [&_a]:text-cyan [&_a]:underline [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_img]:my-6 [&_img]:rounded-2xl [&_li]:ms-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_p]:mb-4 [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:space-y-2">
+          {/* Body from the admin editor: headings, paragraphs, lists, links, images, tables. */}
+          <div className="mt-12 text-[17px] leading-8 text-foreground/75 [&_a]:font-semibold [&_a]:text-cyan [&_a]:underline [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_img]:my-6 [&_img]:rounded-2xl [&_li]:ms-6 [&_ol]:list-decimal [&_ol]:space-y-2 [&_p]:mb-4 [&_strong]:text-foreground [&_.article-table]:my-6 [&_.article-table]:overflow-x-auto [&_.article-table]:rounded-2xl [&_.article-table]:border [&_.article-table]:border-border [&_table]:w-full [&_table]:min-w-[560px] [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-6 [&_thead]:bg-muted/60 [&_th]:px-4 [&_th]:py-3 [&_th]:text-start [&_th]:text-sm [&_th]:font-bold [&_th]:text-foreground [&_td]:border-t [&_td]:border-border [&_td]:px-4 [&_td]:py-3 [&_td]:text-start [&_td]:align-top [&_td]:text-foreground/80 [&_ul]:list-disc [&_ul]:space-y-2">
             {Markdoc.renderers.react(renderBody(c.body), React)}
           </div>
           <aside className="mt-14 border-t border-border pt-8">
