@@ -36,10 +36,9 @@ const arabic = IBM_Plex_Sans_Arabic({
 });
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-/** Google Tag Manager container (GTM-XXXXXXX). Unset: nothing is loaded. */
-const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GTM_ID ?? "")
-  ? process.env.NEXT_PUBLIC_GTM_ID
-  : undefined;
+/** Google Tag Manager container. NEXT_PUBLIC_GTM_ID overrides it; set it to "off" to load nothing. */
+const GTM_ENV = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TNP33NWP";
+const GTM_ID = /^GTM-[A-Z0-9]+$/.test(GTM_ENV) ? GTM_ENV : undefined;
 
 /**
  * The site's <html> for one language. Each root layout passes its own `lang`, so no request
