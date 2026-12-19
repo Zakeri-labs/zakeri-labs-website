@@ -41,7 +41,7 @@ const en = {
   },
   solutions: {
     eyebrow: "Our solutions",
-    title: "One team. Eight services. Real business value.",
+    title: "One team. Nine services. Real business value.",
     intro:
       "We start with the business need, then choose the right mix of AI, automation, content and digital tools.",
     more: "Explore all solutions",
@@ -144,7 +144,22 @@ const en = {
         href: "/services/seo-geo",
         image: "agent",
       },
+      {
+        key: "meta",
+        label: "Meta Ads",
+        title: "Enquiries from Instagram and Facebook.",
+        text: "We plan, launch and improve your Meta campaigns every week, with Arabic and English creatives and enquiries that arrive on WhatsApp.",
+        points: ["Click-to-WhatsApp campaigns", "Weekly optimisation", "Clear monthly review"],
+        cta: "Explore Meta Ads",
+        href: "/services/meta-ads",
+        image: "content",
+      },
     ],
+  },
+  contentBand: {
+    samples: "See our work",
+    prices: "Full price list",
+    note: "Content for social media is one of our core services: reels, posts and campaigns made for your business.",
   },
   products: {
     eyebrow: "Ready-made products",
@@ -279,7 +294,7 @@ const ar: HomeCopy = {
   },
   solutions: {
     eyebrow: "حلولنا",
-    title: "فريق واحد. ثماني خدمات. قيمة حقيقية لعملك.",
+    title: "فريق واحد. تسع خدمات. قيمة حقيقية لعملك.",
     intro:
       "نبدأ من حاجة العمل، ثم نختار المزيج المناسب من الذكاء الاصطناعي والأتمتة والمحتوى والأدوات الرقمية.",
     more: "استكشف جميع الحلول",
@@ -382,7 +397,22 @@ const ar: HomeCopy = {
         href: "/services/seo-geo",
         image: "agent",
       },
+      {
+        key: "meta",
+        label: "إعلانات ميتا",
+        title: "استفسارات من إنستغرام وفيسبوك.",
+        text: "نخطّط حملات ميتا ونطلقها ونحسّنها كل أسبوع، بمحتوى عربي وإنجليزي واستفسارات تصل إلى واتساب.",
+        points: ["حملات تفتح المحادثة على واتساب", "تحسين أسبوعي", "مراجعة شهرية واضحة"],
+        cta: "استكشف إعلانات ميتا",
+        href: "/services/meta-ads",
+        image: "content",
+      },
     ],
+  },
+  contentBand: {
+    samples: "شاهد أعمالنا",
+    prices: "قائمة الأسعار كاملة",
+    note: "المحتوى للسوشيال ميديا من خدماتنا الأساسية: ريلز ومنشورات وحملات مصنوعة لنشاطك.",
   },
   products: {
     eyebrow: "منتجات جاهزة",

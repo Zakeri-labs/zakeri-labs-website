@@ -14,6 +14,7 @@ import {
   Visual,
 } from "@/components/site/blocks";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
+import { Packages } from "@/components/site/PortfolioSales";
 import { COMMON } from "@/lib/content/common";
 import { detailLinks, type DetailEntry, type DetailKind } from "@/lib/content/detail";
 import { IMG } from "@/lib/images";
@@ -127,6 +128,28 @@ export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) 
           </Reveal>
         )}
       </Section>
+
+      {/* ---------- Packages (content page only: Zakeri 28 Nov 2026, highlight the packages) ---------- */}
+      {entry.slug === "content-social-media" && (
+        <>
+          <Packages />
+          <Section tone="plain" className="py-6 lg:py-6">
+            <div className="flex flex-wrap gap-3">
+              <Cta href="/portfolio">{t.packagesLinks.samples}</Cta>
+              <Cta href="/prices" variant="outline">
+                {t.packagesLinks.prices}
+              </Cta>
+            </div>
+          </Section>
+        </>
+      )}
+      {entry.slug === "meta-ads" && (
+        <Section tone="plain" className="py-6 lg:py-6">
+          <Cta href="/prices#ads" variant="outline">
+            {t.packagesLinks.prices}
+          </Cta>
+        </Section>
+      )}
 
       {/* ---------- Process ---------- */}
       {d.process && (

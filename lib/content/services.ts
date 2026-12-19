@@ -13,7 +13,7 @@ const en = {
   },
   overview: {
     eyebrow: "What we do",
-    title: "Eight Services. One Goal: Real Business Value.",
+    title: "Nine Services. One Goal: Real Business Value.",
     intro:
       "Different business challenges require different solutions. Our services cover operations, customer acquisition, brand communication and digital visibility.",
     cards: [
@@ -58,6 +58,12 @@ const en = {
         text: "Get found on Google, in local search and in AI-generated answers.",
         cta: "Explore SEO & GEO",
         href: "/services/seo-geo",
+      },
+      {
+        title: "Meta Ads",
+        text: "Instagram and Facebook campaigns that bring enquiries to your WhatsApp.",
+        cta: "Explore Meta Ads",
+        href: "/services/meta-ads",
       },
     ],
   },
@@ -278,6 +284,11 @@ const en = {
         service: "SEO & GEO",
         href: "/services/seo-geo",
       },
+      {
+        need: "You boost posts but get few enquiries",
+        service: "Meta Ads",
+        href: "/services/meta-ads",
+      },
     ],
     note: "You do not need to know the technical solution before contacting us. Start with the business challenge.",
     cta: "Tell Us What You Need",
@@ -338,7 +349,7 @@ const ar: ServicesCopy = {
   },
   overview: {
     eyebrow: "ماذا نقدّم",
-    title: "ثماني خدمات، وهدف واحد: قيمة حقيقية لعملك.",
+    title: "تسع خدمات، وهدف واحد: قيمة حقيقية لعملك.",
     intro:
       "التحديات المختلفة تحتاج إلى حلول مختلفة. تغطي خدماتنا العمليات، واستقطاب العملاء، والتواصل مع العلامة، والظهور الرقمي.",
     cards: [
@@ -383,6 +394,12 @@ const ar: ServicesCopy = {
         text: "الظهور في Google والبحث المحلي وفي إجابات الذكاء الاصطناعي.",
         cta: "استكشف SEO وGEO",
         href: "/services/seo-geo",
+      },
+      {
+        title: "إعلانات ميتا",
+        text: "حملات إنستغرام وفيسبوك تجلب الاستفسارات إلى واتساب.",
+        cta: "استكشف إعلانات ميتا",
+        href: "/services/meta-ads",
       },
     ],
   },
@@ -581,6 +598,11 @@ const ar: ServicesCopy = {
         need: "العملاء لا يجدونك في Google أو في إجابات الذكاء الاصطناعي",
         service: "SEO وGEO",
         href: "/services/seo-geo",
+      },
+      {
+        need: "تروّج منشوراتك ولا تصلك استفسارات كافية",
+        service: "إعلانات ميتا",
+        href: "/services/meta-ads",
       },
     ],
     note: "لست بحاجة إلى معرفة الحل التقني قبل التواصل معنا. ابدأ من تحدي عملك.",
