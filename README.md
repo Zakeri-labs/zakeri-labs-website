@@ -56,7 +56,7 @@ Abuse guards: honeypot field, server-side validation, 5 submissions per IP per 1
 
 ## Google Tag Manager
 
-Set `NEXT_PUBLIC_GTM_ID` (`GTM-XXXXXXX`) on Vercel and redeploy; without it nothing is loaded.
+The container defaults to `GTM-TNP33NWP` (omanai.tech). Set `NEXT_PUBLIC_GTM_ID` on Vercel to use another one, or to `off` to load nothing.
 dataLayer events: `generate_lead` (contact form sent), `portfolio_video_play` (`video_id`, `video_title`, `video_kind`),
 plus the older `contact_form_started`, `contact_form_submitted`, `whatsapp|email|phone_contact_clicked`.
 

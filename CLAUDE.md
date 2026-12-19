@@ -44,7 +44,7 @@ Tailwind CSS v4, dark theme defined in `app/globals.css` (page navy `#070b1a` ma
 
 ### Analytics
 
-`lib/track.ts` sends conversion events (`contact_form_started`, `contact_form_submitted` with `interest_type`, `whatsapp|email|phone_contact_clicked`) to gtag/dataLayer. GA4 loads only when `NEXT_PUBLIC_GA_ID` is set, Google Tag Manager only when `NEXT_PUBLIC_GTM_ID` is set. Also pushed: `generate_lead` and `portfolio_video_play`.
+`lib/track.ts` sends conversion events (`contact_form_started`, `contact_form_submitted` with `interest_type`, `whatsapp|email|phone_contact_clicked`) to gtag/dataLayer. GA4 loads only when `NEXT_PUBLIC_GA_ID` is set, Google Tag Manager always loads (default `GTM-TNP33NWP`; `NEXT_PUBLIC_GTM_ID` overrides, `off` disables). Also pushed: `generate_lead` and `portfolio_video_play`.
 
 ### Site config
 
