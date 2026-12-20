@@ -95,6 +95,11 @@ const en = {
         area: "SEO & GEO",
         href: "/services/seo-geo",
       },
+      {
+        problem: "Your ads or boosted posts bring few enquiries",
+        area: "Meta Ads",
+        href: "/services/meta-ads",
+      },
     ],
     note: "You do not need to choose the right service yourself. Tell us the problem and we can help identify the right starting point.",
   },
@@ -225,6 +230,11 @@ const ar: ContactCopy = {
         problem: "العملاء لا يجدونك في Google أو في إجابات الذكاء الاصطناعي",
         area: "SEO وGEO",
         href: "/services/seo-geo",
+      },
+      {
+        problem: "إعلاناتك أو منشوراتك المروَّجة لا تجلب استفسارات كافية",
+        area: "إعلانات ميتا",
+        href: "/services/meta-ads",
       },
     ],
     note: "لست بحاجة إلى اختيار الخدمة المناسبة بنفسك. أخبرنا بالمشكلة وسنساعدك على تحديد نقطة البداية الصحيحة.",

@@ -14,7 +14,8 @@ import {
 } from "lucide-react";
 
 import { openAgent } from "@/components/site/AiAgent";
-import { Container, Cta, Eyebrow, Reveal, TextLink } from "@/components/site/blocks";
+import { Container, Cta, Eyebrow, Reveal, Section, TextLink } from "@/components/site/blocks";
+import { Packages } from "@/components/site/PortfolioSales";
 import { LeadWizard } from "@/components/site/LeadWizard";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
 import {
@@ -44,6 +45,7 @@ export function HomePage({ menus }: { menus: NavMenus }) {
       <Ticker />
       <Statement />
       <Solutions />
+      <ContentBand />
       <Industries links={menus.industries} />
       <Products />
       <Work />
@@ -561,6 +563,27 @@ function Solutions() {
 }
 
 /* ========================================================== Industries */
+
+/** Zakeri, 29 Nov 2026: content production gets a full section on the home page (packages, samples, prices). */
+function ContentBand() {
+  const c = useCopy(HOME).contentBand;
+  return (
+    <>
+      <Packages />
+      <Section tone="tint" className="pb-12 pt-0 lg:pb-16 lg:pt-0">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-sm text-muted-foreground">{c.note}</p>
+          <div className="flex flex-wrap gap-3">
+            <Cta href="/portfolio">{c.samples}</Cta>
+            <Cta href="/prices" variant="outline">
+              {c.prices}
+            </Cta>
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}
 
 function Industries({ links }: { links: NavMenus["industries"] }) {
   const t = useCopy(HOME).industries;

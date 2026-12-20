@@ -67,9 +67,9 @@ const SEO_COPY: Record<PublicPage, Record<Lang, SeoEntry>> = {
   },
   services: {
     en: {
-      title: "Software & AI Services in Oman: Automation, Video, Web | IDRAK",
+      title: "AI & Software Services in Oman: Automation, Video | IDRAK",
       description:
-        "IDRAK services in Oman: custom software, AI business automation, AI agents, WhatsApp automation, AI video production, content, web design and SEO & GEO.",
+        "IDRAK services in Oman: custom software, AI business automation, AI agents, WhatsApp automation, AI video, content, Meta ads, web design and SEO & GEO.",
     },
     ar: {
       title: "خدمات البرمجيات والذكاء الاصطناعي في عُمان | تطوير وأتمتة | إدراك",
@@ -139,7 +139,7 @@ const SEO_COPY: Record<PublicPage, Record<Lang, SeoEntry>> = {
   },
   portfolio: {
     en: {
-      title: "Video Portfolio: Reels, Product Films & Pitch Videos | IDRAK Oman",
+      title: "Video Portfolio: Reels & Product Films | IDRAK Oman",
       description:
         "Watch reels, product tours and pitch films produced by IDRAK in Oman, and see our monthly social media content packages from 50 OMR, made in Muscat.",
     },
@@ -192,7 +192,7 @@ const SEO_COPY: Record<PublicPage, Record<Lang, SeoEntry>> = {
         "IDRAK prices in Oman: monthly content packages from 50 OMR, Meta ads management, Instagram page management and filming at your location. Free first consultation.",
     },
     ar: {
-      title: "قائمة الأسعار: باقات السوشيال ميديا وإعلانات ميتا في عُمان | إدراك",
+      title: "قائمة الأسعار: باقات المحتوى وإعلانات ميتا في عُمان | إدراك",
       description:
         "أسعار إدراك في عُمان: باقات محتوى شهرية تبدأ من 50 ر.ع، وإدارة إعلانات ميتا، وإدارة صفحات انستقرام، والتصوير في موقعك. الاستشارة الأولى مجانية.",
     },
