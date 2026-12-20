@@ -208,6 +208,7 @@ const en = {
     },
     faqEyebrow: "FAQ",
     faq: "Frequently asked questions",
+    packagesLinks: { samples: "See our work", prices: "Full price list" },
   },
 };
 
@@ -377,6 +378,7 @@ const ar: CommonCopy = {
     },
     faqEyebrow: "أسئلة شائعة",
     faq: "الأسئلة الشائعة",
+    packagesLinks: { samples: "شاهد أعمالنا", prices: "قائمة الأسعار كاملة" },
   },
 };
 

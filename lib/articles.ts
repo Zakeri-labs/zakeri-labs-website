@@ -102,6 +102,18 @@ export const findArticle = async (slug: string) =>
 /** Body images load lazily and decode off the main thread (articles can hold many). */
 const BODY: Config = {
   nodes: {
+    // The page title is the only H1: body headings shift down one level ("#" becomes H2, "##" H3).
+    heading: {
+      render: "h2",
+      children: ["inline"],
+      attributes: { id: { type: String }, level: { type: Number, required: true } },
+      transform: (node, config) =>
+        new Tag(
+          `h${Math.max(2, Math.min(6, (Number(node.attributes.level) || 1) + 1))}`,
+          node.transformAttributes(config).id ? { id: node.transformAttributes(config).id } : {},
+          node.transformChildren(config),
+        ),
+    },
     // A table scrolls sideways inside its own box on a narrow screen instead of widening the page.
     table: {
       render: "table",
