@@ -15,7 +15,7 @@ export const SITE_COPY = withOverrides("site", {
     legalCity: "Muscat, Oman",
     founder: "Mohammadreza Zakeri",
     founderTitle: "Founder & CEO",
-    phone: "+968 7171 3238",
+    phone: "+968 7171 3260",
     email: "zakeri@omanai.tech",
     registeredAddress: "Murtafaat Al Matar, Al Seeb, Muscat, P.O. Box 85, P.C. 121",
     office: {

@@ -7,7 +7,7 @@
 - **Business name:** IDRAK AI Solutions
 - **Category (primary):** Software company · **Additional:** Website designer, Marketing agency, Video production service
 - **Location:** آدرس واقعی دفتر در مسقط (برای تأیید، گوگل کارت پستی یا تماس ویدیویی می‌خواهد). اگر دفتر ثابت نیست: «Service-area business» با مناطق Muscat, Seeb, Sohar, Salalah, Nizwa.
-- **Phone:** +968 7171 3238 · **Website:** https://omanai.tech · **Hours:** ساعت کاری واقعی را وارد کن.
+- **Phone:** +968 7171 3260 · **Website:** https://omanai.tech · **Hours:** ساعت کاری واقعی را وارد کن.
 - **Description (EN, ≤750):**
   IDRAK AI Solutions is a Muscat-based software and AI company. We build custom business software, CRM systems and dashboards, automate operations with AI, and set up WhatsApp AI assistants that answer, qualify and follow up customers in Arabic and English. We also produce AI videos, manage content and social media, design websites and run SEO and GEO for businesses in Oman. Ready-made products: a construction supervision reporting system and a clinic CRM with a WhatsApp booking assistant. We start from the business problem, not the technology.
 - **Description (AR):**
