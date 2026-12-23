@@ -13,7 +13,7 @@ const en = {
   },
   overview: {
     eyebrow: "What we do",
-    title: "Nine Services. One Goal: Real Business Value.",
+    title: "Ten Services. One Goal: Real Business Value.",
     intro:
       "Different business challenges require different solutions. Our services cover operations, customer acquisition, brand communication and digital visibility.",
     cards: [
@@ -64,6 +64,12 @@ const en = {
         text: "Instagram and Facebook campaigns that bring enquiries to your WhatsApp.",
         cta: "Explore Meta Ads",
         href: "/services/meta-ads",
+      },
+      {
+        title: "Lead Generation",
+        text: "Medical Lead Generation: interested patients for your clinic, sent to your WhatsApp.",
+        cta: "Explore Lead Generation",
+        href: "/services/lead-generation",
       },
     ],
   },
@@ -289,6 +295,11 @@ const en = {
         service: "Meta Ads",
         href: "/services/meta-ads",
       },
+      {
+        need: "You run a clinic and want more patient inquiries",
+        service: "Lead Generation",
+        href: "/services/lead-generation",
+      },
     ],
     note: "You do not need to know the technical solution before contacting us. Start with the business challenge.",
     cta: "Tell Us What You Need",
@@ -349,7 +360,7 @@ const ar: ServicesCopy = {
   },
   overview: {
     eyebrow: "ماذا نقدّم",
-    title: "تسع خدمات، وهدف واحد: قيمة حقيقية لعملك.",
+    title: "عشر خدمات، وهدف واحد: قيمة حقيقية لعملك.",
     intro:
       "التحديات المختلفة تحتاج إلى حلول مختلفة. تغطي خدماتنا العمليات، واستقطاب العملاء، والتواصل مع العلامة، والظهور الرقمي.",
     cards: [
@@ -400,6 +411,12 @@ const ar: ServicesCopy = {
         text: "حملات إنستغرام وفيسبوك تجلب الاستفسارات إلى واتساب.",
         cta: "استكشف إعلانات ميتا",
         href: "/services/meta-ads",
+      },
+      {
+        title: "توليد العملاء المحتملين",
+        text: "استقطاب المرضى للعيادات: مهتمون يراسلون عيادتك على واتساب.",
+        cta: "استكشف الخدمة",
+        href: "/services/lead-generation",
       },
     ],
   },
@@ -603,6 +620,11 @@ const ar: ServicesCopy = {
         need: "تروّج منشوراتك ولا تصلك استفسارات كافية",
         service: "إعلانات ميتا",
         href: "/services/meta-ads",
+      },
+      {
+        need: "لديك عيادة وتريد استفسارات مرضى أكثر",
+        service: "توليد العملاء المحتملين",
+        href: "/services/lead-generation",
       },
     ],
     note: "لست بحاجة إلى معرفة الحل التقني قبل التواصل معنا. ابدأ من تحدي عملك.",

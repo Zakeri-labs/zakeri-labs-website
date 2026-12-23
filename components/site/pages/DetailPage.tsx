@@ -13,6 +13,7 @@ import {
   Steps,
   Visual,
 } from "@/components/site/blocks";
+import { LeadPackages } from "@/components/site/LeadPackages";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
 import { Packages } from "@/components/site/PortfolioSales";
 import { COMMON } from "@/lib/content/common";
@@ -113,7 +114,9 @@ export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) 
       {/* ---------- Offer ---------- */}
       <Section tone={tone()} className={pad}>
         <SectionHeading eyebrow={d.offer.eyebrow} title={d.offer.title} intro={d.offer.intro} />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`mt-12 grid gap-4 sm:grid-cols-2 ${d.offer.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+        >
           {d.offer.items.map((item) => (
             <Reveal key={item.title} className="card-surface h-full p-6">
               <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
@@ -149,6 +152,10 @@ export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) 
             {t.packagesLinks.prices}
           </Cta>
         </Section>
+      )}
+
+      {entry.slug === "lead-generation" && (
+        <LeadPackages lang={lang} contactHref={contactHref} tone={tone()} />
       )}
 
       {/* ---------- Process ---------- */}

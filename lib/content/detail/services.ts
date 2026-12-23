@@ -1,9 +1,10 @@
 /**
- * The 9 standalone service pages of Sajjad's architecture (/services/<slug>), in menu order.
+ * The 10 standalone service pages of Sajjad's architecture (/services/<slug>), in menu order.
  * Keywords per page come from a light Oman/GCC search (Nov 2026); Arabic is written for Gulf
- * buyers, not translated. No stats, clients or guarantees (prices only on /prices and the content packages): commercial answers follow
+ * buyers, not translated. No stats, clients or guarantees (prices only on /prices, the content packages and the patient lead packages): commercial answers follow
  * how.ts ("scope before price", pilot / defined project / ongoing partnership).
  */
+import { LEAD_GEN } from "./lead-generation";
 import { META_ADS } from "./meta-ads";
 import type { DetailEntry } from "./types";
 
@@ -2624,4 +2625,6 @@ export const SERVICE_PAGES: DetailEntry[] = [
   },
   // 9 ───────────────────────────────────────────── Meta Ads (Zakeri, 29 Nov 2026)
   META_ADS,
+  // 10 ──────────────────────────────────────────── Lead Generation (Zakeri, 23 Dec 2026)
+  LEAD_GEN,
 ];

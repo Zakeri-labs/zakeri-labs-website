@@ -100,6 +100,11 @@ const en = {
         area: "Meta Ads",
         href: "/services/meta-ads",
       },
+      {
+        problem: "Your clinic needs more patient inquiries",
+        area: "Lead Generation",
+        href: "/services/lead-generation",
+      },
     ],
     note: "You do not need to choose the right service yourself. Tell us the problem and we can help identify the right starting point.",
   },
@@ -235,6 +240,11 @@ const ar: ContactCopy = {
         problem: "إعلاناتك أو منشوراتك المروَّجة لا تجلب استفسارات كافية",
         area: "إعلانات ميتا",
         href: "/services/meta-ads",
+      },
+      {
+        problem: "عيادتك تحتاج إلى استفسارات مرضى أكثر",
+        area: "توليد العملاء المحتملين",
+        href: "/services/lead-generation",
       },
     ],
     note: "لست بحاجة إلى اختيار الخدمة المناسبة بنفسك. أخبرنا بالمشكلة وسنساعدك على تحديد نقطة البداية الصحيحة.",

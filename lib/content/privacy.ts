@@ -13,7 +13,7 @@ const en = {
       p: [
         "Information you give us: your name, phone or WhatsApp number, email address, company name, business size, the challenges you describe and any other details you share through our contact form, AI assistant, WhatsApp, email or phone.",
         "Messages: when you chat with us on WhatsApp or with the AI assistant on this website, we receive the content of those messages.",
-        "Usage data: if analytics is enabled, standard technical data such as pages visited, device and browser type, approximate location and referral source, collected through Google Analytics cookies.",
+        "Usage data: if analytics is enabled, standard technical data such as pages visited, device and browser type, approximate location and referral source, collected through Google Analytics cookies. Where enabled, Microsoft Clarity also records how pages are used (clicks, scrolling and session replays, with typed text masked).",
       ],
     },
     {
@@ -35,7 +35,7 @@ const en = {
     {
       h: "Service providers",
       p: [
-        "We share data only with providers that help us run this website and our services, and only as needed: website hosting (Vercel), email delivery for contact-form submissions (Resend), AI model providers that generate the assistant's replies (through Vercel AI Gateway), analytics (Google Analytics) and WhatsApp (Meta). These providers may process data outside Oman under their own safeguards.",
+        "We share data only with providers that help us run this website and our services, and only as needed: website hosting (Vercel), email delivery for contact-form submissions (Resend), AI model providers that generate the assistant's replies (through Vercel AI Gateway), analytics (Google Analytics, Microsoft Clarity) and WhatsApp (Meta). These providers may process data outside Oman under their own safeguards.",
       ],
     },
     {
@@ -59,7 +59,7 @@ const en = {
     {
       h: "Cookies",
       p: [
-        "This website uses only the cookies needed for it to work and, where enabled, Google Analytics cookies. You can block or delete cookies in your browser settings.",
+        "This website uses only the cookies needed for it to work and, where enabled, Google Analytics and Microsoft Clarity cookies. You can block or delete cookies in your browser settings.",
         "One first-party cookie (idrak_attr, kept for 90 days) remembers how you first reached the site: the first page you opened, the referring website and any campaign tags in the link. It is not shared with third parties. If you send us an enquiry, this information is saved with your enquiry in our customer system so we know which channel it came from.",
       ],
     },
@@ -93,7 +93,7 @@ const ar: typeof en = {
       p: [
         "المعلومات التي تقدّمها لنا: الاسم ورقم الهاتف أو واتساب والبريد الإلكتروني واسم الشركة وحجمها والتحديات التي تصفها وأي تفاصيل أخرى تشاركها عبر نموذج التواصل أو المساعد الذكي أو واتساب أو البريد أو الهاتف.",
         "الرسائل: عند محادثتنا عبر واتساب أو مع المساعد الذكي في هذا الموقع، نستلم محتوى تلك الرسائل.",
-        "بيانات الاستخدام: عند تفعيل التحليلات، بيانات تقنية معتادة مثل الصفحات التي زرتها ونوع الجهاز والمتصفح والموقع التقريبي ومصدر الزيارة، تُجمع عبر ملفات تعريف الارتباط الخاصة بـ Google Analytics.",
+        "بيانات الاستخدام: عند تفعيل التحليلات، بيانات تقنية معتادة مثل الصفحات التي زرتها ونوع الجهاز والمتصفح والموقع التقريبي ومصدر الزيارة، تُجمع عبر ملفات تعريف الارتباط الخاصة بـ Google Analytics. وعند التفعيل، يسجّل Microsoft Clarity أيضاً طريقة استخدام الصفحات (النقرات والتمرير وإعادة عرض الجلسات، مع إخفاء النص المكتوب).",
       ],
     },
     {
@@ -115,7 +115,7 @@ const ar: typeof en = {
     {
       h: "مزوّدو الخدمات",
       p: [
-        "نشارك البيانات فقط مع مزوّدين يساعدوننا في تشغيل الموقع وخدماتنا وبالقدر اللازم: استضافة الموقع (Vercel)، وإرسال رسائل نموذج التواصل (Resend)، ومزوّدو نماذج الذكاء الاصطناعي لردود المساعد (عبر Vercel AI Gateway)، والتحليلات (Google Analytics)، وواتساب (Meta). قد تتم معالجة البيانات خارج عُمان وفق ضمانات هؤلاء المزوّدين.",
+        "نشارك البيانات فقط مع مزوّدين يساعدوننا في تشغيل الموقع وخدماتنا وبالقدر اللازم: استضافة الموقع (Vercel)، وإرسال رسائل نموذج التواصل (Resend)، ومزوّدو نماذج الذكاء الاصطناعي لردود المساعد (عبر Vercel AI Gateway)، والتحليلات (Google Analytics وMicrosoft Clarity)، وواتساب (Meta). قد تتم معالجة البيانات خارج عُمان وفق ضمانات هؤلاء المزوّدين.",
       ],
     },
     {
@@ -139,7 +139,7 @@ const ar: typeof en = {
     {
       h: "ملفات تعريف الارتباط",
       p: [
-        "يستخدم هذا الموقع فقط الملفات اللازمة لعمله، وعند التفعيل ملفات Google Analytics. يمكنك حظرها أو حذفها من إعدادات المتصفح.",
+        "يستخدم هذا الموقع فقط الملفات اللازمة لعمله، وعند التفعيل ملفات Google Analytics وMicrosoft Clarity. يمكنك حظرها أو حذفها من إعدادات المتصفح.",
         "يحفظ ملف واحد تابع للموقع نفسه (idrak_attr، لمدة 90 يوماً) كيف وصلت إلى الموقع أول مرة: أول صفحة فتحتها، والموقع الذي أحالك، وأي وسوم حملة في الرابط. لا نشاركه مع أي طرف ثالث. وإذا أرسلت لنا استفساراً، تُحفظ هذه المعلومات مع استفسارك في نظام العملاء لدينا لنعرف من أي قناة جاء.",
       ],
     },

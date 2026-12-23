@@ -290,6 +290,7 @@ export const INDUSTRY_PAGES: DetailEntry[] = [
     related: {
       products: ["clinic-crm-whatsapp-assistant"],
       services: [
+        "lead-generation",
         "whatsapp-ai-automation",
         "custom-software-development",
         "ai-business-automation",

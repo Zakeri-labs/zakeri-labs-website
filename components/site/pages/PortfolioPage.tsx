@@ -60,8 +60,14 @@ function FrameCover({ src }: { src: string }) {
     const el = box.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting));
-    io.observe(el);
-    return () => io.disconnect();
+    // video bytes wait for the page's own load, so they never compete with the covers and scripts
+    const start = () => io.observe(el);
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      io.disconnect();
+    };
   }, []);
   return (
     <span ref={box} aria-hidden className="pointer-events-none absolute inset-0">
@@ -101,6 +107,7 @@ function Tile({ v, onPlay, eager }: { v: PublicVideo; onPlay: () => void; eager:
           alt=""
           fill
           priority={eager}
+          fetchPriority={eager ? "high" : undefined}
           sizes="(min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, calc(50vw - 22px)"
           className="object-cover transition duration-500 group-hover:scale-[1.05] motion-reduce:transition-none"
         />
@@ -570,7 +577,7 @@ export function PortfolioPage({
             >
               {shown.map((v, i) => (
                 <li key={v.id}>
-                  <Tile v={v} onPlay={() => show(v)} eager={!initial && i < 2} />
+                  <Tile v={v} onPlay={() => show(v)} eager={!initial && i < 4} />
                 </li>
               ))}
             </ul>
