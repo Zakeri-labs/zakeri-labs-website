@@ -2,9 +2,13 @@
 // instead of downloading the video. Dry run by default; --apply uploads (writes to production).
 //   VIDEOS_API_TOKEN=... node scripts/backfill-posters.mjs [--apply]
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
+// sharp comes with Next; not every ffmpeg build can write WebP
+const sharp = createRequire(import.meta.resolve("next/package.json"))("sharp");
 
 const BASE = process.env.SITE_URL || "https://omanai.tech";
 const apply = process.argv.includes("--apply");
@@ -17,7 +21,7 @@ async function api(path, init) {
 }
 
 async function cover(v) {
-  const out = join(dir, `${v.id}.webp`);
+  const out = join(dir, `${v.id}.png`);
   execFileSync("render-one", [
     "ffmpeg",
     "-v",
@@ -30,11 +34,9 @@ async function cover(v) {
     v.storage_path,
     "-frames:v",
     "1",
-    "-quality",
-    "80",
     out,
   ]);
-  const body = readFileSync(out);
+  const body = await sharp(out).webp({ quality: 80 }).toBuffer();
   console.log(v.code ?? v.id, `${Math.round(body.length / 1024)} KB`);
   if (!apply) return;
   const up = await api("/api/videos/upload-url", {
