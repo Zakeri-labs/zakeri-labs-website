@@ -222,6 +222,8 @@ export function AiAgent() {
           ref={panel}
           role="dialog"
           aria-label={a.title}
+          // visitors type health and business details here: never in a Clarity recording
+          data-clarity-mask="True"
           className="fixed bottom-20 end-4 z-50 flex h-[min(640px,calc(100dvh-7rem))] w-[min(420px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f26]/95 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8)] backdrop-blur-xl lg:bottom-6 lg:end-6"
         >
           <div className="relative flex items-center gap-3 border-b border-white/10 px-5 py-4">

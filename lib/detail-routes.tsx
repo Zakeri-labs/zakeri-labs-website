@@ -1,3 +1,4 @@
+import { PATIENT_PACKAGES } from "@/lib/content/detail/lead-generation";
 import { loadSiteContent } from "@/lib/content/live";
 import { pageMeta } from "@/lib/content/overrides";
 import { Fragment } from "react";
@@ -67,6 +68,17 @@ function mainJsonLd(e: DetailEntry, lang: Lang) {
     serviceType: d.name,
     provider: ORG,
     areaServed: oman(),
+    ...(e.slug === "lead-generation"
+      ? {
+          offers: PATIENT_PACKAGES.map((p) => ({
+            "@type": "Offer",
+            name: `${p.patients} patient inquiries`,
+            price: p.omr,
+            priceCurrency: "OMR",
+            url,
+          })),
+        }
+      : {}),
     ...(e.kind === "industries" ? { audience: { "@type": "BusinessAudience", name: d.name } } : {}),
   };
 }

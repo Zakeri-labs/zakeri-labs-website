@@ -41,7 +41,7 @@ const en = {
   },
   solutions: {
     eyebrow: "Our solutions",
-    title: "One team. Nine services. Real business value.",
+    title: "One team. Ten services. Real business value.",
     intro:
       "We start with the business need, then choose the right mix of AI, automation, content and digital tools.",
     more: "Explore all solutions",
@@ -152,6 +152,16 @@ const en = {
         points: ["Click-to-WhatsApp campaigns", "Weekly optimisation", "Clear monthly review"],
         cta: "Explore Meta Ads",
         href: "/services/meta-ads",
+        image: "content",
+      },
+      {
+        key: "leads",
+        label: "Lead Generation",
+        title: "Medical Lead Generation for clinics.",
+        text: "We run ads for your clinic and interested patients message you on WhatsApp. You buy a set number of inquiries.",
+        points: ["Packages from 50 OMR", "Inquiries on WhatsApp", "Free consultation"],
+        cta: "Explore Lead Generation",
+        href: "/services/lead-generation",
         image: "content",
       },
     ],
@@ -294,7 +304,7 @@ const ar: HomeCopy = {
   },
   solutions: {
     eyebrow: "حلولنا",
-    title: "فريق واحد. تسع خدمات. قيمة حقيقية لعملك.",
+    title: "فريق واحد. عشر خدمات. قيمة حقيقية لعملك.",
     intro:
       "نبدأ من حاجة العمل، ثم نختار المزيج المناسب من الذكاء الاصطناعي والأتمتة والمحتوى والأدوات الرقمية.",
     more: "استكشف جميع الحلول",
@@ -405,6 +415,16 @@ const ar: HomeCopy = {
         points: ["حملات تفتح المحادثة على واتساب", "تحسين أسبوعي", "مراجعة شهرية واضحة"],
         cta: "استكشف إعلانات ميتا",
         href: "/services/meta-ads",
+        image: "content",
+      },
+      {
+        key: "leads",
+        label: "توليد العملاء",
+        title: "استقطاب المرضى للعيادات.",
+        text: "ندير إعلانات عيادتك فيراسلك المهتمون على واتساب، وتشتري عدداً محدداً من الاستفسارات.",
+        points: ["باقات تبدأ من 50 ر.ع", "الاستفسارات على واتساب", "استشارة مجانية"],
+        cta: "استكشف الخدمة",
+        href: "/services/lead-generation",
         image: "content",
       },
     ],

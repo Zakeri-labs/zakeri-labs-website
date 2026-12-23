@@ -61,7 +61,11 @@ export async function SiteShell({ lang, children }: { lang: Lang; children: Reac
       <head>
         {/* Flags JS before first paint so [data-reveal] content only hides when it can be revealed. */}
         <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+          dangerouslySetInnerHTML={{
+            // dataLayer exists before GTM arrives (lazyOnload), so no early event is lost
+            __html:
+              "document.documentElement.classList.add('js');window.dataLayer=window.dataLayer||[]",
+          }}
         />
       </head>
       <body>
@@ -92,7 +96,7 @@ export async function SiteShell({ lang, children }: { lang: Lang; children: Reac
         {jsonLdScript(getOrganizationJsonLd(lang))}
         {jsonLdScript(getWebSiteJsonLd(lang))}
         {GTM_ID && (
-          <Script id="gtm" strategy="afterInteractive">
+          <Script id="gtm" strategy="lazyOnload">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
           </Script>
         )}

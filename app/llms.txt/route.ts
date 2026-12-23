@@ -1,5 +1,6 @@
 import { getPublishedArticles } from "@/lib/articles";
 import { DETAIL_PAGES, type DetailKind } from "@/lib/content/detail";
+import { PATIENT_PACKAGES } from "@/lib/content/detail/lead-generation";
 import { loadSiteContent } from "@/lib/content/live";
 import { PORTFOLIO } from "@/lib/content/portfolio";
 import { SITE_COPY } from "@/lib/content/site-info";
@@ -29,7 +30,7 @@ export async function GET() {
     `# ${SITE.name}`,
     `> ${fill(SITE_COPY.en.llmsIntro)}`,
     `Office: ${SITE.office.address.en} (map: ${SITE.office.mapUrl}). Hours: ${SITE.office.hours.en}.`,
-    `Contact: ${SITE.phone} (WhatsApp), ${SITE.email}, ${SITE.url}/contact. Monthly content packages (social media videos): ${PORTFOLIO.en.packages.items.map((x) => `${x.name} ${x.price} OMR`).join(", ")} a month, details at ${SITE.url}/portfolio#packages. Other work is priced by scope.`,
+    `Contact: ${SITE.phone} (WhatsApp), ${SITE.email}, ${SITE.url}/contact. Monthly content packages (social media videos): ${PORTFOLIO.en.packages.items.map((x) => `${x.name} ${x.price} OMR`).join(", ")} a month, details at ${SITE.url}/portfolio#packages. Medical Lead Generation packages for clinics: ${PATIENT_PACKAGES.map((p) => `${p.patients} patient inquiries ${p.omr} OMR`).join(", ")}, details at ${SITE.url}/services/lead-generation. Other work is priced by scope.`,
     section("services", "Services"),
     section("products", "Products"),
     section("industries", "Industries"),

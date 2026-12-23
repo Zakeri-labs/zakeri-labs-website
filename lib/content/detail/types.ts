@@ -17,7 +17,8 @@ export type ServiceSlug =
   | "content-social-media"
   | "web-design"
   | "seo-geo"
-  | "meta-ads";
+  | "meta-ads"
+  | "lead-generation";
 
 export type ProductSlug = "construction-supervision-reporting" | "clinic-crm-whatsapp-assistant";
 

@@ -8,6 +8,7 @@ import {
   Layers,
   Megaphone,
   Target,
+  UserPlus,
   MessageCircle,
   Search,
   Sparkles,
@@ -58,6 +59,7 @@ const ICONS: Record<string, typeof Sparkles> = {
   "web-design": Globe,
   "seo-geo": Search,
   "meta-ads": Target,
+  "lead-generation": UserPlus,
 };
 
 function LegacyHashRedirect() {
