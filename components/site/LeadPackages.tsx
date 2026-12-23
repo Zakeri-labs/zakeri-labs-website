@@ -14,7 +14,7 @@ const COPY = {
     eyebrow: "Medical Lead Generation",
     title: "Choose Your Patient Package.",
     intro:
-      "A set number of real patient inquiries (WhatsApp contacts). The bigger the package, the lower the cost per inquiry.",
+      "A set number of real patient inquiries (WhatsApp contacts). The bigger the package, the lower our fee per inquiry. The ad budget paid to Meta is separate.",
     patients: "patient inquiries",
     each: "OMR per inquiry",
     currency: "OMR",
@@ -31,7 +31,7 @@ const COPY = {
     eyebrow: "استقطاب المرضى للعيادات",
     title: "اختر باقة المرضى.",
     intro:
-      "عدد محدد من استفسارات المرضى الحقيقية (تواصل عبر واتساب). كلما كبرت الباقة قلّت تكلفة الاستفسار.",
+      "عدد محدد من استفسارات المرضى الحقيقية (تواصل عبر واتساب). كلما كبرت الباقة قلّت أتعابنا لكل استفسار. ميزانية الإعلان المدفوعة لميتا منفصلة.",
     patients: "استفسار مريض",
     each: "ر.ع لكل استفسار",
     currency: "ر.ع",

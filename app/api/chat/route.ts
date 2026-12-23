@@ -55,7 +55,7 @@ READY-MADE PRODUCTS:
 HOW WE WORK: ${h.approach.steps.map((x) => `${x.title}: ${x.text}`).join(" ")}
 Ways to start: ${h.ways.items.map((x) => `${x.title} — ${x.text}`).join(" ")}
 Pricing: ${h.pricing.paragraphs.join(" ")} Software, automation and AI projects have no fixed public price list.
-MEDICAL LEAD GENERATION PACKAGES (fixed prices, /services/lead-generation): ${PATIENT_PACKAGES.map((p) => `${p.patients} patient inquiries for ${p.omr} OMR`).join(", ")}.
+MEDICAL LEAD GENERATION PACKAGES (fixed fees, Meta ad budget paid separately and not included, /services/lead-generation): ${PATIENT_PACKAGES.map((p) => `${p.patients} patient inquiries for ${p.omr} OMR`).join(", ")}.
 CONTENT PACKAGES (monthly, fixed public prices; full list at /portfolio#packages): ${PORTFOLIO.en.packages.items.map((x, i) => `${x.name} (Arabic: ${PORTFOLIO.ar.packages.items[i].name}) ${x.price} OMR a month: ${x.features.join(", ")}`).join(". ")}.
 Office hours: ${SITE.office.hours.en}.
 FAQ: ${s.faq.items.map((f) => `Q: ${f.q} A: ${f.a}`).join(" ")}
