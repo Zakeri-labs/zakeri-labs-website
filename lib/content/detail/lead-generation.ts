@@ -95,7 +95,10 @@ export const LEAD_GEN: DetailEntry = {
       title: "What Your Clinic Gets.",
       items: [
         { title: "A known number", text: "A set number of patient inquiries per package." },
-        { title: "A known cost", text: "From 1.000 OMR down to 0.500 OMR per inquiry." },
+        {
+          title: "A known fee",
+          text: "Our fee is from 1.000 OMR down to 0.500 OMR per inquiry; ad budget is separate.",
+        },
         { title: "One inbox", text: "Inquiries arrive where patients already talk: WhatsApp." },
         { title: "A tailored plan", text: "The campaign is planned around your clinic." },
       ],
@@ -107,7 +110,7 @@ export const LEAD_GEN: DetailEntry = {
       },
       {
         q: "How much does medical lead generation cost in Oman?",
-        a: "IDRAK's patient packages are: 50 inquiries for 50 OMR, 125 for 100 OMR, 320 for 200 OMR, 500 for 300 OMR and 1,000 for 500 OMR.",
+        a: "IDRAK's patient packages are: 50 inquiries for 50 OMR, 125 for 100 OMR, 320 for 200 OMR, 500 for 300 OMR and 1,000 for 500 OMR. The ad budget paid to Meta is separate and not included.",
       },
       {
         q: "What counts as a patient inquiry?",
@@ -197,7 +200,10 @@ export const LEAD_GEN: DetailEntry = {
       title: "ما تحصل عليه عيادتك.",
       items: [
         { title: "عدد معروف", text: "عدد محدد من استفسارات المرضى في كل باقة." },
-        { title: "تكلفة معروفة", text: "من 1.000 إلى 0.500 ر.ع لكل استفسار." },
+        {
+          title: "أتعاب معروفة",
+          text: "أتعابنا من 1.000 إلى 0.500 ر.ع لكل استفسار، وميزانية الإعلان منفصلة.",
+        },
         { title: "صندوق واحد", text: "تصل الاستفسارات حيث يتحدث المرضى أصلاً: واتساب." },
         { title: "خطة مخصّصة", text: "تُخطَّط الحملة حسب عيادتك." },
       ],
@@ -209,7 +215,7 @@ export const LEAD_GEN: DetailEntry = {
       },
       {
         q: "كم تكلفة استقطاب المرضى في عُمان؟",
-        a: "باقات إدراك: 50 استفساراً بـ 50 ر.ع، و125 بـ 100 ر.ع، و320 بـ 200 ر.ع، و500 بـ 300 ر.ع، و1000 بـ 500 ر.ع.",
+        a: "باقات إدراك: 50 استفساراً بـ 50 ر.ع، و125 بـ 100 ر.ع، و320 بـ 200 ر.ع، و500 بـ 300 ر.ع، و1000 بـ 500 ر.ع. ميزانية الإعلان المدفوعة لميتا منفصلة وغير مشمولة.",
       },
       {
         q: "ما الذي يُحتسب استفسار مريض؟",
