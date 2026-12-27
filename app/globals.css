@@ -226,3 +226,29 @@
 :lang(ar) :is(h1, h2) {
   line-height: 1.3;
 }
+
+/* Links in an article's text: an underline that fills in on hover; links to other sites carry a small arrow. */
+.article-body :is(p, li, td) a {
+  color: var(--cyan);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  padding: 0.05em 0.1em;
+  background: linear-gradient(rgb(45 226 211 / 0.16), rgb(45 226 211 / 0.16)) 0 100% / 100% 2px
+    no-repeat;
+  transition: background-size 0.25s ease;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.article-body :is(p, li, td) a:hover {
+  background-size: 100% 100%;
+}
+.article-body :is(p, li, td) a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.article-body a[data-external]::after {
+  content: "↗" / "";
+  margin-inline-start: 0.2em;
+  font-size: 0.75em;
+}

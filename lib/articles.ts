@@ -1,9 +1,10 @@
 import "server-only";
 
-import Markdoc, { Tag, type Config, type Node } from "@markdoc/markdoc";
+import Markdoc, { Tag, type Config, type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import { cache } from "react";
 
-import type { Lang } from "@/lib/locales";
+import { sitePath } from "@/lib/article-links";
+import { localizePathname, type Lang } from "@/lib/locales";
 
 /**
  * Articles live in the CRM Supabase, table site_articles (schema: supabase/migrations), written by
@@ -98,25 +99,64 @@ export const getPublishedArticles = async () =>
 export const findArticle = async (slug: string) =>
   (await getArticles()).find((a) => a.slug === slug);
 
-/** Markdoc body → renderable tree (headings, lists, links, bold, images, tables). */
-/** Body images load lazily and decode off the main thread (articles can hold many). */
-const BODY: Config = {
+/** Every link target in a body, for finding related articles. */
+export function bodyLinks(body: Node): string[] {
+  const out: string[] = [];
+  for (const n of body.walk())
+    if (n.type === "link" && typeof n.attributes.href === "string") out.push(n.attributes.href);
+  return out;
+}
+
+const isTag = (n: RenderableTreeNode, name?: string): n is Tag =>
+  Tag.isTag(n) && (!name || n.name === name);
+
+/**
+ * Markdoc body → renderable tree. `ArticleImage` and `ReadNext` are React components the page passes in.
+ * `shift` moves the headings so the top one in the body is H2 (the page title is the only H1): the admin
+ * writes "#" or "##" as the first level, the panel always "##".
+ */
+const bodyConfig = (lang: Lang, shift: number): Config => ({
   nodes: {
-    // The page title is the only H1: body headings shift down one level ("#" becomes H2, "##" H3).
     heading: {
-      render: "h2",
       children: ["inline"],
       attributes: { id: { type: String }, level: { type: Number, required: true } },
-      transform: (node, config) =>
-        new Tag(
-          `h${Math.max(2, Math.min(6, (Number(node.attributes.level) || 1) + 1))}`,
-          node.transformAttributes(config).id ? { id: node.transformAttributes(config).id } : {},
+      transform: (node, config) => {
+        const { id } = node.transformAttributes(config);
+        const level = Math.max(2, Math.min(6, (Number(node.attributes.level) || 1) + shift));
+        return new Tag(`h${level}`, id ? { id } : {}, node.transformChildren(config));
+      },
+    },
+    // An image on its own line is a block, not a paragraph.
+    paragraph: {
+      transform: (node, config) => {
+        const children = node.transformChildren(config);
+        return children.length === 1 && isTag(children[0], "ArticleImage")
+          ? children[0]
+          : new Tag("p", {}, children);
+      },
+    },
+    // Links to this site stay in the reader's language and in the tab; the others open a new one.
+    link: {
+      attributes: { href: { type: String, required: true }, title: { type: String } },
+      transform: (node, config) => {
+        const { href = "", title } = node.transformAttributes(config);
+        const path = sitePath(String(href));
+        return new Tag(
+          "a",
+          {
+            ...(title ? { title } : {}),
+            ...(path
+              ? { href: localizePathname(path, lang) }
+              : /^https?:/i.test(String(href))
+                ? { href, target: "_blank", rel: "noopener", "data-external": "" }
+                : { href }),
+          },
           node.transformChildren(config),
-        ),
+        );
+      },
     },
     // A table scrolls sideways inside its own box on a narrow screen instead of widening the page.
     table: {
-      render: "table",
       children: ["thead", "tbody", "tr", "th", "td"],
       transform: (node, config) =>
         new Tag("div", { class: "article-table" }, [
@@ -125,12 +165,20 @@ const BODY: Config = {
     },
     image: {
       attributes: { src: { type: String }, alt: { type: String }, title: { type: String } },
-      transform: (node, config) =>
-        new Tag("img", { ...node.transformAttributes(config), loading: "lazy", decoding: "async" }),
+      transform: (node, config) => new Tag("ArticleImage", node.transformAttributes(config)),
     },
   },
-};
+});
 
-export function renderBody(body: Node) {
-  return Markdoc.transform(body, BODY);
+/** `readNext`: put the ReadNext card before the section in the middle of an article with 4+ sections. */
+export function renderBody(body: Node, lang: Lang, readNext = false): RenderableTreeNode {
+  const levels = [...body.walk()]
+    .filter((n) => n.type === "heading")
+    .map((n) => Number(n.attributes.level) || 1);
+  const tree = Markdoc.transform(body, bodyConfig(lang, 2 - Math.min(2, ...levels)));
+  if (readNext && isTag(tree)) {
+    const at = tree.children.flatMap((c, i) => (isTag(c, "h2") ? [i] : []));
+    if (at.length >= 4) tree.children.splice(at[Math.floor(at.length / 2)], 0, new Tag("ReadNext"));
+  }
+  return tree;
 }
