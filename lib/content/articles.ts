@@ -14,6 +14,8 @@ export const ARTICLES_COPY = withOverrides("articles", {
     read: "Read article",
     titleSuffix: " | IDRAK",
     related: "Related",
+    keepReading: "Keep reading",
+    readNext: "Read next",
     draft: "Draft outline for review. Not published.",
     metaTitle: "Articles | IDRAK AI Solutions Oman",
     metaDescription:
@@ -31,6 +33,8 @@ export const ARTICLES_COPY = withOverrides("articles", {
     read: "اقرأ المقال",
     titleSuffix: " | IDRAK",
     related: "ذو صلة",
+    keepReading: "تابع القراءة",
+    readNext: "اقرأ أيضاً",
     draft: "مخطط مسودة للمراجعة. غير منشور.",
     metaTitle: "المقالات | إدراك للحلول الذكية عُمان",
     metaDescription:

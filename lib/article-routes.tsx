@@ -2,7 +2,14 @@ import { loadSiteContent } from "@/lib/content/live";
 import { notFound } from "next/navigation";
 
 import { ArticlesList, ArticleView, ARTICLES_COPY } from "@/components/site/pages/ArticlePages";
-import { findArticle, getArticles, getPublishedArticles } from "@/lib/articles";
+import { relatedSlugs } from "@/lib/article-links";
+import {
+  type Article,
+  bodyLinks,
+  findArticle,
+  getArticles,
+  getPublishedArticles,
+} from "@/lib/articles";
 import { isLocalizedLang, type Lang } from "@/lib/locales";
 import { buildMetadata } from "@/lib/seo";
 
@@ -13,6 +20,20 @@ async function resolve({ params }: LangParams): Promise<{ lang: Lang; slug?: str
   const { lang = "en", slug } = await params;
   if (lang !== "en" && !isLocalizedLang(lang)) notFound();
   return { lang: lang as Lang, slug };
+}
+
+/** The published articles closest to this one, best first. */
+async function relatedTo(article: Article, count: number): Promise<Article[]> {
+  const published = await getPublishedArticles();
+  const input = (a: Article) => ({
+    slug: a.slug,
+    title: a.en.title,
+    date: a.date,
+    links: bodyLinks(a.en.body),
+  });
+  return relatedSlugs(input(article), published.map(input), count).map(
+    (slug) => published.find((a) => a.slug === slug)!,
+  );
 }
 
 /** /articles and /ar/articles. Noindex until something is published. */
@@ -56,6 +77,6 @@ export const articleRoute = {
     const { lang, slug } = await resolve(p);
     const a = await findArticle(slug!);
     if (!a) notFound();
-    return <ArticleView article={a} lang={lang} />;
+    return <ArticleView article={a} related={await relatedTo(a, 4)} lang={lang} />;
   },
 };
