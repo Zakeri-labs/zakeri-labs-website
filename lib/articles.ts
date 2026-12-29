@@ -107,6 +107,14 @@ export function bodyLinks(body: Node): string[] {
   return out;
 }
 
+/** Every image in a body, for the sitemap. */
+export function bodyImages(body: Node): string[] {
+  const out: string[] = [];
+  for (const n of body.walk())
+    if (n.type === "image" && typeof n.attributes.src === "string") out.push(n.attributes.src);
+  return out;
+}
+
 const isTag = (n: RenderableTreeNode, name?: string): n is Tag =>
   Tag.isTag(n) && (!name || n.name === name);
 

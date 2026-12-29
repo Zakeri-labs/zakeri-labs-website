@@ -53,6 +53,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // sitemap files at the root (lib/sitemap.ts); a folder name cannot be half dynamic in the App Router
+  async rewrites() {
+    return [{ source: "/sitemap-:group([a-z]+).xml", destination: "/sitemaps/:group.xml" }];
+  },
   async redirects() {
     return [
       // omanai.tech is the SEO host. zakeri.dev keeps serving the site (Zakeri's call), but every
