@@ -31,7 +31,10 @@ export const isSitemapGroup = (s: string): s is SitemapGroup =>
 // a page set to noindex or pointed at another canonical in the admin panel leaves the sitemap
 const listed = (id: string) => !pageMeta(id).noindex && !pageMeta(id).canonical;
 
-const urlsOf = (images: { src: string }[]) => [...new Set(images.map((i) => absoluteUrl(i.src)))];
+// an unparseable src typed into an article body is skipped, not allowed to fail the whole sitemap
+const urlsOf = (images: { src: string }[]) => [
+  ...new Set(images.flatMap((i) => (URL.canParse(i.src, "https://x") ? [absoluteUrl(i.src)] : []))),
+];
 
 /** The main images of a page; client logos and small previews are left out. */
 async function pageImages(id: PublicPage): Promise<string[]> {
