@@ -31,7 +31,7 @@ function useSubmenus(menus: Record<Lang, NavMenus>): Partial<Record<NavPath, Sub
   const map = (list: NavMenus["services"]) =>
     list.map((l) => ({ href: l.href, label: l.name, hint: l.summary }));
   return {
-    "/services": [...map(m.services), { href: "/services", label: c.menu2.allServices }],
+    "/services": [{ href: "/services", label: c.menu2.allServices }, ...map(m.services)],
     "/products": [...map(m.products), { href: "/products", label: c.menu2.allProducts }],
     "/industries": [...map(m.industries), { href: "/industries", label: c.menu2.allIndustries }],
     "/work": [
@@ -81,6 +81,8 @@ function ServicesMega({
   onPick: () => void;
 }) {
   const c = useCopy(COMMON);
+  // a long list gets four columns of names only, so the menu still fits a laptop screen
+  const many = links.length > 12;
   return (
     // not `relative`: the panel spans the header, not the menu item
     <div
@@ -95,6 +97,7 @@ function ServicesMega({
           active ? "bg-secondary text-primary" : "text-foreground/75",
         )}
       >
+        <Sparkles className="h-3.5 w-3.5 text-primary" />
         {c.nav["/services"]}
         <ChevronDown className="h-3.5 w-3.5 opacity-60 transition group-hover:rotate-180 group-focus-within:rotate-180" />
       </Link>
@@ -103,20 +106,20 @@ function ServicesMega({
           <Link
             href="/services"
             onClick={onPick}
-            className="group/all relative flex flex-col justify-end overflow-hidden rounded-2xl bg-brand p-5 text-white"
+            className="group/all sticky top-0 flex min-h-[20rem] flex-col justify-end self-start overflow-hidden rounded-2xl bg-brand p-5 text-white"
           >
             <span
               aria-hidden
               className="absolute -end-10 -top-10 h-40 w-40 rounded-full bg-white/25 blur-3xl"
             />
-            <Sparkles className="h-8 w-8" />
+            <span className="text-4xl font-bold">{links.length}</span>
             <span className="mt-4 text-lg font-bold leading-snug">{c.menu2.allServices}</span>
             <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold">
               {c.menu2.learnMore}
               <ArrowRight className="h-4 w-4" />
             </span>
           </Link>
-          <ul className="grid grid-cols-3 content-start gap-1">
+          <ul className={cn("grid content-start gap-1", many ? "grid-cols-4" : "grid-cols-3")}>
             {links.map((l) => {
               const Icon = serviceIcon(l.href);
               return (
@@ -131,9 +134,11 @@ function ServicesMega({
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold text-foreground">{l.name}</span>
-                      <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted-foreground">
-                        {l.summary}
-                      </span>
+                      {!many && (
+                        <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted-foreground">
+                          {l.summary}
+                        </span>
+                      )}
                     </span>
                   </Link>
                 </li>

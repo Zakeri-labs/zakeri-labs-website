@@ -122,8 +122,8 @@ export function DetailPage({
 
       {d.body && (
         <section className="py-10 lg:py-14">
-          <Container className="max-w-3xl">
-            <div className={PROSE}>
+          <Container>
+            <div className={`max-w-3xl ${PROSE}`}>
               {Markdoc.renderers.react(renderBody(Markdoc.parse(d.body), lang), React, {
                 components: { ArticleImage: () => null },
               })}

@@ -24,7 +24,13 @@ export function Footer({
   const toLinks = (list: NavMenus["services"]) =>
     list.map((l) => ({ href: l.href, label: l.name }));
   const columns = [
-    { title: c.footer.services, links: toLinks(m.services) },
+    {
+      title: c.footer.services,
+      links: [
+        ...toLinks(m.services.slice(0, 8)),
+        { href: "/services", label: c.menu2.allServices },
+      ],
+    },
     { title: c.nav["/industries"], links: toLinks(m.industries) },
     {
       title: c.footer.products,

@@ -55,7 +55,7 @@ export function ServiceCards({
             <LocalizedLink
               href={l.href}
               className={cn(
-                "group card-surface relative flex h-full flex-col overflow-hidden p-6 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-lift)]",
+                "group card-surface relative flex h-full flex-col overflow-hidden p-4 sm:p-6 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-lift)]",
                 big && "border-primary/30 lg:p-8",
               )}
             >
@@ -79,7 +79,12 @@ export function ServiceCards({
               >
                 {l.name}
               </h3>
-              <p className="relative mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+              <p
+                className={cn(
+                  "relative mt-2 flex-1 text-sm leading-relaxed text-muted-foreground",
+                  !big && "line-clamp-2 sm:line-clamp-none",
+                )}
+              >
                 {l.summary}
               </p>
               <span className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
