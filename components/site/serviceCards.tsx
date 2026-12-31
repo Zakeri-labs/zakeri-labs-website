@@ -51,11 +51,11 @@ export function ServiceCards({
         const Icon = serviceIcon(l.href);
         const big = i < featured;
         return (
-          <Reveal key={l.href} delay={Math.min(i, 5) * 0.05} className="h-full lg:col-span-2">
+          <Reveal key={l.href} className="h-full lg:col-span-2">
             <LocalizedLink
               href={l.href}
               className={cn(
-                "group card-surface relative flex h-full flex-col overflow-hidden p-4 sm:p-6 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-lift)]",
+                "group card-surface relative flex h-full flex-col overflow-hidden p-4 sm:p-6 transition hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:border-primary/40 hover:shadow-[var(--shadow-lift)]",
                 big && "border-primary/30 lg:p-8",
               )}
             >
@@ -89,7 +89,7 @@ export function ServiceCards({
               </p>
               <span className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                 {cta}
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1 motion-reduce:group-hover:translate-x-0 motion-reduce:rtl:group-hover:translate-x-0" />
               </span>
             </LocalizedLink>
           </Reveal>
