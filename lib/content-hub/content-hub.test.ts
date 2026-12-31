@@ -71,6 +71,25 @@ describe("content-hub article → Keystatic file", () => {
     assert.ok(f.ar.body.includes("## الأسئلة الشائعة"));
   });
 
+  it("keeps body images stored at a public URL, whether after_heading has ## or not", () => {
+    const stored = new Map([
+      [`${MEDIA}/c.webp`, "https://crm.supabase.co/storage/s/image.webp"],
+      [`${MEDIA}/i.webp`, "https://crm.supabase.co/storage/s/img-1.webp"],
+    ]);
+    for (const after_heading of ["How to start", "## How to start"]) {
+      const f = toArticleFile(
+        { ...article, inline_images: [{ url: `${MEDIA}/i.webp`, alt: "Chat", after_heading }] },
+        { status: "draft", date: "2026-12-31", stored },
+      );
+      assert.ok(
+        f.en.body.includes("![Chat](https://crm.supabase.co/storage/s/img-1.webp)"),
+        after_heading,
+      );
+      assert.ok(f.ar.body.includes("(https://crm.supabase.co/storage/s/img-1.webp)"));
+      assert.ok(!f.en.body.includes("evil.example"));
+    }
+  });
+
   it("drops the H1 only", () => {
     assert.equal(
       toMarkdoc("# T\n\n## A\n\ntext", () => null),
