@@ -272,10 +272,14 @@ export function toArticleFile(
     .map((i) => ({
       url: i.url,
       alt: i.alt?.trim() || "",
-      index: enHeadings.indexOf(norm(i.after_heading)),
+      // The panel may send the heading with or without its "##".
+      index: enHeadings.indexOf(norm(headingText(i.after_heading))),
     }))
     .filter((i) => i.index >= 0);
-  const image = (url: string) => input.stored.get(url) ?? (url.startsWith("/images/") ? url : null);
+  // placeImages writes the stored copy's URL into the body, so that URL passes too.
+  const copies = new Set(input.stored.values());
+  const image = (url: string) =>
+    input.stored.get(url) ?? (copies.has(url) || url.startsWith("/images/") ? url : null);
 
   const copy = (lang: "en" | "ar"): Copy => {
     const src =
