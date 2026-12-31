@@ -15,6 +15,7 @@ const strs = (v: unknown) =>
 const WORDS = {
   en: {
     eyebrow: "IDRAK Services",
+    brand: "IDRAK Oman",
     cta: {
       title: "Let’s talk about your project.",
       text: "Tell us what you need and we will propose the most practical way to start.",
@@ -23,6 +24,7 @@ const WORDS = {
   },
   ar: {
     eyebrow: "خدمات إدراك",
+    brand: "إدراك",
     cta: {
       title: "لنتحدّث عن مشروعك.",
       text: "أخبرنا بما تحتاج، ونقترح عليك الطريقة الأكثر عملية للبدء.",
@@ -43,7 +45,7 @@ function copy(v: unknown, lang: "en" | "ar"): DetailCopy | null {
     summary,
     body,
     seo: {
-      title: str(c.seoTitle) || `${name} | IDRAK Oman`,
+      title: str(c.seoTitle) || `${name} | ${WORDS[lang].brand}`,
       description: str(c.seoDescription) || summary,
     },
     hero: {

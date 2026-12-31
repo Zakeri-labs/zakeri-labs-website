@@ -91,6 +91,8 @@ function ServicesMega({
     >
       <Link
         href="/services"
+        // a clicked link keeps focus, and focus keeps the panel open over the new page
+        onClick={onPick}
         aria-current={active ? "page" : undefined}
         className={cn(
           "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition hover:text-primary",
@@ -115,7 +117,7 @@ function ServicesMega({
             <span className="text-4xl font-bold">{links.length}</span>
             <span className="mt-4 text-lg font-bold leading-snug">{c.menu2.allServices}</span>
             <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold">
-              {c.menu2.learnMore}
+              {c.menu2.viewAll}
               <ArrowRight className="h-4 w-4" />
             </span>
           </Link>
@@ -126,6 +128,8 @@ function ServicesMega({
                 <li key={l.href}>
                   <Link
                     href={l.href}
+                    // the closed menu is hidden, not absent: Next would fetch every service page
+                    prefetch={false}
                     onClick={onPick}
                     className="group/s flex h-full gap-3 rounded-2xl p-3 transition hover:bg-secondary"
                   >
