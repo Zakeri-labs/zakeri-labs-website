@@ -166,6 +166,7 @@ const en = {
       },
     ],
   },
+  servicesPreview: { eyebrow: "Our services", title: "Services That Move the Business." },
   contentBand: {
     samples: "See our work",
     prices: "Full price list",
@@ -429,6 +430,7 @@ const ar: HomeCopy = {
       },
     ],
   },
+  servicesPreview: { eyebrow: "خدماتنا", title: "خدمات تحرّك أعمالك إلى الأمام." },
   contentBand: {
     samples: "شاهد أعمالنا",
     prices: "قائمة الأسعار كاملة",

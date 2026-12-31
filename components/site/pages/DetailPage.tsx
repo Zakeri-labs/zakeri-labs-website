@@ -1,8 +1,11 @@
+import Markdoc from "@markdoc/markdoc";
 import { ArrowRight } from "lucide-react";
+import React from "react";
 
 import {
   CheckList,
   Chips,
+  Container,
   Cta,
   Faq,
   FinalCta,
@@ -16,8 +19,11 @@ import {
 import { LeadPackages } from "@/components/site/LeadPackages";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
 import { Packages } from "@/components/site/PortfolioSales";
+import { PROSE } from "@/components/site/prose";
+import { renderBody } from "@/lib/articles";
+import { ARTICLES_COPY } from "@/lib/content/articles";
 import { COMMON } from "@/lib/content/common";
-import { detailLinks, type DetailEntry, type DetailKind } from "@/lib/content/detail";
+import { DETAIL_PAGES, detailLinks, type DetailEntry, type DetailKind } from "@/lib/content/detail";
 import { IMG } from "@/lib/images";
 import type { Lang } from "@/lib/locales";
 import { whatsappUrl } from "@/lib/site";
@@ -30,7 +36,16 @@ const HUB_PATH: Record<DetailKind, string> = {
 };
 
 /** One template for every service, product, industry and case-study page. */
-export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) {
+export function DetailPage({
+  entry,
+  lang,
+  articles = [],
+}: {
+  entry: DetailEntry;
+  lang: Lang;
+  /** Articles that link to this page. */
+  articles?: { href: string; name: string; summary: string }[];
+}) {
   const d = entry[lang];
   const t = COMMON[lang].detail;
   const c = COMMON[lang];
@@ -38,11 +53,19 @@ export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) 
   const contactHref = entry.interest ? `/contact?interest=${entry.interest}` : "/contact";
 
   // Max 4 per group: a pick, not a copy of the menu.
+  const picks = (kind: DetailKind) => {
+    const own: string[] = entry.related[kind] ?? [];
+    if (kind !== "services") return own;
+    // added services that name this one come first, so a new service is linked from the start
+    const back = DETAIL_PAGES.services
+      .filter((e) => e.custom && e.related.services?.some((s) => s === entry.slug))
+      .map((e) => e.slug);
+    const list = [...new Set([...back.slice(0, 2), ...own])].filter((s) => s !== entry.slug);
+    if (list.length || !entry.custom) return list;
+    return DETAIL_PAGES.services.map((e) => e.slug).filter((s) => s !== entry.slug);
+  };
   const related = (["services", "industries", "products", "work"] as const)
-    .map((kind) => ({
-      kind,
-      links: detailLinks(kind, lang, entry.related[kind]?.slice(0, 4) ?? []),
-    }))
+    .map((kind) => ({ kind, links: detailLinks(kind, lang, picks(kind).slice(0, 4)) }))
     .filter((g) => g.links.length > 0);
   // Background alternates over the sections actually rendered (industries have no process).
   let n = 0;
@@ -97,40 +120,56 @@ export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) 
         }
       />
 
+      {d.body && (
+        <section className="py-10 lg:py-14">
+          <Container className="max-w-3xl">
+            <div className={PROSE}>
+              {Markdoc.renderers.react(renderBody(Markdoc.parse(d.body), lang), React, {
+                components: { ArticleImage: () => null },
+              })}
+            </div>
+          </Container>
+        </section>
+      )}
+
       {/* ---------- Problem ---------- */}
-      <Section tone={tone()} className={pad}>
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <SectionHeading
-            eyebrow={d.problem.eyebrow}
-            title={d.problem.title}
-            intro={d.problem.intro}
-          />
-          <Reveal>
-            <CheckList items={d.problem.points} className="card-surface p-6 sm:p-8" />
-          </Reveal>
-        </div>
-      </Section>
+      {d.problem.points.length > 0 && (
+        <Section tone={tone()} className={pad}>
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <SectionHeading
+              eyebrow={d.problem.eyebrow}
+              title={d.problem.title}
+              intro={d.problem.intro}
+            />
+            <Reveal>
+              <CheckList items={d.problem.points} className="card-surface p-6 sm:p-8" />
+            </Reveal>
+          </div>
+        </Section>
+      )}
 
       {/* ---------- Offer ---------- */}
-      <Section tone={tone()} className={pad}>
-        <SectionHeading eyebrow={d.offer.eyebrow} title={d.offer.title} intro={d.offer.intro} />
-        <div
-          className={`mt-12 grid gap-4 sm:grid-cols-2 ${d.offer.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
-        >
-          {d.offer.items.map((item) => (
-            <Reveal key={item.title} className="card-surface h-full p-6">
-              <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+      {d.offer.items.length > 0 && (
+        <Section tone={tone()} className={pad}>
+          <SectionHeading eyebrow={d.offer.eyebrow} title={d.offer.title} intro={d.offer.intro} />
+          <div
+            className={`mt-12 grid gap-4 sm:grid-cols-2 ${d.offer.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+          >
+            {d.offer.items.map((item) => (
+              <Reveal key={item.title} className="card-surface h-full p-6">
+                <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              </Reveal>
+            ))}
+          </div>
+          {d.chips && (
+            <Reveal className="mt-10">
+              <p className="mb-3 text-sm font-semibold text-foreground/80">{d.chips.label}</p>
+              <Chips items={d.chips.items} />
             </Reveal>
-          ))}
-        </div>
-        {d.chips && (
-          <Reveal className="mt-10">
-            <p className="mb-3 text-sm font-semibold text-foreground/80">{d.chips.label}</p>
-            <Chips items={d.chips.items} />
-          </Reveal>
-        )}
-      </Section>
+          )}
+        </Section>
+      )}
 
       {/* ---------- Packages (content page only: Zakeri 28 Nov 2026, highlight the packages) ---------- */}
       {entry.slug === "content-social-media" && (
@@ -167,20 +206,22 @@ export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) 
       )}
 
       {/* ---------- Outcomes ---------- */}
-      <Section tone={tone()} className={pad}>
-        <SectionHeading eyebrow={d.outcomes.eyebrow} title={d.outcomes.title} />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {d.outcomes.items.map((item, i) => (
-            <Reveal key={item.title} className="card-surface h-full p-6">
-              <span className="text-sm font-bold text-primary">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 font-bold leading-snug">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+      {d.outcomes.items.length > 0 && (
+        <Section tone={tone()} className={pad}>
+          <SectionHeading eyebrow={d.outcomes.eyebrow} title={d.outcomes.title} />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.outcomes.items.map((item, i) => (
+              <Reveal key={item.title} className="card-surface h-full p-6">
+                <span className="text-sm font-bold text-primary">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-2 font-bold leading-snug">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
 
       {/* ---------- Related (internal linking) ---------- */}
       {related.length > 0 && (
@@ -213,13 +254,36 @@ export function DetailPage({ entry, lang }: { entry: DetailEntry; lang: Lang }) 
         </Section>
       )}
 
+      {articles.length > 0 && (
+        <Section tone={tone()} className={pad}>
+          <h2 className="text-xl font-bold">{ARTICLES_COPY[lang].related}</h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {articles.map((a) => (
+              <li key={a.href}>
+                <LocalizedLink
+                  href={a.href}
+                  className="card-surface flex h-full flex-col p-4 transition hover:border-primary/40"
+                >
+                  <span className="font-semibold">{a.name}</span>
+                  <span className="mt-1 line-clamp-3 text-sm leading-snug text-muted-foreground">
+                    {a.summary}
+                  </span>
+                </LocalizedLink>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {/* ---------- FAQ ---------- */}
-      <Section tone={tone()} className={pad}>
-        <SectionHeading eyebrow={t.faqEyebrow} title={t.faq} />
-        <div className="mt-10 max-w-4xl">
-          <Faq items={d.faq} />
-        </div>
-      </Section>
+      {d.faq.length > 0 && (
+        <Section tone={tone()} className={pad}>
+          <SectionHeading eyebrow={t.faqEyebrow} title={t.faq} />
+          <div className="mt-10 max-w-4xl">
+            <Faq items={d.faq} />
+          </div>
+        </Section>
+      )}
 
       <FinalCta
         eyebrow={c.cta.discussShort}

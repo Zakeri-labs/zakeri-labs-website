@@ -13,7 +13,7 @@ const en = {
   },
   overview: {
     eyebrow: "What we do",
-    title: "Ten Services. One Goal: Real Business Value.",
+    title: "Every Service, One Goal: Real Business Value.",
     intro:
       "Different business challenges require different solutions. Our services cover operations, customer acquisition, brand communication and digital visibility.",
     cards: [
@@ -360,7 +360,7 @@ const ar: ServicesCopy = {
   },
   overview: {
     eyebrow: "ماذا نقدّم",
-    title: "عشر خدمات، وهدف واحد: قيمة حقيقية لعملك.",
+    title: "كل خدماتنا، وهدف واحد: قيمة حقيقية لعملك.",
     intro:
       "التحديات المختلفة تحتاج إلى حلول مختلفة. تغطي خدماتنا العمليات، واستقطاب العملاء، والتواصل مع العلامة، والظهور الرقمي.",
     cards: [

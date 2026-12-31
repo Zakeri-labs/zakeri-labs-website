@@ -54,11 +54,14 @@ export type DetailCopy = {
   outcomes: { eyebrow: string; title: string; items: Item[] };
   faq: { q: string; a: string }[];
   cta: { title: string; text: string; button: string };
+  /** Free Markdown text: only services added from the admin MCP (lib/content/custom-services.ts). */
+  body?: string;
 };
 
 export type DetailEntry = {
   kind: DetailKind;
   slug: string;
+  custom?: boolean;
   image: keyof typeof IMG;
   /** Contact-form interest preset (?interest=…). */
   interest?: string;

@@ -13,7 +13,7 @@ import { SITE_COPY } from "@/lib/content/site-info";
 import { COMMON } from "@/lib/content/common";
 import { CONTACT } from "@/lib/content/contact";
 import { DELETION } from "@/lib/content/deletion";
-import { DETAIL_PAGES } from "@/lib/content/detail";
+import { DETAIL_PAGES, setCustomServices } from "@/lib/content/detail";
 import { HOME } from "@/lib/content/home";
 import { HOW } from "@/lib/content/how";
 import {
@@ -145,6 +145,11 @@ export const loadSiteContent = cache(async (): Promise<Snapshot> => {
   if (!res.ok) throw new Error(`site_content: HTTP ${res.status}`);
   const rows = (await res.json()) as { id: string; value: Record<string, unknown> }[];
   const snap: Snapshot = {};
+  const isService = (id: string) => id.startsWith("_service/");
+  setCustomServices(
+    rows.filter((r) => isService(r.id)).map((r) => ({ slug: r.id.slice(9), value: r.value })),
+    rows.find((r) => r.id === "_servicemenu")?.value.order,
+  );
   for (const r of rows) {
     if (r.id === "_images") {
       if (Object.keys(r.value).length) (snap as Record<string, unknown>)._images = r.value;

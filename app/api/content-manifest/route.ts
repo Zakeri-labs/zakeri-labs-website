@@ -79,17 +79,20 @@ export function GET() {
     };
   });
   const details = (Object.keys(DETAIL_PAGES) as (keyof typeof DETAIL_PAGES)[]).flatMap((kind) =>
-    DETAIL_PAGES[kind].map((e) => {
-      const id = `${kind}/${e.slug}`;
-      return {
-        id,
-        kind,
-        name: (DEFAULT_COPY[id]?.en as { name?: string })?.name ?? e.slug,
-        path: detailPath(kind, e.slug),
-        image: DEFAULT_IMG[e.image]?.src ?? null,
-        copy: defaultCopy(id),
-      };
-    }),
+    // services added from the MCP are edited there, not as page strings
+    DETAIL_PAGES[kind]
+      .filter((e) => !e.custom)
+      .map((e) => {
+        const id = `${kind}/${e.slug}`;
+        return {
+          id,
+          kind,
+          name: (DEFAULT_COPY[id]?.en as { name?: string })?.name ?? e.slug,
+          path: detailPath(kind, e.slug),
+          image: DEFAULT_IMG[e.image]?.src ?? null,
+          copy: defaultCopy(id),
+        };
+      }),
   );
   // the key visuals as built into the code, so the panel can show each one and offer to replace it
   const images = Object.entries(DEFAULT_IMG).map(([key, v]) => ({

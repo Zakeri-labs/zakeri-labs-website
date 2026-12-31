@@ -3,13 +3,14 @@
 import { SITE } from "@/lib/site";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Sparkles } from "lucide-react";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Cta } from "./blocks";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { LocalizedLink as Link } from "./LocalizedLink";
 import { Logo } from "./Logo";
+import { serviceIcon } from "./serviceCards";
 import { COMMON, NAV_PATHS, type NavPath } from "@/lib/content/common";
 import type { NavMenus } from "@/lib/content/detail";
 import type { Lang } from "@/lib/locales";
@@ -69,6 +70,82 @@ function SubItem({ link, onClick }: { link: SubLink; onClick?: () => void }) {
   );
 }
 
+/** The Services mega menu: a highlight panel and every service as a card, main ones first. */
+function ServicesMega({
+  links,
+  active,
+  onPick,
+}: {
+  links: NavMenus["services"];
+  active: boolean;
+  onPick: () => void;
+}) {
+  const c = useCopy(COMMON);
+  return (
+    // not `relative`: the panel spans the header, not the menu item
+    <div
+      className="group flex h-[72px] items-center"
+      onKeyDown={(e) => e.key === "Escape" && onPick()}
+    >
+      <Link
+        href="/services"
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition hover:text-primary",
+          active ? "bg-secondary text-primary" : "text-foreground/75",
+        )}
+      >
+        {c.nav["/services"]}
+        <ChevronDown className="h-3.5 w-3.5 opacity-60 transition group-hover:rotate-180 group-focus-within:rotate-180" />
+      </Link>
+      <div className="invisible absolute inset-x-0 top-full z-50 px-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+        <div className="mx-auto grid max-h-[calc(100vh-88px)] max-w-7xl grid-cols-[16rem_1fr] gap-3 overflow-y-auto rounded-3xl border border-border bg-[#0b1022] p-3 shadow-[var(--shadow-lift)] ring-1 ring-white/5">
+          <Link
+            href="/services"
+            onClick={onPick}
+            className="group/all relative flex flex-col justify-end overflow-hidden rounded-2xl bg-brand p-5 text-white"
+          >
+            <span
+              aria-hidden
+              className="absolute -end-10 -top-10 h-40 w-40 rounded-full bg-white/25 blur-3xl"
+            />
+            <Sparkles className="h-8 w-8" />
+            <span className="mt-4 text-lg font-bold leading-snug">{c.menu2.allServices}</span>
+            <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold">
+              {c.menu2.learnMore}
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          </Link>
+          <ul className="grid grid-cols-3 content-start gap-1">
+            {links.map((l) => {
+              const Icon = serviceIcon(l.href);
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    onClick={onPick}
+                    className="group/s flex h-full gap-3 rounded-2xl p-3 transition hover:bg-secondary"
+                  >
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border bg-surface text-primary transition group-hover/s:bg-brand group-hover/s:text-white">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-foreground">{l.name}</span>
+                      <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted-foreground">
+                        {l.summary}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Header({
   menus,
   hasArticles = false,
@@ -122,6 +199,15 @@ export function Header({
               .filter((p) => p !== "/")
               .map((path) => {
                 const children = sub[path];
+                if (path === "/services")
+                  return (
+                    <ServicesMega
+                      key={path}
+                      links={menus[lang].services}
+                      active={isActive(path)}
+                      onPick={closeMenu}
+                    />
+                  );
                 return (
                   <div
                     key={path}

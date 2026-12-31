@@ -13,6 +13,7 @@ import { type Article, renderBody } from "@/lib/articles";
 import { localizePathname, type Lang } from "@/lib/locales";
 import { absoluteUrl, getBreadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { PROSE } from "@/components/site/prose";
 import { cn } from "@/lib/utils";
 
 export { ARTICLES_COPY };
@@ -267,7 +268,7 @@ export function ArticleView({
         </Container>
         <Container className="max-w-3xl pb-16">
           {/* Body from the admin editor: headings, paragraphs, lists, links, images, tables. */}
-          <div className="mt-12 text-[17px] leading-8 text-foreground/75 article-body [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-foreground [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-foreground [&_li]:ms-6 [&_ol]:mb-4 [&_ol]:list-decimal [&_ol]:space-y-2 [&_p]:mb-4 [&_strong]:text-foreground [&_.article-table]:my-6 [&_.article-table]:overflow-x-auto [&_.article-table]:rounded-2xl [&_.article-table]:border [&_.article-table]:border-border [&_table]:w-full [&_table]:min-w-[560px] [&_table]:border-collapse [&_table]:text-sm [&_table]:leading-6 [&_thead]:bg-muted/60 [&_th]:px-4 [&_th]:py-3 [&_th]:text-start [&_th]:text-sm [&_th]:font-bold [&_th]:text-foreground [&_td]:border-t [&_td]:border-border [&_td]:px-4 [&_td]:py-3 [&_td]:text-start [&_td]:align-top [&_td]:text-foreground/80 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:space-y-2">
+          <div className={cn("mt-12", PROSE)}>
             {Markdoc.renderers.react(renderBody(c.body, lang, !!next), React, {
               components: {
                 ArticleImage,

@@ -1,19 +1,6 @@
 "use client";
 
-import {
-  Bot,
-  ArrowRight,
-  Clapperboard,
-  Globe,
-  Layers,
-  Megaphone,
-  Target,
-  UserPlus,
-  MessageCircle,
-  Search,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import {
   Cta,
@@ -29,6 +16,7 @@ import {
   Visual,
 } from "@/components/site/blocks";
 import { LocalizedLink } from "@/components/site/LocalizedLink";
+import { ServiceCards } from "@/components/site/serviceCards";
 import { COMMON } from "@/lib/content/common";
 import { SERVICES } from "@/lib/content/services";
 import { useEffect } from "react";
@@ -37,7 +25,6 @@ import { useRouter } from "next/navigation";
 import type { NavMenus } from "@/lib/content/detail";
 import { useCopy, useI18n } from "@/lib/i18n";
 import { localizePathname } from "@/lib/locales";
-import { cn } from "@/lib/utils";
 import { IMG } from "@/lib/images";
 
 /** Old /services#automation style links (shared before Nov 2026) jump to the new standalone pages. */
@@ -47,19 +34,6 @@ const LEGACY: Record<string, string> = {
   "#ai-video": "/services/ai-video-production",
   "#content": "/services/content-social-media",
   "#web": "/services/web-design",
-};
-
-const ICONS: Record<string, typeof Sparkles> = {
-  "custom-software-development": Layers,
-  "ai-business-automation": Workflow,
-  "ai-agents": Bot,
-  "whatsapp-ai-automation": MessageCircle,
-  "ai-video-production": Clapperboard,
-  "content-social-media": Megaphone,
-  "web-design": Globe,
-  "seo-geo": Search,
-  "meta-ads": Target,
-  "lead-generation": UserPlus,
 };
 
 function LegacyHashRedirect() {
@@ -108,32 +82,8 @@ export function ServicesPage({ menus }: { menus: NavMenus }) {
           title={s.overview.title}
           intro={s.overview.intro}
         />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {menus.services.map((card, i) => {
-            const Icon = ICONS[card.href.split("/").pop() ?? ""] ?? Sparkles;
-            return (
-              <Reveal key={card.href} delay={i * 0.05}>
-                <LocalizedLink
-                  href={card.href}
-                  className={cn(
-                    "group card-surface flex h-full flex-col p-6 transition hover:-translate-y-1 hover:border-primary/30 hover:shadow-[var(--shadow-lift)]",
-                    i === 0 && "border-primary/30 lg:col-span-2 xl:col-span-1",
-                  )}
-                >
-                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold leading-snug">{card.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {card.summary}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                    {c.menu2.learnMore} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-                  </span>
-                </LocalizedLink>
-              </Reveal>
-            );
-          })}
+        <div className="mt-12">
+          <ServiceCards links={menus.services} cta={c.menu2.learnMore} featured={3} />
         </div>
         <LegacyHashRedirect />
       </Section>

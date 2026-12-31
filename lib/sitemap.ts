@@ -1,7 +1,7 @@
 import "server-only";
 
 import { bodyImages, getPublishedArticles } from "@/lib/articles";
-import { DETAIL_PATHS, detailLinks, type DetailKind } from "@/lib/content/detail";
+import { detailLinks, detailPaths, type DetailKind } from "@/lib/content/detail";
 import { loadSiteContent } from "@/lib/content/live";
 import { pageMeta } from "@/lib/content/overrides";
 import type { SitemapUrl } from "@/lib/content/sitemap-xml";
@@ -113,13 +113,15 @@ export async function sitemapUrls(group: SitemapGroup): Promise<SitemapUrl[]> {
             images: await pageImages(group),
           })
         : []),
-      ...DETAIL_PATHS.filter((p) => p.startsWith(`/${group}/`) && listed(p.slice(1))).flatMap((p) =>
-        both(p, {
-          changefreq: "monthly",
-          priority: hubPriority,
-          images: [absoluteUrl(IMG[image.get(p)!].src)],
-        }),
-      ),
+      ...detailPaths()
+        .filter((p) => p.startsWith(`/${group}/`) && listed(p.slice(1)))
+        .flatMap((p) =>
+          both(p, {
+            changefreq: "monthly",
+            priority: hubPriority,
+            images: [absoluteUrl(IMG[image.get(p)!].src)],
+          }),
+        ),
     ];
   }
   // English block first, then Arabic, so the file reads in order

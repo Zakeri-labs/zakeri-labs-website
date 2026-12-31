@@ -26,7 +26,7 @@ const detail = (kind: DetailKind) =>
   DETAIL_PAGES[kind]
     .map(
       (e) =>
-        `- ${e.en.name} (/${kind}/${e.slug}): ${e.en.summary} Includes: ${e.en.offer.items.map((x) => x.title).join(", ")}.`,
+        `- ${e.en.name} (/${kind}/${e.slug}): ${e.en.summary} ${e.en.offer.items.length ? `Includes: ${e.en.offer.items.map((x) => x.title).join(", ")}.` : ""}`,
     )
     .join("\n");
 // Built per request from the site's live copy (lib/content/live.ts), so it says what the pages say.

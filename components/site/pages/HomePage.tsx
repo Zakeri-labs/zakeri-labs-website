@@ -33,6 +33,7 @@ import { HOME } from "@/lib/content/home";
 import type { NavMenus } from "@/lib/content/detail";
 import { useCopy, useI18n } from "@/lib/i18n";
 import { IMG } from "@/lib/images";
+import { ServiceCards } from "@/components/site/serviceCards";
 import { projects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -45,6 +46,7 @@ export function HomePage({ menus }: { menus: NavMenus }) {
       <Ticker />
       <Statement />
       <Solutions />
+      <ServicesPreview links={menus.services} />
       <ContentBand />
       <Industries links={menus.industries} />
       <Products />
@@ -55,6 +57,28 @@ export function HomePage({ menus }: { menus: NavMenus }) {
       <How />
       <Final />
     </>
+  );
+}
+
+/** The main services (the first six of the menu order); all of them are on /services. */
+function ServicesPreview({ links }: { links: NavMenus["services"] }) {
+  const s = useCopy(HOME).servicesPreview;
+  const c = useCopy(COMMON);
+  return (
+    <section id="services" className="relative scroll-mt-20 py-16 lg:py-24">
+      <Container>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <Eyebrow>{s.eyebrow}</Eyebrow>
+            <h2 className="mt-4 text-4xl font-bold leading-[1.1] sm:text-5xl">{s.title}</h2>
+          </div>
+          <TextLink href="/services">{c.menu2.allServices}</TextLink>
+        </div>
+        <div className="mt-12">
+          <ServiceCards links={links.slice(0, 6)} cta={c.menu2.learnMore} featured={3} />
+        </div>
+      </Container>
+    </section>
   );
 }
 

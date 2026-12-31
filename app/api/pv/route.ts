@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 
 import { findArticle } from "@/lib/articles";
 import { stripLangFromPathname } from "@/lib/locales";
-import { DETAIL_PATHS } from "@/lib/content/detail";
+import { detailPaths } from "@/lib/content/detail";
+import { loadSiteContent } from "@/lib/content/live";
 import { PUBLIC_PAGE_PATHS } from "@/lib/seo";
 
 // First-party page views → CRM Supabase table site_pageviews (service role only, RLS on).
@@ -17,7 +18,7 @@ const ALLOWED_ORIGINS = new Set([
   "https://www.omanai.tech",
   "https://zakeri.dev",
 ]);
-const PAGES = new Set<string>([...Object.values(PUBLIC_PAGE_PATHS), ...DETAIL_PATHS, "/articles"]);
+const PAGES = new Set<string>([...Object.values(PUBLIC_PAGE_PATHS), "/articles"]);
 const DAILY_CAP = 60;
 
 function allowedOrigin(req: Request): boolean {
@@ -37,6 +38,8 @@ function allowedOrigin(req: Request): boolean {
 async function isSitePath(path: string): Promise<boolean> {
   const base = stripLangFromPathname(path);
   if (PAGES.has(base)) return true;
+  await loadSiteContent().catch(() => {}); // services can be added without a deploy
+  if (detailPaths().includes(base)) return true;
   const slug = /^\/articles\/([a-z0-9-]+)$/.exec(base)?.[1];
   return !!slug && !!(await findArticle(slug));
 }

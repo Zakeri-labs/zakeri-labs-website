@@ -14,6 +14,8 @@ import {
   type DetailKind,
 } from "@/lib/content/detail";
 import { IMG } from "@/lib/images";
+import { bodyLinks, getPublishedArticles } from "@/lib/articles";
+import { sitePath } from "@/lib/article-links";
 import { isLocalizedLang, localizePathname, type Lang } from "@/lib/locales";
 import {
   absoluteUrl,
@@ -88,8 +90,7 @@ function hubName(kind: DetailKind, lang: Lang) {
 }
 
 async function metadata(kind: DetailKind, slug: string, lang: Lang) {
-  if (!getDetail(kind, slug)) notFound(); // slugs live in code: no database read for a wrong URL
-  await loadSiteContent();
+  await loadSiteContent(); // first: services can be added without a deploy
   const e = getDetail(kind, slug);
   if (!e) notFound();
   const m = pageMeta(`${kind}/${slug}`);
@@ -111,9 +112,27 @@ async function metadata(kind: DetailKind, slug: string, lang: Lang) {
   });
 }
 
+/** Published articles that link to this page (in the text or as a related link): the links back. */
+async function linkingArticles(path: string, lang: Lang) {
+  const bare = (href: string) =>
+    sitePath(href)
+      ?.replace(/^\/ar(?=\/)/, "")
+      .split(/[?#]/)[0];
+  const all = await getPublishedArticles().catch(() => []);
+  return all
+    .filter((a) =>
+      [...bodyLinks(a[lang].body), ...a.related.map((r) => r.href)].some((h) => bare(h) === path),
+    )
+    .slice(0, 4)
+    .map((a) => ({
+      href: `/articles/${a.slug}`,
+      name: a[lang].title,
+      summary: a[lang].description,
+    }));
+}
+
 async function render(kind: DetailKind, slug: string, lang: Lang) {
-  if (!getDetail(kind, slug)) notFound();
-  await loadSiteContent();
+  await loadSiteContent(); // first: services can be added without a deploy
   const e = getDetail(kind, slug);
   if (!e) notFound();
   const ld = [
@@ -126,14 +145,18 @@ async function render(kind: DetailKind, slug: string, lang: Lang) {
       lang,
     ),
     mainJsonLd(e, lang),
-    getFaqJsonLd(e[lang].faq),
+    ...(e[lang].faq.length ? [getFaqJsonLd(e[lang].faq)] : []),
   ];
   return (
     <>
       {ld.map((data, i) => (
         <Fragment key={i}>{jsonLdScript(data)}</Fragment>
       ))}
-      <DetailPage entry={e} lang={lang} />
+      <DetailPage
+        entry={e}
+        lang={lang}
+        articles={await linkingArticles(detailPath(kind, e.slug), lang)}
+      />
     </>
   );
 }
